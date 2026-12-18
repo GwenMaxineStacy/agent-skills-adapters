@@ -1,0 +1,3 @@
+interface:
+  display_name: 双维度代码审查
+  short_description: 双维度代码审查｜并行从代码规范和需求规约两个维度审查变更差异

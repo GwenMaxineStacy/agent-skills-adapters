@@ -1,0 +1,3 @@
+interface:
+  display_name: 课程练习脚手架
+  short_description: 课程练习脚手架｜按规范生成包含题目、解答与讲解目录的课程练习结构并校验 Lint

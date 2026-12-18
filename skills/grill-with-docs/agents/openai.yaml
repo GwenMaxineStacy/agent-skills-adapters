@@ -1,0 +1,5 @@
+interface:
+  display_name: 追问并沉淀文档
+  short_description: 追问并沉淀文档｜在深度追问打磨方案的同时，同步产出 ADR 和领域术语表
+policy:
+  allow_implicit_invocation: false

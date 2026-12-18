@@ -1,0 +1,5 @@
+interface:
+  display_name: 按规约全量落地
+  short_description: 按规约全量落地｜将 to-spec 和 to-tickets 产出的规约与工单按依赖顺序实现为代码
+policy:
+  allow_implicit_invocation: false

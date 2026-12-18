@@ -1,0 +1,5 @@
+interface:
+  display_name: 按工单实现功能
+  short_description: 按工单实现功能｜依据既有规约或工单一步步落地代码实现并完成验证
+policy:
+  allow_implicit_invocation: false

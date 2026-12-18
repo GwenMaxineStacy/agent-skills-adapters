@@ -1,0 +1,5 @@
+interface:
+  display_name: 决策问卷生成
+  short_description: 决策问卷生成｜把当前无法单方面敲定的关键问题整理成结构化问卷发给干系人填写
+policy:
+  allow_implicit_invocation: false

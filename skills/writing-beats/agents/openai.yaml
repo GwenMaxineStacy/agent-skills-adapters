@@ -1,0 +1,5 @@
+interface:
+  display_name: 写作节拍编排
+  short_description: 写作节拍编排｜将零散素材编排成递进式写作节拍，确保每个概念在被引用前已铺垫清楚
+policy:
+  allow_implicit_invocation: false

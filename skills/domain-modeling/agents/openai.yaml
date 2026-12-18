@@ -1,0 +1,3 @@
+interface:
+  display_name: 领域建模与术语
+  short_description: 领域建模与术语｜梳理代码库领域概念，编写或维护 GLOSSARY.md 与架构决策 ADR

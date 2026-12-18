@@ -1,0 +1,3 @@
+interface:
+  display_name: 一次性原型验证
+  short_description: 一次性原型验证｜快速构建可抛弃的最小原型，直接验证状态模型、逻辑或 UI 交互手感

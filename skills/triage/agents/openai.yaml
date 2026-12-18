@@ -1,0 +1,5 @@
+interface:
+  display_name: Issue 与 PR 分诊
+  short_description: Issue 与 PR 分诊｜按状态机对外部 Issue 和 PR 进行分类、复现核实并产出可直接交付 Agent 的任务简报
+policy:
+  allow_implicit_invocation: false

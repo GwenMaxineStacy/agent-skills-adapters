@@ -1,0 +1,5 @@
+interface:
+  display_name: 重复错误防范
+  short_description: 重复错误防范｜把反复踩坑的错误升级为架构、类型、Lint 或测试防线
+policy:
+  allow_implicit_invocation: false

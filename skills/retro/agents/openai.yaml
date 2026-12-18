@@ -1,0 +1,5 @@
+interface:
+  display_name: 开发会话复盘
+  short_description: 开发会话复盘｜复盘本次编码会话中的卡点、导航成本与规范缺口，沉淀改进项
+policy:
+  allow_implicit_invocation: false

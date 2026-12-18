@@ -1,0 +1,5 @@
+interface:
+  display_name: 全权执行助理
+  short_description: 全权执行助理｜把复杂任务直接交办出去，由子代理分工推进并持续沉淀 Wiki 记忆
+policy:
+  allow_implicit_invocation: false

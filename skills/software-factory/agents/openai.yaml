@@ -1,0 +1,5 @@
+interface:
+  display_name: 软件工厂架构
+  short_description: 软件工厂架构｜用统一词汇设计自动处理工单、PR 与定时运行的 Agent 软件工厂
+policy:
+  allow_implicit_invocation: false

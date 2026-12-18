@@ -1,0 +1,5 @@
+interface:
+  display_name: 历史设计溯源
+  short_description: 历史设计溯源｜从提交和 PR 记录中查明代码当初为什么这样设计
+policy:
+  allow_implicit_invocation: false

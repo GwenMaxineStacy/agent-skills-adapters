@@ -1,0 +1,5 @@
+interface:
+  display_name: 写作素材挖掘
+  short_description: 写作素材挖掘｜发散探索并挖掘原始观点、案例与核心关键词，暂不急于定结构
+policy:
+  allow_implicit_invocation: false

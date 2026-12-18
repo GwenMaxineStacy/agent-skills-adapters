@@ -1,0 +1,3 @@
+interface:
+  display_name: 疑难缺陷定位
+  short_description: 疑难缺陷定位｜先构建快速稳定复现回路，再提出可证伪假设并定位根因

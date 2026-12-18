@@ -1,0 +1,5 @@
+interface:
+  display_name: 修改影响分析
+  short_description: 修改影响分析｜排查改动在 diff 之外可能破坏的功能并用实测证明安全前提
+policy:
+  allow_implicit_invocation: false

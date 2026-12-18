@@ -1,0 +1,3 @@
+interface:
+  display_name: 深模块架构设计
+  short_description: 深模块架构设计｜用深模块、接缝与接口词汇设计高内聚、易测试的模块结构

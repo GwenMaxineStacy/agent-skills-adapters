@@ -1,0 +1,5 @@
+interface:
+  display_name: 重讲清晰版本
+  short_description: 重讲清晰版本｜打断刚才没讲明白的回复，换更直白清晰的方式重新表达
+policy:
+  allow_implicit_invocation: false

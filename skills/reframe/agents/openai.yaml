@@ -1,0 +1,5 @@
+interface:
+  display_name: 专业术语转换
+  short_description: 专业术语转换｜找出准确的专业概念和相邻领域的成熟解法
+policy:
+  allow_implicit_invocation: false

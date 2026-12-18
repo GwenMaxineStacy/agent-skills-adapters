@@ -1,0 +1,5 @@
+interface:
+  display_name: 架构深化体检
+  short_description: 架构深化体检｜扫描代码库寻找模块深化重构机会，输出可视化 HTML 报告并逐项探讨
+policy:
+  allow_implicit_invocation: false

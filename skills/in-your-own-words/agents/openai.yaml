@@ -1,0 +1,5 @@
+interface:
+  display_name: 目标复述对齐
+  short_description: 目标复述对齐｜让 Agent 用自己的话复述你的目标与待解问题
+policy:
+  allow_implicit_invocation: false

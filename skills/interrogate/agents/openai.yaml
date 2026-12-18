@@ -1,0 +1,5 @@
+interface:
+  display_name: 对抗式审查
+  short_description: 对抗式审查｜多路审查尝试击穿改动或设计，只保留实测复现的缺陷
+policy:
+  allow_implicit_invocation: false

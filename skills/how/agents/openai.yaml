@@ -1,0 +1,5 @@
+interface:
+  display_name: 实现原理分析
+  short_description: 实现原理分析｜调查功能的运行机制、架构分层和调用链
+policy:
+  allow_implicit_invocation: false

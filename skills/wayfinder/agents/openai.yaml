@@ -1,0 +1,5 @@
+interface:
+  display_name: 大型项目探路图
+  short_description: 大型项目探路图｜将超出单次会话容量的大型工程拆成共享决策工单地图，逐个攻克不确定性
+policy:
+  allow_implicit_invocation: false

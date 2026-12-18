@@ -1,0 +1,5 @@
+interface:
+  display_name: 会话交接摘要
+  short_description: 会话交接摘要｜将当前对话浓缩成高信噪比交接文档，方便下一个 Agent 无缝接手
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: 逐段打磨成文
+  short_description: 逐段打磨成文｜将零散素材或节拍大纲逐段雕琢成结构紧凑、流畅可读的成品文章
+policy:
+  allow_implicit_invocation: false

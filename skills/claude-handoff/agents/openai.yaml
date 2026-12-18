@@ -1,0 +1,5 @@
+interface:
+  display_name: Claude 后台交接
+  short_description: Claude 后台交接｜将当前会话整理为摘要并直接拉起 Claude Code 后台会话接力
+policy:
+  allow_implicit_invocation: false

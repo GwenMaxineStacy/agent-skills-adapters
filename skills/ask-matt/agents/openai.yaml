@@ -1,0 +1,5 @@
+interface:
+  display_name: 技能路由助手
+  short_description: 技能路由助手｜根据当前场景推荐最合适的工程技能或工作流
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: 性能测试审查
+  short_description: 性能测试审查｜核查性能测试的瓶颈、调优、误差与真实执行，防假加速
+policy:
+  allow_implicit_invocation: false

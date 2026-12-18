@@ -1,0 +1,3 @@
+interface:
+  display_name: 人工操作向导脚本
+  short_description: 人工操作向导脚本｜生成交互式 Bash 向导脚本，一步步引导人工完成密钥配置、后台点击等必手动作业

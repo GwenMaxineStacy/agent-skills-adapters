@@ -1,0 +1,5 @@
+interface:
+  display_name: 对话转产品规约
+  short_description: 对话转产品规约｜直接将已讨论清楚的对话内容综合整理成正式规约并发布到工单系统
+policy:
+  allow_implicit_invocation: false

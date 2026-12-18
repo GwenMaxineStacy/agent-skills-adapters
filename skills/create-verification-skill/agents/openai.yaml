@@ -1,0 +1,5 @@
+interface:
+  display_name: 生成验收技能
+  short_description: 生成验收技能｜为当前项目生成可真实启动、驱动并取证的专属验收技能
+policy:
+  allow_implicit_invocation: false

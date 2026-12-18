@@ -1,0 +1,5 @@
+interface:
+  display_name: 状态机验证
+  short_description: 状态机验证｜用 TLC 检查 TLA+ 模型或验证 Lean 4 证明并生成 Mermaid 图
+policy:
+  allow_implicit_invocation: false

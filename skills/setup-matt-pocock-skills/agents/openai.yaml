@@ -1,0 +1,5 @@
+interface:
+  display_name: 工程技能初始化
+  short_description: 工程技能初始化｜为当前仓库配置工单跟踪器、分诊标签体系和领域文档布局
+policy:
+  allow_implicit_invocation: false

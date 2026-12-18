@@ -1,0 +1,5 @@
+interface:
+  display_name: Poteto 工程模式
+  short_description: Poteto 工程模式｜以简洁直接、刻意分工、实测验证为核心的端到端工程工作流
+policy:
+  allow_implicit_invocation: false
