@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "source": "pstack",
+  "skills": {
+    "how": {
+      "display_name": "实现原理分析",
+      "short_description": "调查功能的运行机制、架构分层和调用链",
+      "category": "项目理解",
+      "when_to_use": "改代码前搞清某功能怎么跑、该放哪一层或归哪个模块负责",
+      "example": "使用 how 技能分析当前项目中认证中间件的完整执行流程和分层边界。"
+    },
+    "why": {
+      "display_name": "历史设计溯源",
+      "short_description": "从提交和 PR 记录中查明代码当初为什么这样设计",
+      "category": "项目理解",
+      "when_to_use": "遇到反直觉逻辑、历史阈值或回归问题，想知道当年决策依据",
+      "example": "使用 why 技能查明缓存失效阈值为什么设成 300 秒，给出提交记录依据。"
+    },
+    "sharpen": {
+      "display_name": "提示词优化",
+      "short_description": "把普通需求深化成专业、可验证的任务指令",
+      "category": "需求表达",
+      "when_to_use": "任务描述还太笼统，想提升任务深度和验收标准而不是盲目扩范围",
+      "example": "使用 sharpen 技能优化我这个需求：给接口加限流并做压测。"
+    },
+    "reframe": {
+      "display_name": "专业术语转换",
+      "short_description": "找出准确的专业概念和相邻领域的成熟解法",
+      "category": "需求表达",
+      "when_to_use": "知道自己要做什么但说不清专业名词，想借用成熟理论和术语",
+      "example": "使用 reframe 技能把我对离线任务冲突合并的描述转换成专业术语并重写需求。"
+    },
+    "in-your-own-words": {
+      "display_name": "目标复述对齐",
+      "short_description": "让 Agent 用自己的话复述你的目标与待解问题",
+      "category": "需求澄清",
+      "when_to_use": "复杂任务开工前，快速确认 Agent 没有理解偏题",
+      "example": "使用 in-your-own-words 技能先复述你对我刚才需求的完整理解。"
+    },
+    "arena": {
+      "display_name": "多方案竞争",
+      "short_description": "让多个独立候选并行解决同一问题并择优整合",
+      "category": "多 Agent 协作",
+      "when_to_use": "高价值架构或关键实现怕一次锁定错误方向，需要多方案对比嫁接",
+      "example": "使用 arena 技能让多个独立候选分别设计插件隔离方案，评判后整合最优版。"
+    },
+    "interrogate": {
+      "display_name": "对抗式审查",
+      "short_description": "多路审查尝试击穿改动或设计，只保留实测复现的缺陷",
+      "category": "代码审查",
+      "when_to_use": "核心改动合入前做高强度挑刺，排除纸上谈兵的空泛意见",
+      "example": "使用 interrogate 技能对当前分支的并发队列改动做对抗式审查，只汇报可复现问题。"
+    },
+    "blast-radius": {
+      "display_name": "修改影响分析",
+      "short_description": "排查改动在 diff 之外可能破坏的功能并用实测证明安全前提",
+      "category": "代码审查",
+      "when_to_use": "审查看似很小但心里没底的改动，担心破坏下游隐式契约",
+      "example": "使用 blast-radius 技能检查这次序列化字段变更的影响面，并跑代码证明安全前提。"
+    },
+    "benchmark-checklist": {
+      "display_name": "性能测试审查",
+      "short_description": "核查性能测试的瓶颈、调优、误差与真实执行，防假加速",
+      "category": "性能优化",
+      "when_to_use": "准备汇报加速比、对比库性能或排查性能回归数据时",
+      "example": "使用 benchmark-checklist 技能审查这份导出速度提升 30% 的压测报告是否可信。"
+    },
+    "correct": {
+      "display_name": "重复错误防范",
+      "short_description": "把反复踩坑的错误升级为架构、类型、Lint 或测试防线",
+      "category": "经验总结",
+      "when_to_use": "发现 Agent 或团队在仓库里反复犯同一类错误时",
+      "example": "使用 correct 技能分析最近 20 个提交里重复出现的错误，并设计更高层级的防错校验。"
+    },
+    "create-verification-skill": {
+      "display_name": "生成验收技能",
+      "short_description": "为当前项目生成可真实启动、驱动并取证的专属验收技能",
+      "category": "自动化验收",
+      "when_to_use": "项目缺少模拟真实用户端到端操作的自动化验证方式时",
+      "example": "使用 create-verification-skill 技能为当前 Web 应用创建一套可实跑取证的验收技能。"
+    },
+    "maintain-verification-skill": {
+      "display_name": "维护验收技能",
+      "short_description": "对照源码和实跑逐项巡检并修正过时的项目验收技能与功能地图",
+      "category": "自动化验收",
+      "when_to_use": "业务迭代后定期巡检已有验收技能，防止功能地图和脚本腐烂",
+      "example": "使用 maintain-verification-skill 技能巡检当前项目的验收技能并修复过时项。"
+    },
+    "poteto-mode": {
+      "display_name": "Poteto 工程模式",
+      "short_description": "以简洁直接、刻意分工、实测验证为核心的端到端工程工作流",
+      "category": "多 Agent 协作",
+      "when_to_use": "需要完整工程规范、多阶段 playbook 与严格验证交付的中大型任务",
+      "example": "使用 poteto-mode 技能按 bug-fix 剧本定位并修复支付回调重复入账问题。"
+    },
+    "statechart": {
+      "display_name": "状态机验证",
+      "short_description": "用 TLC 检查 TLA+ 模型或验证 Lean 4 证明并生成 Mermaid 图",
+      "category": "架构设计",
+      "when_to_use": "设计并发协议、复杂状态流转或形式化证明，想穷举最短缺陷路径",
+      "example": "使用 statechart 技能为订单状态机编写 TLA+ 规约并用 TLC 检查是否存在死锁或非法跳转。"
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "source": "matt",
+  "skills": {
+    "ask-matt": {
+      "display_name": "技能路由助手",
+      "short_description": "根据当前场景推荐最合适的工程技能或工作流",
+      "category": "项目维护",
+      "when_to_use": "不确定该调用哪个工程技能或流程时做快速导航",
+      "example": "使用 ask-matt 技能帮我判断：现在需求模糊且涉及多模块重构，该先用哪些技能？"
+    },
+    "claude-handoff": {
+      "display_name": "Claude 后台交接",
+      "short_description": "将当前会话整理为摘要并直接拉起 Claude Code 后台会话接力",
+      "category": "多 Agent 协作",
+      "when_to_use": "仅限 Claude Code 环境，需要把当前上下文直接交给后台新会话继续执行",
+      "example": "使用 claude-handoff 技能把当前排查进度交接给后台新会话继续修复。"
+    },
+    "code-review": {
+      "display_name": "双维度代码审查",
+      "short_description": "并行从代码规范和需求规约两个维度审查变更差异",
+      "category": "代码审查",
+      "when_to_use": "提交 PR 或合并分支前，检查改动是否符合仓库标准与原始需求",
+      "example": "使用 code-review 技能审查当前分支相对 main 的全部改动。"
+    },
+    "codebase-design": {
+      "display_name": "深模块架构设计",
+      "short_description": "用深模块、接缝与接口词汇设计高内聚、易测试的模块结构",
+      "category": "架构设计",
+      "when_to_use": "设计新模块接口、评估解耦接缝或消除浅层透传封装时",
+      "example": "使用 codebase-design 技能评估通知模块的接口深度并给出更合理的接缝设计。"
+    },
+    "diagnosing-bugs": {
+      "display_name": "疑难缺陷定位",
+      "short_description": "先构建快速稳定复现回路，再提出可证伪假设并定位根因",
+      "category": "Bug 调查",
+      "when_to_use": "遇到难复现 Bug、偶发故障或性能退化，避免盲猜代码直接排障",
+      "example": "使用 diagnosing-bugs 技能排查导出大文件时偶发 OOM 的根因。"
+    },
+    "domain-modeling": {
+      "display_name": "领域建模与术语",
+      "short_description": "梳理代码库领域概念，编写或维护 GLOSSARY.md 与架构决策 ADR",
+      "category": "领域建模",
+      "when_to_use": "统一团队与 Agent 的业务术语，或沉淀重要架构决策记录",
+      "example": "使用 domain-modeling 技能为计费子系统梳理核心概念并生成 GLOSSARY.md。"
+    },
+    "ea": {
+      "display_name": "全权执行助理",
+      "short_description": "把复杂任务直接交办出去，由子代理分工推进并持续沉淀 Wiki 记忆",
+      "category": "多 Agent 协作",
+      "when_to_use": "希望少管上下文细节、持续委托推进多阶段长期事务时",
+      "example": "使用 ea 技能接手这个季度依赖升级计划，拆解推进并把进展记入项目 Wiki。"
+    },
+    "git-guardrails-claude-code": {
+      "display_name": "Git 危险操作护栏",
+      "short_description": "为 Claude Code 配置 PreToolUse 钩子拦截强推、硬重置等危险 Git 命令",
+      "category": "项目维护",
+      "when_to_use": "仅限 Claude Code 环境，需要强制拦截 git push/reset --hard 等破坏性命令",
+      "example": "使用 git-guardrails-claude-code 技能为当前项目安装危险 Git 命令拦截钩子。"
+    },
+    "grill-me": {
+      "display_name": "深度追问拷打",
+      "short_description": "通过持续追问打磨方案或设计，直到每个关键分支都明确落定",
+      "category": "需求澄清",
+      "when_to_use": "方案刚有雏形、存在隐含假设，想被逐项拷问补齐漏洞时",
+      "example": "使用 grill-me 技能拷打我这套多租户权限隔离设计方案。"
+    },
+    "grill-with-docs": {
+      "display_name": "追问并沉淀文档",
+      "short_description": "在深度追问打磨方案的同时，同步产出 ADR 和领域术语表",
+      "category": "领域建模",
+      "when_to_use": "既要澄清关键设计决策，又想把定下来的术语和理由直接落盘成文档",
+      "example": "使用 grill-with-docs 技能拷打同步引擎方案，并同步生成 ADR 与术语表。"
+    },
+    "grilling": {
+      "display_name": "决策压力访谈",
+      "short_description": "沿决策树逐项追问并主动查证代码事实，逼出清晰可执行的设计",
+      "category": "需求澄清",
+      "when_to_use": "需要高强度压力测试一个想法、技术选型或架构决策时",
+      "example": "使用 grilling 技能压力测试我们把配置中心迁移到本地文件的决定。"
+    },
+    "handoff": {
+      "display_name": "会话交接摘要",
+      "short_description": "将当前对话浓缩成高信噪比交接文档，方便下一个 Agent 无缝接手",
+      "category": "多 Agent 协作",
+      "when_to_use": "上下文快满了或准备换新会话继续干活，需要干净交接进度与关键文件",
+      "example": "使用 handoff 技能把当前的重构进度整理成给下一个会话的交接文档。"
+    },
+    "implement": {
+      "display_name": "按工单实现功能",
+      "short_description": "依据既有规约或工单一步步落地代码实现并完成验证",
+      "category": "功能开发",
+      "when_to_use": "已经拿到清晰的 Spec 或 Ticket，准备直接进入编码交付阶段",
+      "example": "使用 implement 技能按 #42 工单的要求实现 Webhook 重试队列。"
+    },
+    "implement-spec": {
+      "display_name": "按规约全量落地",
+      "short_description": "将 to-spec 和 to-tickets 产出的规约与工单按依赖顺序实现为代码",
+      "category": "功能开发",
+      "when_to_use": "完成了规约编写与工单拆分，需要按阻塞依赖逐个切片交付代码",
+      "example": "使用 implement-spec 技能按当前规约和工单列表推进整个功能模块开发。"
+    },
+    "improve-codebase-architecture": {
+      "display_name": "架构深化体检",
+      "short_description": "扫描代码库寻找模块深化重构机会，输出可视化 HTML 报告并逐项探讨",
+      "category": "架构设计",
+      "when_to_use": "代码库变臃肿、抽象过碎，想系统性找出最值得合并深化的重构点",
+      "example": "使用 improve-codebase-architecture 技能扫描 src/ 目录并生成架构深化建议报告。"
+    },
+    "loop-me": {
+      "display_name": "工作流规约访谈",
+      "short_description": "通过追问把个人或团队的重复工作回路整理成清晰可落地的工作流规约",
+      "category": "需求澄清",
+      "when_to_use": "想梳理日常高频重复流程并将其自动化或规范化时",
+      "example": "使用 loop-me 技能帮我梳理每周发版与变更日志整理的自动化工作流。"
+    },
+    "migrate-to-shoehorn": {
+      "display_name": "测试断言迁移",
+      "short_description": "将 TypeScript 测试文件中的 as 类型断言迁移到 shoehorn 类型安全工具",
+      "category": "功能开发",
+      "when_to_use": "TS 项目测试里充斥大量 `as any`/`as Foo` 构造部分测试数据时",
+      "example": "使用 migrate-to-shoehorn 技能把 tests/user.test.ts 中的 as 断言迁移为 fromPartial。"
+    },
+    "perfect-docs": {
+      "display_name": "专业文档体系",
+      "short_description": "按快速开始、学习、指南与参考四层结构编写或审计开源库文档站",
+      "category": "文档编写",
+      "when_to_use": "规划、重构或审查技术库文档站，确保代码示例与源码导出一致",
+      "example": "使用 perfect-docs 技能审计 docs/ 目录结构并指出缺失的 API 参考与断链。"
+    },
+    "pr": {
+      "display_name": "PR 说明撰写",
+      "short_description": "提炼变更动机、核心改动与验证结果，写出清晰好审的 Pull Request 正文",
+      "category": "代码审查",
+      "when_to_use": "准备提交 PR，希望审阅者一眼看懂背景、改动范围与测试证据",
+      "example": "使用 pr 技能根据当前分支 diff 和提交记录撰写一份清晰的 PR 说明。"
+    },
+    "prototype": {
+      "display_name": "一次性原型验证",
+      "short_description": "快速构建可抛弃的最小原型，直接验证状态模型、逻辑或 UI 交互手感",
+      "category": "架构设计",
+      "when_to_use": "靠空想拿不准状态流转或界面交互是否顺手，需要最快跑出实验样本",
+      "example": "使用 prototype 技能做一个极简交互原型，验证多选筛选器的状态重置逻辑。"
+    },
+    "research": {
+      "display_name": "一手资料调研",
+      "short_description": "基于高可信度官方文档与源码开展深度调研并输出 Markdown 结论",
+      "category": "项目理解",
+      "when_to_use": "需要核实 API 行为、技术方案细节或把阅读查证工作沉淀成文档时",
+      "example": "使用 research 技能调研 SQLite WAL 模式在 Windows 多进程下的锁行为并写报告。"
+    },
+    "retro": {
+      "display_name": "开发会话复盘",
+      "short_description": "复盘本次编码会话中的卡点、导航成本与规范缺口，沉淀改进项",
+      "category": "经验总结",
+      "when_to_use": "完成一次复杂任务或排障后，总结如何让下一次 Agent 协作更顺畅",
+      "example": "使用 retro 技能复盘刚才这次排查过程，看看有哪些约定值得补进项目规范。"
+    },
+    "scaffold-exercises": {
+      "display_name": "课程练习脚手架",
+      "short_description": "按规范生成包含题目、解答与讲解目录的课程练习结构并校验 Lint",
+      "category": "项目维护",
+      "when_to_use": "开发技术教程或课程仓库，需要批量生成标准格式的练习目录",
+      "example": "使用 scaffold-exercises 技能为第 3 章异步模式生成 4 个练习目录脚手架。"
+    },
+    "setup-matt-pocock-skills": {
+      "display_name": "工程技能初始化",
+      "short_description": "为当前仓库配置工单跟踪器、分诊标签体系和领域文档布局",
+      "category": "项目维护",
+      "when_to_use": "首次在某个仓库启用 Matt 工程技能套件前做一次性基础配置",
+      "example": "使用 setup-matt-pocock-skills 技能为当前仓库初始化本地工单和领域文档配置。"
+    },
+    "setup-ts-deep-modules": {
+      "display_name": "TS 深模块约束",
+      "short_description": "接入 dependency-cruiser 强制 TypeScript 包只能通过入口文件暴露接口",
+      "category": "架构设计",
+      "when_to_use": "想用自动化规则防止 TS monorepo 跨包私自导入内部实现文件时",
+      "example": "使用 setup-ts-deep-modules 技能为当前 TS 仓库配置 dependency-cruiser 模块边界检查。"
+    },
+    "software-factory": {
+      "display_name": "软件工厂架构",
+      "short_description": "用统一词汇设计自动处理工单、PR 与定时运行的 Agent 软件工厂",
+      "category": "架构设计",
+      "when_to_use": "规划由工单、代码托管、执行器与审查刹车组成的自动化研发流水线时",
+      "example": "使用 software-factory 技能帮我设计一套基于 GitHub Issues 和定时巡检的自动化维护工厂。"
+    },
+    "tdd": {
+      "display_name": "测试驱动开发",
+      "short_description": "严格遵循红-绿-重构循环，先写失败的行为测试再编写最小实现",
+      "category": "测试驱动开发",
+      "when_to_use": "开发新功能或修复 Bug，需要用测试锁定外部行为而非耦合内部实现",
+      "example": "使用 tdd 技能按红-绿-重构节奏实现配置文件的版本迁移解析器。"
+    },
+    "teach": {
+      "display_name": "工作区互动教学",
+      "short_description": "在当前工作区内按学习记录、任务关卡和参考资料体系化带练新技能",
+      "category": "经验总结",
+      "when_to_use": "想通过动手任务系统学习一门新技术、语言或架构概念时",
+      "example": "使用 teach 技能在这个工作区带我从零动手掌握 Rust 异步运行时原理。"
+    },
+    "to-questionnaire": {
+      "display_name": "决策问卷生成",
+      "short_description": "把当前无法单方面敲定的关键问题整理成结构化问卷发给干系人填写",
+      "category": "需求澄清",
+      "when_to_use": "需要向不在场的产品、客户或队友异步收集明确决策答案时",
+      "example": "使用 to-questionnaire 技能把这几个计费策略待定项整理成一份给产品经理的问卷。"
+    },
+    "to-spec": {
+      "display_name": "对话转产品规约",
+      "short_description": "直接将已讨论清楚的对话内容综合整理成正式规约并发布到工单系统",
+      "category": "需求表达",
+      "when_to_use": "已经通过追问聊透了方案，直接落盘成无废话的正式 Spec 文档",
+      "example": "使用 to-spec 技能把我们刚才敲定的离线同步方案整理成正式规约。"
+    },
+    "to-tickets": {
+      "display_name": "规约拆解工单",
+      "short_description": "将方案或规约拆分为带阻塞依赖关系的端到端切片（tracer-bullet）工单",
+      "category": "功能开发",
+      "when_to_use": "要把大规约拆成可独立交付、依赖清晰的开发任务单时",
+      "example": "使用 to-tickets 技能把刚才的规约拆解成带前置依赖顺序的开发工单。"
+    },
+    "triage": {
+      "display_name": "Issue 与 PR 分诊",
+      "short_description": "按状态机对外部 Issue 和 PR 进行分类、复现核实并产出可直接交付 Agent 的任务简报",
+      "category": "项目维护",
+      "when_to_use": "集中清理仓库积压的 Bug 报告、功能请求和外部贡献 PR 时",
+      "example": "使用 triage 技能分诊仓库中最新 10 个未标记的 Issue 并给出处理简报。"
+    },
+    "wait-what": {
+      "display_name": "重讲清晰版本",
+      "short_description": "打断刚才没讲明白的回复，换更直白清晰的方式重新表达",
+      "category": "需求表达",
+      "when_to_use": "觉得 Agent 上一条回复绕口、跳步或没说到点子上时",
+      "example": "使用 wait-what 技能，你刚才关于并发锁的解释太绕了，换个直白方式重新讲一遍。"
+    },
+    "wayfinder": {
+      "display_name": "大型项目探路图",
+      "short_description": "将超出单次会话容量的大型工程拆成共享决策工单地图，逐个攻克不确定性",
+      "category": "架构设计",
+      "when_to_use": "面对跨多轮会话、未知项众多的超大型项目，需要先探路再全面开工",
+      "example": "使用 wayfinder 技能为整套插件架构升级建立决策探路地图。"
+    },
+    "wizard": {
+      "display_name": "人工操作向导脚本",
+      "short_description": "生成交互式 Bash 向导脚本，一步步引导人工完成密钥配置、后台点击等必手动作业",
+      "category": "项目维护",
+      "when_to_use": "涉及云平台控制台点击、密钥录入、一次性迁移等只能由人执行的繁琐步骤",
+      "example": "使用 wizard 技能生成一个交互式脚本，引导我完成 Cloudflare 与 GitHub Secrets 配置。"
+    },
+    "writing-beats": {
+      "display_name": "写作节拍编排",
+      "short_description": "将零散素材编排成递进式写作节拍，确保每个概念在被引用前已铺垫清楚",
+      "category": "文档编写",
+      "when_to_use": "素材攒够了但不知怎么组织叙事顺序与逻辑递进时",
+      "example": "使用 writing-beats 技能把我这些技术笔记编排成一篇架构演进文章的节拍大纲。"
+    },
+    "writing-for-agents": {
+      "display_name": "Agent 文档编写指南",
+      "short_description": "编写与维护高质量 SKILL.md、AGENTS.md 和 CLAUDE.md 的核心工程原则",
+      "category": "文档编写",
+      "when_to_use": "新建或重构任何给 Agent 读的技能文件、全局规则或提示词文档时",
+      "example": "使用 writing-for-agents 技能审查并精简这个仓库的 AGENTS.md。"
+    },
+    "writing-fragments": {
+      "display_name": "写作素材挖掘",
+      "short_description": "发散探索并挖掘原始观点、案例与核心关键词，暂不急于定结构",
+      "category": "文档编写",
+      "when_to_use": "动笔前处于灵感探索期，想把脑子里的碎片想法充分挖出来",
+      "example": "使用 writing-fragments 技能帮我围绕多 Agent 协作踩坑挖掘原始写作素材。"
+    },
+    "writing-shape": {
+      "display_name": "逐段打磨成文",
+      "short_description": "将零散素材或节拍大纲逐段雕琢成结构紧凑、流畅可读的成品文章",
+      "category": "文档编写",
+      "when_to_use": "素材和逻辑顺序已确定，准备一段一段打磨成可发布的文章",
+      "example": "使用 writing-shape 技能根据这份节拍大纲逐段写成最终技术博客。"
+    }
+  }
+}
