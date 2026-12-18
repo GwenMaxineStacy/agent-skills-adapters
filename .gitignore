@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.skills.last-good/
+.build_stage_*/
+.rollback_stage_*/
+.old_*/
+.DS_Store
+Thumbs.db
