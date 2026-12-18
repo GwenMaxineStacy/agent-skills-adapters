@@ -1,0 +1,78 @@
+name: Build and Validate Adapted Skills
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "patches/**"
+      - "locales/**"
+      - "upstream/**"
+      - ".github/workflows/build-and-validate.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Fetch pinned upstream snapshots
+        run: |
+          python3 - << 'EOF'
+          import json, subprocess, pathlib
+
+          cache = pathlib.Path("../_upstream_cache").resolve()
+          cache.mkdir(parents=True, exist_ok=True)
+
+          for manifest_path in [pathlib.Path("upstream/matt.json"), pathlib.Path("upstream/pstack.json")]:
+              m = json.loads(manifest_path.read_text(encoding="utf-8"))
+              dest = cache / m["cache_dir"]
+              sha = m["pinned_sha"]
+              url = m["repo_url"] + ".git"
+              if m["source"] == "pstack":
+                  subprocess.run(["git", "clone", "--filter=blob:none", "--no-checkout", url, str(dest)], check=True)
+                  subprocess.run(["git", "-C", str(dest), "sparse-checkout", "init", "--no-cone"], check=True)
+                  subprocess.run(["git", "-C", str(dest), "sparse-checkout", "set", "/pstack", "/LICENSE", "/README.md"], check=True)
+                  subprocess.run(["git", "-C", str(dest), "fetch", "origin", sha], check=True)
+                  subprocess.run(["git", "-C", str(dest), "checkout", sha], check=True)
+              else:
+                  subprocess.run(["git", "clone", url, str(dest)], check=True)
+                  subprocess.run(["git", "-C", str(dest), "checkout", sha], check=True)
+          EOF
+
+      - name: Build 53 adapted skills
+        run: python3 scripts/build.py --upstream-cache ../_upstream_cache
+
+      - name: Validate repository and metadata
+        run: python3 scripts/validate.py
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Materialize built skills on main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add skills docs/CHEATSHEET.zh-CN.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(build): materialize 53 skills from pinned upstreams [skip ci]"
+            git push origin main
+          fi

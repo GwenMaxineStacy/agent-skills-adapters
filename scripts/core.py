@@ -31,6 +31,11 @@ EXPECTED_TOTAL_SKILLS = 53
 EXPECTED_MATT_COUNT = 39
 EXPECTED_PSTACK_COUNT = 14
 
+# Exclude upstream self-test fixture corpora unneeded at runtime (also keeps statechart under Magpie's 200-file UI cap)
+EXCLUDED_UPSTREAM_PREFIXES: dict[str, tuple[str, ...]] = {
+    "statechart": ("scripts/test/",),
+}
+
 
 class BuildError(RuntimeError):
     """Raised when a build, hash check, or patch operation fails."""
@@ -44,14 +49,18 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def hash_directory(directory: Path, exclude: set[str] | None = None) -> dict[str, str]:
+def hash_directory(
+    directory: Path,
+    exclude: set[str] | None = None,
+    exclude_prefixes: tuple[str, ...] = (),
+) -> dict[str, str]:
     exclude = exclude or set()
     hashes: dict[str, str] = {}
     for p in sorted(directory.rglob("*")):
         if not p.is_file():
             continue
         rel = p.relative_to(directory).as_posix()
-        if rel in exclude:
+        if rel in exclude or any(rel.startswith(pref) for pref in exclude_prefixes):
             continue
         hashes[rel] = sha256_file(p)
     return hashes

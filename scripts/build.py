@@ -16,6 +16,7 @@ from pathlib import Path
 
 from core import (
     BuildError,
+    EXCLUDED_UPSTREAM_PREFIXES,
     REPO_ROOT,
     apply_patches_strict,
     atomic_swap_dir,
@@ -141,9 +142,11 @@ def build_all(
                 if not src_dir.is_dir():
                     raise BuildError(f"Upstream skill path missing: {src_dir}")
 
+                excl_prefixes = EXCLUDED_UPSTREAM_PREFIXES.get(sid, ())
+
                 # Verify upstream source file hashes match pinned manifest
                 if verify_hashes and "upstream_hashes" in skill:
-                    actual_hashes = hash_directory(src_dir)
+                    actual_hashes = hash_directory(src_dir, exclude_prefixes=excl_prefixes)
                     expected_hashes = skill["upstream_hashes"]
                     if actual_hashes != expected_hashes:
                         added = sorted(set(actual_hashes) - set(expected_hashes))
@@ -158,7 +161,17 @@ def build_all(
                         )
 
                 dst_dir = staged_skills / sid
-                shutil.copytree(src_dir, dst_dir)
+                def _ignore_excluded(cur_dir: str, names: list[str], _src=src_dir, _prefs=excl_prefixes) -> list[str]:
+                    if not _prefs:
+                        return []
+                    rel_base = Path(cur_dir).relative_to(_src).as_posix()
+                    ignored = []
+                    for n in names:
+                        rel_item = n if rel_base == "." else f"{rel_base}/{n}"
+                        if any((rel_item + "/").startswith(p) or rel_item.startswith(p) for p in _prefs):
+                            ignored.append(n)
+                    return ignored
+                shutil.copytree(src_dir, dst_dir, ignore=_ignore_excluded)
 
                 # Apply strict patches if any
                 patch_dir = repo_root / "patches" / source_key / sid

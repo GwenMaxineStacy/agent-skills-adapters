@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from core import REPO_ROOT, hash_directory, load_all_manifests
+from core import EXCLUDED_UPSTREAM_PREFIXES, REPO_ROOT, hash_directory, load_all_manifests
 
 HIGH_RISK_PATTERNS = re.compile(
     r"PreToolUse|PostToolUse|--force|git push|delete|deploy|disable-model-invocation|"
@@ -97,7 +97,7 @@ def check_upstream(upstream_cache: Path, fetch: bool = False, repo_root: Path = 
             if not sdir.is_dir():
                 changed_skills.append({"id": sid, "status": "missing_or_moved", "risk": "high"})
                 continue
-            cur_hashes = hash_directory(sdir)
+            cur_hashes = hash_directory(sdir, exclude_prefixes=EXCLUDED_UPSTREAM_PREFIXES.get(sid, ()))
             old_hashes = s.get("upstream_hashes", {})
             if cur_hashes != old_hashes:
                 changed_files = sorted(
