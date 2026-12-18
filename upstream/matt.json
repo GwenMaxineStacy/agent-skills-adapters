@@ -1,0 +1,726 @@
+{
+  "schema_version": 1,
+  "source": "matt",
+  "author": "Matt Pocock",
+  "repo_url": "https://github.com/mattpocock/skills",
+  "default_branch": "main",
+  "pinned_sha": "61703f8f71d668e40369940cc95e0d758d02e67b",
+  "cache_dir": "mattpocock-skills",
+  "skills_root": "skills",
+  "license": "MIT",
+  "license_file": "licenses/MATT-POCOCK-MIT.txt",
+  "skills": [
+    {
+      "id": "ask-matt",
+      "upstream_path": "skills/engineering/ask-matt",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "PHASE-BOUNDARIES.md": "a8aa20158609ef39e2b308b6ba0660c91066838d07a867202e63a7744a88a3ed",
+        "SKILL.md": "e2256c5fe1e7a0e674eb7eb3fb5e0c70462d09cfd6ceb3dbe0afcaecc1cdbfbe",
+        "agents/openai.yaml": "bdffbc5a0a99ed1b6ef3253d251d755fd18162b9845972e380007f844b09b05c"
+      }
+    },
+    {
+      "id": "claude-handoff",
+      "upstream_path": "skills/in-progress/claude-handoff",
+      "audit_class": "D",
+      "compat_summary": "Claude Code 专属后台交接，跨平台请用 handoff",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留 Claude Code 专属实现（依赖 claude --bg）",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [
+        "claude CLI (--bg, agents)"
+      ],
+      "recommended_source": "agent-skills-adapters (Claude Code only)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "79357a18425d66d4c24048bedf83dceb79d3bba356f38014950f764a7fab4026",
+        "agents/openai.yaml": "2308a672978864633286fb9f0792b08657e501426b3f7883fc418d5d2eac5eb0"
+      }
+    },
+    {
+      "id": "code-review",
+      "upstream_path": "skills/engineering/code-review",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": false,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "agents/openai.yaml": "8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352"
+      }
+    },
+    {
+      "id": "codebase-design",
+      "upstream_path": "skills/engineering/codebase-design",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": false,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "DEEPENING.md": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
+        "DESIGN-IT-TWICE.md": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
+        "SKILL.md": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+        "agents/openai.yaml": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f"
+      }
+    },
+    {
+      "id": "diagnosing-bugs",
+      "upstream_path": "skills/engineering/diagnosing-bugs",
+      "audit_class": "C",
+      "compat_summary": "跨平台可用，已补充 Windows PowerShell HITL 脚本",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "新增 scripts/hitl-loop.template.ps1 并在 SKILL.md 补注",
+      "patch_dir": "patches/matt/diagnosing-bugs",
+      "disable_model_invocation": false,
+      "dependencies": [
+        "scripts/hitl-loop.template.sh",
+        "scripts/hitl-loop.template.ps1"
+      ],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+        "agents/openai.yaml": "3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b",
+        "scripts/hitl-loop.template.sh": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503"
+      }
+    },
+    {
+      "id": "domain-modeling",
+      "upstream_path": "skills/engineering/domain-modeling",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": false,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "ADR-FORMAT.md": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4",
+        "GLOSSARY-FORMAT.md": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
+        "SKILL.md": "d0ad21ef16c6d77ef309b24916c4a0fa38f54fed61b9ec07d31e6f26ac967092",
+        "agents/openai.yaml": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b"
+      }
+    },
+    {
+      "id": "ea",
+      "upstream_path": "skills/in-progress/ea",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "ea85dd879e71c3f782b882d9819902e5c5480fa35c0b9dc36fe69953c6c6da33",
+        "agents/openai.yaml": "47f4cfe0a27c6f0429462e2062111e1fec95a220e658b1a559bec70afeaf1ad1"
+      }
+    },
+    {
+      "id": "git-guardrails-claude-code",
+      "upstream_path": "skills/misc/git-guardrails-claude-code",
+      "audit_class": "D",
+      "compat_summary": "Claude Code 专属 PreToolUse Hook，保留平台专属定位",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留 Claude Code 专属实现；Windows 需 Git Bash + jq",
+      "patch_dir": null,
+      "disable_model_invocation": false,
+      "dependencies": [
+        "scripts/block-dangerous-git.sh",
+        "jq",
+        "Claude Code PreToolUse"
+      ],
+      "recommended_source": "agent-skills-adapters (Claude Code only)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "69b291d655626a01602b998a1836fcb93c058ede68dfafddfd71e87f17074764",
+        "agents/openai.yaml": "d53cd783fc0ac208dec9a4c267989284384785aab6422dccdaed42f9e40243ec",
+        "scripts/block-dangerous-git.sh": "234922b83c0a1737ee7300806c21ac0f389b07aaeb65c2d71ccedafbc5e1ea4b"
+      }
+    },
+    {
+      "id": "grill-me",
+      "upstream_path": "skills/productivity/grill-me",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+        "agents/openai.yaml": "c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b"
+      }
+    },
+    {
+      "id": "grill-with-docs",
+      "upstream_path": "skills/engineering/grill-with-docs",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
+        "agents/openai.yaml": "94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9"
+      }
+    },
+    {
+      "id": "grilling",
+      "upstream_path": "skills/productivity/grilling",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": false,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
+        "agents/openai.yaml": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+      }
+    },
+    {
+      "id": "handoff",
+      "upstream_path": "skills/productivity/handoff",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05",
+        "agents/openai.yaml": "5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28"
+      }
+    },
+    {
+      "id": "implement",
+      "upstream_path": "skills/engineering/implement",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "8985000d99a4634448f5c82000ef67e65aee9502355a9b90d0b4bc45207b3edb",
+        "agents/openai.yaml": "8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc"
+      }
+    },
+    {
+      "id": "implement-spec",
+      "upstream_path": "skills/engineering/implement-spec",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "345e208863ad4a5404e0a323b2db3b1d974993e1e9f1c49b3044e835a75d3db0",
+        "agents/openai.yaml": "fd41efb42c60c96320d6531be7e4bf15cbf5518cd652d57dff27ccffa46988e9"
+      }
+    },
+    {
+      "id": "improve-codebase-architecture",
+      "upstream_path": "skills/engineering/improve-codebase-architecture",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "HTML-REPORT.md": "deb066baae18bfb513f42895e3a805e3937720cb7966b4f41923055f69abc6b4",
+        "SKILL.md": "8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2",
+        "agents/openai.yaml": "c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1"
+      }
+    },
+    {
+      "id": "loop-me",
+      "upstream_path": "skills/in-progress/loop-me",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "e44d1cc3e760fb86ac42964c2a5f1fcac511715db50fb375f3f7be814de1eaa7",
+        "agents/openai.yaml": "b66fa10079957051be6a812f45e55b67ac394b71d5ba88349962b4c9205802c3"
+      }
+    },
+    {
+      "id": "migrate-to-shoehorn",
+      "upstream_path": "skills/misc/migrate-to-shoehorn",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": false,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "de4da4c11d924fac79c924b2ee3d2db4a5cb98386eb490a599119463d036ae72",
+        "agents/openai.yaml": "395c2db852e66a199f1cd07f7ed92d66cb6f0787460c5475926f1a5e778b699d"
+      }
+    },
+    {
+      "id": "perfect-docs",
+      "upstream_path": "skills/in-progress/perfect-docs",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": false,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "77d954d095ec75db277ed4e5e90e619ec5951c4be85ab2acb063dc0406a8f2e2",
+        "agents/openai.yaml": "74ca8cbf9638d07d8b88be028fb5e9435695402f24f6322d58a6fb3e7cb46221",
+        "examples.md": "97da1794bd3fec31850570c818d5500849f2597ca2ca1aa61d811176b09d2e68",
+        "guides.md": "e54d633cd0ff3121b221390e6000cd77f1d80eb315756a9c090cb55189ccc58c",
+        "learn.md": "608a30158ee2fc69342f02939f277eec9cce53f6e4faf9e1dc72e06be76050c7",
+        "links.md": "8832881e1bb4819351c9da37ba530c68a9b9f83649b5982cc1ac664a0bd6ea5f",
+        "reference.md": "4b9521bc1ba3d82b004b6949eb1d95ce889c3044a50a8e8b74f93db2efae20ee",
+        "style.md": "097f7f6b31f9593465f97ee313f9e602846a2e76f35db790b981c4d117fae472"
+      }
+    },
+    {
+      "id": "pr",
+      "upstream_path": "skills/engineering/pr",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": false,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "CREDITS.md": "a7a087127665d7298a72280ef6e19c41ad8404523712a788c8dc3ab414bc2497",
+        "SKILL.md": "ab63f1cf78647389edcd386c9427c5dfca27ed2836930c24773ffee834c19bcd",
+        "agents/openai.yaml": "2295b586624db4ef546f3fd4695492f039d941a46d8a1593a702ce3ca511b8ad"
+      }
+    },
+    {
+      "id": "prototype",
+      "upstream_path": "skills/engineering/prototype",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": false,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "LOGIC.md": "f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9",
+        "SKILL.md": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a",
+        "UI.md": "723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3",
+        "agents/openai.yaml": "5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc"
+      }
+    },
+    {
+      "id": "research",
+      "upstream_path": "skills/engineering/research",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": false,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33",
+        "agents/openai.yaml": "9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d"
+      }
+    },
+    {
+      "id": "retro",
+      "upstream_path": "skills/engineering/retro",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "627dbb53d8d985bac9c0b13013e0f343ae975edd8ab0a213f6a18c649f2ff0e1",
+        "agents/openai.yaml": "cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c"
+      }
+    },
+    {
+      "id": "scaffold-exercises",
+      "upstream_path": "skills/misc/scaffold-exercises",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": false,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "75f5c9d771606fb9762f16522efc954df11c324f87148d8ff069bce166257de9",
+        "agents/openai.yaml": "525b33913340bea7947ad2de17f2a7c5fb94be543345fe80ae753b9a44ba601d"
+      }
+    },
+    {
+      "id": "setup-matt-pocock-skills",
+      "upstream_path": "skills/engineering/setup-matt-pocock-skills",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "f127d9014f637ee69c6544477c81835fa675da82490e06aff6d3e6028092cacd",
+        "agents/openai.yaml": "9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939",
+        "domain.md": "593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9",
+        "issue-tracker-github.md": "ba87daa828db9353ba130f75a5d116a4cac77cffd0b349bf9ab10db72a9e3eb3",
+        "issue-tracker-gitlab.md": "d488d0f902b46549c6ac6818f065c6f4de910a80dfa77aaf8a87c5e3ab43cb29",
+        "issue-tracker-local.md": "53615e49ad8a9d0bcfc2435274bff8c8e9802b769f2565f729324390b3d67f8d",
+        "triage-labels.md": "ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa"
+      }
+    },
+    {
+      "id": "setup-ts-deep-modules",
+      "upstream_path": "skills/in-progress/setup-ts-deep-modules",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "c7356ee122a8a60d9f95d08d4a73b1156387699f91147a16e21c45e55af65a29",
+        "agents/openai.yaml": "159f680217d50747702620c05fd65734a152185b3219a8ca5ee4630878a354fa",
+        "dependency-cruiser.config.cjs": "25bed905b9261590226d572fd9630877f23c9a63d53be9c61ec74cf6103e9858"
+      }
+    },
+    {
+      "id": "software-factory",
+      "upstream_path": "skills/in-progress/software-factory",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "EXAMPLE-TASKS.md": "31c73748cd47b040fb11737f47634bba63b32cc6680000a9b22b6bc898155e49",
+        "GIT-HOSTS.md": "f6b453cd0b1601c329dcfbffcb4added077683a4b777c819530ff0a940b1147f",
+        "OBSERVABILITY-PLATFORMS.md": "c3bd68e1bd105ccdda407a7aa909807131a20117bbf510d1ad0cfefffa25cb4c",
+        "RUNNERS.md": "85aacfb9acac67948c1659562d60b52c2a13936faddd24de26c9094b35ff70e7",
+        "SKILL.md": "567326e926d5bab0548aad11effaa6aef3d4dfa1ed385af22413628f49a48285",
+        "TICKET-TRACKERS.md": "4b68a198d6c1a6d47f9ad7eb1f02cc3e60778a2b1610f8b2ac23f72230d575b2"
+      }
+    },
+    {
+      "id": "tdd",
+      "upstream_path": "skills/engineering/tdd",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": false,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+        "agents/openai.yaml": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
+        "mocking.md": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+        "tests.md": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
+      }
+    },
+    {
+      "id": "teach",
+      "upstream_path": "skills/productivity/teach",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "LEARNING-RECORD-FORMAT.md": "30873a44cb8cb5475617b166b0c9dbdc0bdb146289c6f273d9b3338ed5bacddf",
+        "MISSION-FORMAT.md": "8cacbb3c0644d3ae0ea4965564797099401a6930a23f7cf462918576587f2418",
+        "RESOURCES-FORMAT.md": "e9cacf34026e11a8d1c8f9de88abe5bcbf654f4ebdb25cae8c0de0d5f48f44ec",
+        "SKILL.md": "daddaa2b6bfad40135e2b422be1b9a6e8b240552d39177264c56ead9b3284add",
+        "agents/openai.yaml": "5856f3ae8aec742f1499c640aecdd5f1d6af5fa210a7c6ec794de8263a6f733f"
+      }
+    },
+    {
+      "id": "to-questionnaire",
+      "upstream_path": "skills/productivity/to-questionnaire",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b",
+        "agents/openai.yaml": "9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2"
+      }
+    },
+    {
+      "id": "to-spec",
+      "upstream_path": "skills/engineering/to-spec",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+        "agents/openai.yaml": "1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb"
+      }
+    },
+    {
+      "id": "to-tickets",
+      "upstream_path": "skills/engineering/to-tickets",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1",
+        "agents/openai.yaml": "21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090"
+      }
+    },
+    {
+      "id": "triage",
+      "upstream_path": "skills/engineering/triage",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "AGENT-BRIEF.md": "7f5f87fed3033df1b06e083c480f3e847b1fbb0647746b8a4c6a50f9f26ef44f",
+        "OUT-OF-SCOPE.md": "1fbf9b432130c6380aa65813b55553cfda150309b27c595e183f8e335b8a190d",
+        "SKILL.md": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf",
+        "agents/openai.yaml": "2e683717720cf456d165d0bb1a68bb600d0b6a8ccb61841c172e50d26f95351c"
+      }
+    },
+    {
+      "id": "wait-what",
+      "upstream_path": "skills/productivity/wait-what",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "d961bb37defd975c539427edb8f450cdbccdcdd552e213c1ece46676a7970905",
+        "agents/openai.yaml": "b41faadf741d51e4ea184148b2d1854d93f947aaf754c7844f70a00f04194999"
+      }
+    },
+    {
+      "id": "wayfinder",
+      "upstream_path": "skills/engineering/wayfinder",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "b607096a028c2c22e51d332beca34f31ae03c51a52d2e4c6aed3a2e7561ac514",
+        "agents/openai.yaml": "88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073"
+      }
+    },
+    {
+      "id": "wizard",
+      "upstream_path": "skills/engineering/wizard",
+      "audit_class": "C",
+      "compat_summary": "Bash 向导生成，Windows 需 Git Bash/WSL",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "在 SKILL.md 补注 Windows Git Bash/WSL 运行说明",
+      "patch_dir": "patches/matt/wizard",
+      "disable_model_invocation": false,
+      "dependencies": [
+        "template.sh",
+        "bash",
+        "gh (optional)"
+      ],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1",
+        "agents/openai.yaml": "98f44d682d58e262f160dc59a8befc365e0aa65820dd0261864af26aa8e59d83",
+        "template.sh": "d7f7010abe1d2b55b014025aab9fec00a02a09d305dfdd61adce89ceb174fea1"
+      }
+    },
+    {
+      "id": "writing-beats",
+      "upstream_path": "skills/in-progress/writing-beats",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "a96abafa2372eede8267d770138b322d6125da8adaa7ccf0a5e08e4ee13ee71e",
+        "agents/openai.yaml": "ddaef01da61d8e3c5f482c4403033c20cf5823f08a1dbf1d4c871670831d01e2"
+      }
+    },
+    {
+      "id": "writing-for-agents",
+      "upstream_path": "skills/productivity/writing-for-agents",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": false,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL-MECHANICS.md": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059",
+        "SKILL.md": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
+        "agents/openai.yaml": "eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b"
+      }
+    },
+    {
+      "id": "writing-fragments",
+      "upstream_path": "skills/in-progress/writing-fragments",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "298b0edd23df229183630de592ed8aa4289233560f2040691f6eb77caeaad4ea",
+        "agents/openai.yaml": "81167f25ee8ea1bb4b4958f12b6702ea972ad31b05e03ec91e39fa4bae0c2641"
+      }
+    },
+    {
+      "id": "writing-shape",
+      "upstream_path": "skills/in-progress/writing-shape",
+      "audit_class": "B",
+      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "f5e6c57bdd85178ace4a260c92f46da6b64ddee18215b461d875739c68976f72",
+        "agents/openai.yaml": "56de45430e23104ff178415f5ecf7821d51a9cfabd8814b1607ebf39da2ef5cd"
+      }
+    }
+  ]
+}

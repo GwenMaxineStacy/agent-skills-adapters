@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "source": "pstack",
+  "author": "Lauren Tan (poteto)",
+  "repo_url": "https://github.com/cursor/plugins",
+  "default_branch": "main",
+  "pinned_sha": "6ddd43568b1b1629fa4a51a7e834324e8fae88eb",
+  "cache_dir": "cursor-plugins",
+  "skills_root": "pstack/skills",
+  "license": "MIT",
+  "license_file": "licenses/LAUREN-TAN-PSTACK-MIT.txt",
+  "skills": [
+    {
+      "id": "arena",
+      "upstream_path": "pstack/skills/arena",
+      "audit_class": "C",
+      "compat_summary": "已适配跨 Agent 并行候选、模型路由与跨平台临时目录",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "解耦 ~/.cursor/rules/pstack-models.mdc、/tmp 与范围外 principle-* 依赖",
+      "patch_dir": "patches/pstack/arena",
+      "disable_model_invocation": true,
+      "dependencies": [
+        "git worktree",
+        "host parallel subagents",
+        "poteto-mode (optional)"
+      ],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "24366948a9546dcb7dfc15a5cf7a4571edd917a8c1efef060b458a0fad608053"
+      }
+    },
+    {
+      "id": "benchmark-checklist",
+      "upstream_path": "pstack/skills/benchmark-checklist",
+      "audit_class": "C",
+      "compat_summary": "已补充 Windows 性能监控与剖析等效命令",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留 Unix 命令并补注 Windows PowerShell/ETW 等效命令",
+      "patch_dir": "patches/pstack/benchmark-checklist",
+      "disable_model_invocation": true,
+      "dependencies": [
+        "OS profiling tools"
+      ],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "5efd79495e3eebf3b53814861330fe812458212958f8f009492e866c329161f6"
+      }
+    },
+    {
+      "id": "blast-radius",
+      "upstream_path": "pstack/skills/blast-radius",
+      "audit_class": "C",
+      "compat_summary": "已将范围外 unslop 改为可选依赖",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "将 unslop 标注为可选并内联简洁写作要求",
+      "patch_dir": "patches/pstack/blast-radius",
+      "disable_model_invocation": true,
+      "dependencies": [
+        "arena (optional)",
+        "unslop (out-of-scope, optional)"
+      ],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "4248d03e22365207d2e5f90c9542720f80a88a6b42fd542ef88dde3cf9f9223f"
+      }
+    },
+    {
+      "id": "correct",
+      "upstream_path": "pstack/skills/correct",
+      "audit_class": "C",
+      "compat_summary": "已明确尊重宿主 Git 提交与全局规则修改授权",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "补齐提交与指令文件修改的宿主权限/用户授权约束",
+      "patch_dir": "patches/pstack/correct",
+      "disable_model_invocation": true,
+      "dependencies": [
+        "git",
+        "CI/lint/typecheck"
+      ],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "e347045d00c967a0b831ef883cc6ac79d21329aa10b5968637df95de7febf0ba"
+      }
+    },
+    {
+      "id": "create-verification-skill",
+      "upstream_path": "pstack/skills/create-verification-skill",
+      "audit_class": "C",
+      "compat_summary": "已解耦 .cursor/skills 硬编码路径",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "将生成路径解耦为宿主项目技能目录 / Magpie Library",
+      "patch_dir": "patches/pstack/create-verification-skill",
+      "disable_model_invocation": true,
+      "dependencies": [
+        "references/feature-map-example/*",
+        "maintain-verification-skill"
+      ],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "d353973547bf8ad8977eca645f4cd4feaed0d32f4b43d1448f906b0a76c4d694",
+        "references/feature-map-example/README.md": "cb7bd782cf89968a4ba3d58a5151db837430db92d19a6f52a906973b77b516ba",
+        "references/feature-map-example/create-note.md": "644a44c74f35d38c2feb7cd05a0121fdebbb623e8dc376c185b565a581d1ccf7",
+        "references/feature-map-example/search.md": "6e87b9e7f2791a7776ba1bb83f371cd285c306c67f19d245cc4dd6ca3015c823"
+      }
+    },
+    {
+      "id": "how",
+      "upstream_path": "pstack/skills/how",
+      "audit_class": "C",
+      "compat_summary": "已将 Cursor Task 适配为通用独立只读子代理",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "将 Cursor Task/subagent_type 改为宿主授权的独立只读子代理",
+      "patch_dir": "patches/pstack/how",
+      "disable_model_invocation": true,
+      "dependencies": [
+        "host read-only subagent"
+      ],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "23d5cc79a449b9838242e7af5563aa8a4f0417bab136bbcc054b4bebc7284680"
+      }
+    },
+    {
+      "id": "in-your-own-words",
+      "upstream_path": "pstack/skills/in-your-own-words",
+      "audit_class": "B",
+      "compat_summary": "纯通用，仅增加中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "仅生成中文 agents/openai.yaml + allow_implicit_invocation: false",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad"
+      }
+    },
+    {
+      "id": "interrogate",
+      "upstream_path": "pstack/skills/interrogate",
+      "audit_class": "C",
+      "compat_summary": "已适配跨 Agent 独立对抗审查子代理",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "解耦 generalPurpose 与 Cursor 规则名，复用已适配的 arena 与 in-your-own-words",
+      "patch_dir": "patches/pstack/interrogate",
+      "disable_model_invocation": true,
+      "dependencies": [
+        "arena",
+        "in-your-own-words",
+        "git worktree"
+      ],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "3f3c2e9b8cf6b180dba9f32a4aff85e5691b09805232468e37a0ba45437a9984"
+      }
+    },
+    {
+      "id": "maintain-verification-skill",
+      "upstream_path": "pstack/skills/maintain-verification-skill",
+      "audit_class": "C",
+      "compat_summary": "已解耦 .cursor/skills 发现路径",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "支持多宿主项目技能目录发现 verify-* 技能",
+      "patch_dir": "patches/pstack/maintain-verification-skill",
+      "disable_model_invocation": true,
+      "dependencies": [
+        "create-verification-skill",
+        "host read-only subagents"
+      ],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "515c0eaa054b3f6be1b1fb06f2c2f173c80fddb58bbcac57576f89c479bc68e8"
+      }
+    },
+    {
+      "id": "poteto-mode",
+      "upstream_path": "pstack/skills/poteto-mode",
+      "audit_class": "C",
+      "compat_summary": "已解耦 Cursor 调度/模型/越权规则并标注范围外可选依赖",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "适配子代理调度、宿主权限优先级与范围外 30+ 技能降级",
+      "patch_dir": "patches/pstack/poteto-mode",
+      "disable_model_invocation": true,
+      "dependencies": [
+        "worker.md",
+        "playbooks/*",
+        "scripts/*",
+        "out-of-scope: 24 principle-*, architect, swarm, unslop, technical-writing, no-comments, show-me-your-work, figure-it-out, setup-pstack, cursor-team-kit"
+      ],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "7aa026dc1fad7db0ea1ff39171e6b768ee99d03a7f46d0b9cd38973511251d81",
+        "playbooks/authoring-a-skill.md": "f6a13a445c360b48d6cd72780ac01955f45b82826476efe0e67c7559329407aa",
+        "playbooks/autonomous-run.md": "613c7b3079779ecfa27e1fb41a082711b5a1207e720b87f75c3aaa9b25aac480",
+        "playbooks/autopilot-full.md": "2a8856b7e11590f6faba87c11520e0a20f46c78dbfdaac5eceab48ea308bf787",
+        "playbooks/autopilot-stack.md": "3dc6961df12a74a917571c21de482b42939b728cb4879d1852c51fd9fbabd152",
+        "playbooks/babysit.md": "06fed1fa997c8899d7365fb0f21c0177084fcb8d0561841d2eca753660f63a85",
+        "playbooks/bug-fix.md": "eef68686ea0128d36979c39ce88f5cd5c248eb4e58f1ca3229692b9902961170",
+        "playbooks/eval.md": "196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f",
+        "playbooks/feature.md": "beb7b527049eab12052deac8a32e6ee7f6cf26e7ebffb3c3f5d6cead1ec7df7e",
+        "playbooks/hillclimb.md": "a1d71e026d648991646533539939641f33508d5a02340f5041482ddd58116216",
+        "playbooks/investigation.md": "1009fdb6596a9c06cb93e224ec86bfb60226f2c603474c968a4f2c2983e96a69",
+        "playbooks/multi-phase-plan.md": "98e0ed1acc5410fd23ed52cc399346c7c3f83f9f6f7068f8cc52d95ff84ab653",
+        "playbooks/opening-a-pr.md": "a14cf04833cd6a3eb899fb8814759c937294d0faa3da1ef09d568f45002026b4",
+        "playbooks/pause-safely.md": "77968cfe5f4a71a8cd33e0ae8ffcdbd88dd693a212c240457773e6c40c96c21d",
+        "playbooks/perf-issue.md": "0eb3130e34798cdc0971eb1b3582856cb81023ccab0abeb64301458660be15a1",
+        "playbooks/prototype.md": "7aa1f52c691c3d46d5afc527b23f90977fce869ce33573c73c81a4c7f0cde962",
+        "playbooks/refactoring.md": "f11ff3c3ff0ea09d3ce2db0a3c11be3a3c11c279c04b83324723d0e0f984755b",
+        "playbooks/runtime-forensics.md": "79634d9bbc1a6fef3fa5c852c1c723d525f7fab45568e9637121e4afc058405f",
+        "playbooks/session-pickup.md": "15a6b61eeb89e2dd66ab8254f7c6807694a06eb103342983a7620f10c942ecf9",
+        "playbooks/shipping.md": "486a6211859eeacfc9a85c7a9d2632b7dddecad189a6b2551212ef274ef1d85c",
+        "playbooks/trace-forensics.md": "a2d5e20b544835755407b9bdd945e2b595d2e5f826b44c438cbadf92e7efd797",
+        "playbooks/visual-parity.md": "950ca51999a6454c98eee6bcbc3d1bbe501a4e3a5d5439b6f6ddc378991b256c",
+        "playbooks/worktree-cleanup.md": "2d4d3dcc9e4ddff4770c5f2a254c7915e6bbed968861cfa0c3c45bd04f99b3a5",
+        "references/bugbot-triage.md": "b2d146c770d8d3593e1ef3d77b668039b8e1f78093ea1a86f1d45d7f99614309",
+        "scripts/bootstrap.ts": "ccd2ed08fd9da9d0d942e5f2491cfc74bb92d8a08fa51755e0da1ac8de287361",
+        "scripts/bun.lock": "667d9cf7222e9aae3fa42a4be383e657784216e9df115da02227fbc5ac7bbe46",
+        "scripts/package.json": "0b7aa62edc524bf9d3f735b17f10ab7fea22797b80b7edc4a91620a570332d13",
+        "scripts/watch-pr/cli.test.ts": "a35592b4c6da96caf8d47987e9cd503fab6c7774ab87d11a43f24b4b5df2a9d1",
+        "scripts/watch-pr/cli.ts": "89c08863089181a232be782c4b2ed90a1552f44aeecb0dcb7aac2c623620e680",
+        "scripts/watch-pr/fakes.test-helper.ts": "cf0c5ee61b4a73444c1b775cfb6c81a40d312e055dd21a1f5eae6276e54de13f",
+        "scripts/watch-pr/github.test.ts": "9d9f644388f3516364d47f5eb96c1f977dd6f560bd6005b660d90d3b367cf4b9",
+        "scripts/watch-pr/github.ts": "7ba193190d488c8ce0982c85234ebea026e9a595703e99a3c3df0fcd640ddd18",
+        "scripts/watch-pr/policy.test.ts": "7ee38c20ed605f4a255f1f78e5a4be56b3563fcd8d3d65cfeea58d44c3f58d53",
+        "scripts/watch-pr/policy.ts": "2d4823aeea788acab258ec60eb52e7b9e3a23a6649850af128d6ada5c33d7778",
+        "scripts/watch-pr/render.ts": "2b709e86628d5b8fdb61f860e60ababc342b0626c67576305442cf548283a604",
+        "scripts/watch-pr/tsconfig.json": "1ecccc72320b086c63ce3f73c959896fd747363e63553b3b1136296ea4069e45",
+        "scripts/watch-pr/types.compile.ts": "621af4c9a664fbf699a9737efccdc248abb416df8819c9dc5f824beae2b9b1d6",
+        "scripts/watch-pr/types.ts": "daa66c56220bae084c18cc6d3b0a2c66c0e72206d298e40973b44ee085ce16d2",
+        "scripts/watch-pr/watch-pr": "d955603be6cc0e8b8ffcec722f635192b2261410b1f2929abea94480e47eb5d4",
+        "scripts/worktree-audit.sh": "06be04b38346ded24ce761d373726f98cd9b9737f20ec98214e88b5f08f521b8",
+        "worker.md": "d051060527ab1649fb1e69d1e7d416950264f9955c3de3635c0d63569f1b90d8"
+      }
+    },
+    {
+      "id": "reframe",
+      "upstream_path": "pstack/skills/reframe",
+      "audit_class": "B",
+      "compat_summary": "纯通用，仅增加中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "仅生成中文 agents/openai.yaml + allow_implicit_invocation: false",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [
+        "web browsing for link verification"
+      ],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "1e2e8a11da838c9169dae6fb71257041cf4e91d58862d1629354648b9bd458f3"
+      }
+    },
+    {
+      "id": "sharpen",
+      "upstream_path": "pstack/skills/sharpen",
+      "audit_class": "B",
+      "compat_summary": "纯通用，仅增加中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "仅生成中文 agents/openai.yaml + allow_implicit_invocation: false",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "aac4f8e6a1ffd70e3763314db37d3c2eb0cfea08bc63e98907aca6dae0343031"
+      }
+    },
+    {
+      "id": "statechart",
+      "upstream_path": "pstack/skills/statechart",
+      "audit_class": "B",
+      "compat_summary": "上游已原生支持 Windows Node 22.18+，仅增加中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "保留原版 55 个运行时文件（排除 scripts/test/），生成中文 agents/openai.yaml",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [
+        "Node 22.18+/23.6+ or Bun/Deno",
+        "mise+Java+TLC (TLA+)",
+        "Lean v4.34.1 (Lean 4)",
+        "pele@1.9.0 (SVG)"
+      ],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "2797da48cd8378b4667fca315d535f21340872763934db950b120ebb578f9e47",
+        "references/render.md": "bc96fbf39d013fd8f580fba0a3a4edd49e939bf7e9c03f4f045cb6d13d897f84",
+        "scripts/backends/cfg.ts": "aea4d8766d214e7fa08f4881f1037319655e75eb56652e1b6d5d4f13a162e3e1",
+        "scripts/backends/mermaid.ts": "ce293d34ce3928d93329bd6d1a889d5722620008dae4339add79ef226c3f9b88",
+        "scripts/backends/plain-text.ts": "e2bedb855eb3806ec3fe7a7bfa49baa309fb4cf0da425b5fe1e0686268ce255a",
+        "scripts/backends/report.ts": "730b4048578ab0468e1581f16fec60b246e321161effb68e481efb373f0f2501",
+        "scripts/frontends/config.ts": "5eeab1e755f20a2c83b408c6503fdc9c6b10c971d8dedad3f912bd15f9763daf",
+        "scripts/frontends/dot.ts": "cd2e681ff58c759ddeaa17c2f3d4af1f0c3e71273566be555187b5d0e7767dac",
+        "scripts/frontends/marks.ts": "eb0120e61a4004a435c7b7c46916da9dc8b2fa8696ed0d3eb64dc953fed3ab11",
+        "scripts/frontends/messages.ts": "36bfc6fb3ffa86897661efb2aa67bd95b55a4da9a3e952831f6e0668826b4b92",
+        "scripts/frontends/spec.ts": "450cdfc8d0577a96818ca3697efebbbf70b530a4ba7e3eee03cf1ba8d3f1a0fd",
+        "scripts/frontends/trace.ts": "7d083cf89b81c41556fc3fd5f07019886e0f6783c632475e7181ac4b81887367",
+        "scripts/frontends/value.ts": "7c54be394b7a10f60591858a0f08fb1e8dc0941df1f38ede07fbe7719ff56da0",
+        "scripts/frontends/verdict.ts": "0d0a9d6b6d6da5a7c48851b86d9d041f22982404dda6288795a1715138d7008b",
+        "scripts/frontends/view.ts": "2c0af8939321c5aaed4b6ecac8ce6a98d0e6774d8bd15d4b02fe4f406b8c9620",
+        "scripts/ir.ts": "5602beca4e4ac08421cfa07e4da989f0e75439f1d136cc923226909e771dc7ff",
+        "scripts/janitor.ts": "defac41e4cbfca3044c5078c544a0667f857a610c500c5ec96cb3bfaeec7120b",
+        "scripts/kill.ts": "058df69d1184029e55d7e81b4fd37a6dc8557c9208979fb7032482d5ab0db448",
+        "scripts/lean/Extract.lean": "61facbc8670af16694ce8ebdf46d1952f2cc17ccb21fcbdda7bb913f638a973e",
+        "scripts/lean/backends/lemma-chart.ts": "c90c125007747336a47c49c5c07fdbb414fd77773d7f58f1d526fd92a05472e4",
+        "scripts/lean/backends/mermaid.ts": "d199fc34b2d7fe880ccccdfb19c2a27808d9cbbaf9300b5ae84034f369d70e7d",
+        "scripts/lean/backends/proof-chart.ts": "e6655614a47d6319579588899daa59ebb45806721e0d04504b26e12d276de9f3",
+        "scripts/lean/backends/report.ts": "794fc1df2b7321d6d8f3c3e3879f84b50c29fffbdc7018c91a611d7508fa05c2",
+        "scripts/lean/frontends/facts.ts": "cbeff21342242e5ed0f714e5c3c930ca3dcf40513bdf89bd1b0fa9f5eb505759",
+        "scripts/lean/frontends/view.ts": "deaaf238594b757b95ecf1632411b4b61bf6a34e78421535e839a9fe718e8260",
+        "scripts/lean/ir.ts": "98cd1b1ee803e6ff91610e630dd371330571664ae2053c64cf932b6dd84a0503",
+        "scripts/lean/passes/attribute.ts": "dbe3315db2d3dcb32998dbed0cfeec6bc5360b55dbc3e4fee4c5f12e079176ab",
+        "scripts/lean/passes/blocks.ts": "109a3e45ee6f27f986e55ac327a47939615c67b55f8ee4ff9ab7850b58ebfe99",
+        "scripts/lean/passes/budget.ts": "49869391e08720abb1e75e5dc8ebf1fe83ed83f80d8810d8b6628d10f27cfae9",
+        "scripts/lean/passes/check.ts": "89cae883e2e5592abfff145ad1286c12953d7a5476eb68da747c7fc4d7fc0ace",
+        "scripts/lean/passes/contract.ts": "f5ff285e501409e3e7f9b2e36d6ff275e2e2bc2b9f856a9367adf684e0c27911",
+        "scripts/lean/passes/fold.ts": "02ad1e9839a7b8cd531311ff4354a63b47537682d9ab142aa010bcc4579ca907",
+        "scripts/lean/passes/inline.ts": "bbf380d3d6808c8cb728c4f42cfbd8418514903f656916d8ad7a2f01d53d6ba0",
+        "scripts/lean/passes/mark.ts": "4516f74b77b0881d1c835daa1d963d8524d270e38c00da0741479d9b0e991a45",
+        "scripts/lean/passes/reduce.ts": "ad0c7405e9362ddc32d609fcefbc290270046bcf693f022ab9e419221de16151",
+        "scripts/lean/passes/trust.ts": "ca1796c6b94d6ab25025d0b27ea4944973ec24ad4a594fb80a20e507097d848c",
+        "scripts/lean/passes/view-lemmas.ts": "c119f8fcc76dfcf8e0fae348abd44772dd37fdbab710d86725b6eec9a49310f8",
+        "scripts/lean/pipeline.ts": "d52436adf46a06c01d14e587a5ef1b2067647927415f82726fb4e6ad44791a2e",
+        "scripts/lean/run.ts": "ae42db5267daf109f64c73908bcec379908582862091a34273324303cf148257",
+        "scripts/lean/toolchain.ts": "765eb8738cd597b8b07618d121677e96729ccfdb7b9b8e182f0caacfc9add65d",
+        "scripts/package.json": "2c36842f391275b0f343a38947560adee155fab4a744eacef1e595e9f07c4e3d",
+        "scripts/passes/annotate.ts": "dc8eeee09c3a9a0c060f32fb1d554e01bd80e5265751cdeb041ef3e19561b92a",
+        "scripts/passes/label.ts": "b5ef402369c5e7846be1fd39165e95cbfe715fc36eb9331a0401b26523c539c9",
+        "scripts/passes/lift.ts": "8977dddc6c93bb2e3914d5b50760eb66876107ba51e2b8cf9e18611b4c40c89c",
+        "scripts/passes/loop-check.ts": "07d459385849aa35834040bf34e279c39baba68244ec9da17c57703a6ee8e2d4",
+        "scripts/passes/paths.ts": "9af1066b007ef86cb05c5e278eef09f090f1e46eb91d356e5146edbd4fee4ec7",
+        "scripts/passes/reach.ts": "b52b38f926814937b733221b40bd31075a69a2fb91ecbce2164752a8684bc5d6",
+        "scripts/passes/region-check.ts": "8a6e0618740a14bb7048f6563b4324958177f4685d4d6d90364cc6245b1498b4",
+        "scripts/passes/regions.ts": "d740ebfdbb5ec7b4984412a635a596b43af7a77b8bcb49a1463c8afa75299f72",
+        "scripts/pipeline.ts": "8aa8d9295ab6762f7f2ffae91a0aee98b1a1314747c875edba4598fdab8ed543",
+        "scripts/run.ts": "fb6ec4a1835a15e6e72df28bb932b8df5a4c04c5de6f9c270fd63ff5cd148dc7",
+        "scripts/statechart": "aeffb7077850fd4c225e3d18049ca6ed7b988cf48e88cd8463526a7feaa74d13",
+        "scripts/statechart.ts": "52c00116bfb1a956882f00923c14c88c560a0fb6989953da746447cae25649a6",
+        "scripts/tsconfig.json": "6bb2af53f7b251328e6117cd4fb761468dc4d4b96085d31a19304ccb73c32cc1",
+        "scripts/worker.ts": "9a2ef071a41d68a93d67b4723558307d09bfbf9ff7c17591d5d797710a589f58"
+      }
+    },
+    {
+      "id": "why",
+      "upstream_path": "pstack/skills/why",
+      "audit_class": "B",
+      "compat_summary": "纯通用，仅增加中文显示元数据",
+      "adaptation_version": "1.0.0",
+      "adaptation_reason": "仅生成中文 agents/openai.yaml + allow_implicit_invocation: false",
+      "patch_dir": null,
+      "disable_model_invocation": true,
+      "dependencies": [
+        "git log / PR history"
+      ],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "static_and_build_verified",
+      "upstream_hashes": {
+        "SKILL.md": "6b65b3180f1f1bd3b696d7933daf900747410c82931d220a3f57a98addb1c0fd"
+      }
+    }
+  ]
+}
