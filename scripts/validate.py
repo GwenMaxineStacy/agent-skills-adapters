@@ -1,32 +1,46 @@
 #!/usr/bin/env python3
-"""Static validator for agent-skills-adapters.
+"""Static and clean-room tree validator for agent-skills-adapters.
 
-Checks all 16 static invariants required for release readiness.
+Checks all 18 invariants required for release readiness, including:
+- 40-char git commit SHAs and 64-char lowercase hex SHA-256 manifest validation
+- Exact patch-target accounting (unpatched files inside patched skills must still match upstream byte-for-byte; no extra files allowed)
+- Full clean-room reconstruction & file-by-file comparison against skills/ and docs/CHEATSHEET.zh-CN.md whenever upstream_cache is available
+- Optional --diff-base manifest drift check against unrelated hash edits
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import re
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 import yaml
 
+from build import RELEASE_CHEATSHEET_REL, stage_expected_skills
 from core import (
+    BuildError,
     EXPECTED_MATT_COUNT,
     EXPECTED_PSTACK_COUNT,
     EXPECTED_TOTAL_SKILLS,
     REPO_ROOT,
-    hash_directory,
-    load_all_locales,
     format_openai_short_description,
+    hash_directory,
+    inspect_patch_targets,
+    is_valid_git_sha1,
+    is_valid_sha256,
+    load_all_locales,
     load_all_manifests,
     parse_frontmatter,
 )
+from sync_upstream import load_manifests_from_git_ref, verify_manifest_diff
 
 SECRET_PATTERNS = [
     re.compile(r"ghp_[A-Za-z0-9]{20,}"),
+    re.compile(r"gho_[A-Za-z0-9]{20,}"),
     re.compile(r"github_pat_[A-Za-z0-9_]{20,}"),
     re.compile(r"sk-[A-Za-z0-9]{20,}"),
     re.compile(r"AIza[0-9A-Za-z\-_]{35}"),
@@ -34,9 +48,15 @@ SECRET_PATTERNS = [
 ]
 
 MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#\s]+)\)")
+DEFAULT_UPSTREAM_CACHE = REPO_ROOT.parent / "_upstream_cache"
 
 
-def validate_repo(repo_root: Path = REPO_ROOT) -> list[str]:
+def validate_repo(
+    repo_root: Path = REPO_ROOT,
+    upstream_cache: Path | None = DEFAULT_UPSTREAM_CACHE,
+    require_upstream_cache: bool = False,
+    diff_base: str | None = None,
+) -> list[str]:
     errors: list[str] = []
 
     # 1. Licenses exist
@@ -54,6 +74,9 @@ def validate_repo(repo_root: Path = REPO_ROOT) -> list[str]:
 
     for m in manifests:
         src = m["source"]
+        pinned_sha = m.get("pinned_sha")
+        if not is_valid_git_sha1(pinned_sha):
+            errors.append(f"[{src}] Invalid 40-char lowercase hex pinned_sha: {pinned_sha!r}")
         counts[src] = len(m["skills"])
         for s in m["skills"]:
             sid = s["id"]
@@ -89,6 +112,17 @@ def validate_repo(repo_root: Path = REPO_ROOT) -> list[str]:
             errors.append(f"[{sid}] Built directory missing")
             continue
 
+        # Validate every upstream_hashes entry format (64-char lowercase hex SHA-256)
+        upstream_hashes = s.get("upstream_hashes", {})
+        if not isinstance(upstream_hashes, dict) or not upstream_hashes:
+            errors.append(f"[{sid}] Missing or empty upstream_hashes in manifest")
+            upstream_hashes = {}
+        for rel_k, h_val in upstream_hashes.items():
+            if not is_valid_sha256(h_val):
+                errors.append(
+                    f"[{sid}] Invalid 64-char lowercase hex SHA-256 for '{rel_k}': {h_val!r}"
+                )
+
         # Locale checks
         loc = locales.get(sid)
         if not loc:
@@ -115,7 +149,6 @@ def validate_repo(repo_root: Path = REPO_ROOT) -> list[str]:
         if not fm.get("description") or not isinstance(fm["description"], str):
             errors.append(f"[{sid}] Missing/invalid frontmatter description")
 
-        # Verify invocation policy preserved
         expected_dmi = bool(s.get("disable_model_invocation", False))
         actual_dmi = bool(fm.get("disable-model-invocation", False))
         if expected_dmi != actual_dmi:
@@ -143,7 +176,7 @@ def validate_repo(repo_root: Path = REPO_ROOT) -> list[str]:
             except Exception as e:
                 errors.append(f"[{sid}] Invalid agents/openai.yaml: {e}")
 
-        # Verify relative markdown links inside SKILL.md point to existing files (ignoring fenced/inline code examples)
+        # Verify relative markdown links inside SKILL.md point to existing files (ignoring code spans/fences)
         body_no_code = re.sub(r"```.*?```", "", body, flags=re.S)
         body_no_code = re.sub(r"`[^`]+`", "", body_no_code)
         for target in MD_LINK_RE.findall(body_no_code):
@@ -153,15 +186,32 @@ def validate_repo(repo_root: Path = REPO_ROOT) -> list[str]:
             if not ref_path.exists():
                 errors.append(f"[{sid}] Broken relative link in SKILL.md: {target}")
 
-        # Verify unmodified files match upstream hashes; modified files have patch docs
+        # Exact patch-target accounting: even in patched skills, unpatched files MUST match upstream_hashes,
+        # and no undocumented extra files may exist.
         actual_hashes = hash_directory(sdir)
-        upstream_hashes = s.get("upstream_hashes", {})
         patch_dir = repo_root / "patches" / src_key / sid
-        has_patch = patch_dir.is_dir() and (
-            any(patch_dir.glob("*.patch")) or (patch_dir / "additions").is_dir()
-        )
+        try:
+            patched_targets, added_targets = inspect_patch_targets(patch_dir)
+        except BuildError as e:
+            errors.append(f"[{sid}] {e}")
+            patched_targets, added_targets = set(), set()
+
+        has_patch = bool(patched_targets or added_targets)
         if has_patch and not (patch_dir / "README.md").is_file():
             errors.append(f"[{sid}] Patch directory missing README.md explanation")
+
+        expected_built_files = set(upstream_hashes) | added_targets | {"agents/openai.yaml"}
+        extra_built_files = sorted(set(actual_hashes) - expected_built_files)
+        if extra_built_files:
+            errors.append(f"[{sid}] Unexpected extra file(s) in built skill: {extra_built_files}")
+
+        for added_rel in sorted(added_targets):
+            if added_rel not in actual_hashes:
+                errors.append(f"[{sid}] Declared patch addition missing from built skill: {added_rel}")
+
+        for patched_rel in sorted(patched_targets):
+            if patched_rel not in upstream_hashes:
+                errors.append(f"[{sid}] Patch targets non-upstream file: {patched_rel}")
 
         for rel, up_hash in upstream_hashes.items():
             if rel == "agents/openai.yaml":
@@ -169,7 +219,7 @@ def validate_repo(repo_root: Path = REPO_ROOT) -> list[str]:
             cur_hash = actual_hashes.get(rel)
             if cur_hash is None:
                 errors.append(f"[{sid}] Upstream file missing from build: {rel}")
-            elif cur_hash != up_hash and not has_patch:
+            elif rel not in patched_targets and cur_hash != up_hash:
                 errors.append(f"[{sid}] Unpatched file differs from upstream hash: {rel}")
 
         # Secret scan across text files
@@ -181,19 +231,109 @@ def validate_repo(repo_root: Path = REPO_ROOT) -> list[str]:
                 if pat.search(content):
                     errors.append(f"[{sid}] Potential secret detected in {p.relative_to(sdir)}")
 
+    # Clean-room full-tree reconstruction & byte-for-byte comparison against skills/ and CHEATSHEET
+    if require_upstream_cache and (upstream_cache is None or not upstream_cache.is_dir()):
+        errors.append(f"Required upstream cache directory not found: {upstream_cache}")
+    elif not errors and upstream_cache is not None and upstream_cache.is_dir():
+        clean_tmp = Path(tempfile.mkdtemp(prefix=".validate_cleanroom_"))
+        try:
+            expected_skills_dir = clean_tmp / "skills"
+            scratch_dir = clean_tmp / "scratch"
+            scratch_dir.mkdir(parents=True, exist_ok=True)
+            _, expected_cheatsheet = stage_expected_skills(
+                upstream_cache=upstream_cache,
+                staged_skills=expected_skills_dir,
+                scratch_root=scratch_dir,
+                repo_root=repo_root,
+                verify_hashes=True,
+            )
+            for _, s in all_skills:
+                sid = s["id"]
+                exp_map = hash_directory(expected_skills_dir / sid)
+                act_map = hash_directory(skills_dir / sid)
+                if exp_map != act_map:
+                    diff_files = sorted(
+                        (set(exp_map) ^ set(act_map))
+                        | {k for k in set(exp_map) & set(act_map) if exp_map[k] != act_map[k]}
+                    )
+                    errors.append(
+                        f"[{sid}] Published directory diverges from clean-room build on: {diff_files}"
+                    )
+
+            cs_path = repo_root / RELEASE_CHEATSHEET_REL
+            if not cs_path.is_file():
+                errors.append(f"Missing generated cheatsheet: {RELEASE_CHEATSHEET_REL}")
+            elif cs_path.read_text(encoding="utf-8") != expected_cheatsheet:
+                errors.append(f"{RELEASE_CHEATSHEET_REL} is out of sync with upstream/locales metadata")
+        except BuildError as e:
+            errors.append(f"Clean-room reconstruction failed: {e}")
+        finally:
+            shutil.rmtree(clean_tmp, ignore_errors=True)
+
+    # Optional git diff-base check against unrelated manifest hash edits
+    if diff_base:
+        if upstream_cache is None or not upstream_cache.is_dir():
+            errors.append(f"--diff-base requires a valid --upstream-cache: {upstream_cache}")
+        else:
+            try:
+                base_m = load_manifests_from_git_ref(diff_base, repo_root=repo_root)
+                cur_m = {
+                    name: json.loads((repo_root / "upstream" / name).read_text(encoding="utf-8"))
+                    for name in ("matt.json", "pstack.json")
+                }
+                errors.extend(verify_manifest_diff(base_m, cur_m, upstream_cache))
+            except BuildError as e:
+                errors.append(str(e))
+
     return errors
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate built skills and metadata")
-    parser.parse_args()
-    errors = validate_repo()
+    parser.add_argument(
+        "--upstream-cache",
+        type=Path,
+        default=DEFAULT_UPSTREAM_CACHE,
+        help="Path containing cloned upstream repositories for clean-room tree verification",
+    )
+    parser.add_argument(
+        "--no-upstream-cache",
+        action="store_true",
+        help="Run offline static & patch-target validation without clean-room upstream comparison",
+    )
+    parser.add_argument(
+        "--require-upstream-cache",
+        action="store_true",
+        help="Fail if --upstream-cache is absent",
+    )
+    parser.add_argument(
+        "--diff-base",
+        type=str,
+        default=None,
+        help="Git ref (e.g. origin/main) to verify manifest hash changes against upstream git diffs",
+    )
+    args = parser.parse_args()
+
+    cache_arg = None if args.no_upstream_cache else args.upstream_cache
+    errors = validate_repo(
+        upstream_cache=cache_arg,
+        require_upstream_cache=args.require_upstream_cache,
+        diff_base=args.diff_base,
+    )
     if errors:
         print(f"VALIDATION FAILED ({len(errors)} errors):", file=sys.stderr)
         for err in errors:
             print(f"  - {err}", file=sys.stderr)
         return 1
-    print("VALIDATION PASSED: all 53 skills, hashes, frontmatter, openai.yaml, links, licenses, and secret scans clean.")
+    mode_note = (
+        "with clean-room upstream tree comparison"
+        if (cache_arg is not None and cache_arg.is_dir())
+        else "offline static + patch-target mode"
+    )
+    print(
+        f"VALIDATION PASSED ({mode_note}): all 53 skills, 64-char SHA-256 hashes, frontmatter, "
+        "openai.yaml, patch targets, links, licenses, and secret scans clean."
+    )
     return 0
 
 
