@@ -1,0 +1,2 @@
+# Keep byte-for-byte validation independent of the host's core.autocrlf.
+* text=auto eol=lf

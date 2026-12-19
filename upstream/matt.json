@@ -4,7 +4,7 @@
   "author": "Matt Pocock",
   "repo_url": "https://github.com/mattpocock/skills",
   "default_branch": "main",
-  "pinned_sha": "61703f8f71d668e40369940cc95e0d758d02e67b",
+  "pinned_sha": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
   "cache_dir": "mattpocock-skills",
   "skills_root": "skills",
   "license": "MIT",
@@ -440,12 +440,12 @@
       "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
       "verification_status": "static_and_build_verified",
       "upstream_hashes": {
-        "SKILL.md": "f127d9014f637ee69c6544477c81835fa675da82490e06aff6d3e6028092cacd",
         "agents/openai.yaml": "9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939",
         "domain.md": "593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9",
         "issue-tracker-github.md": "ba87daa828db9353ba130f75a5d116a4cac77cffd0b349bf9ab10db72a9e3eb3",
-        "issue-tracker-gitlab.md": "d488d0f902b46549c6ac6818f065c6f4de910a80dfa77aaf8a87c5e3ab43cb29",
+        "issue-tracker-gitlab.md": "f18c649797b91d0d4e6848de74087c51c7cc332747ab1e4307ac4dcec26deedd",
         "issue-tracker-local.md": "53615e49ad8a9d0bcfc2435274bff8c8e9802b769f2565f729324390b3d67f8d",
+        "SKILL.md": "f127d9014f637ee69c6544477c81835fa675da82490e06aff6d3e6028092cacd",
         "triage-labels.md": "ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa"
       }
     },
@@ -650,7 +650,7 @@
       "upstream_hashes": {
         "SKILL.md": "bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1",
         "agents/openai.yaml": "98f44d682d58e262f160dc59a8befc365e0aa65820dd0261864af26aa8e59d83",
-        "template.sh": "d7f7010abe1d2b55b014025aab9fec00a02a09d305dfdd61adce89ceb174fea1"
+        "template.sh": "50acbae873cab02ded55e61be817275b83fad4e7f562b2aea49719fe2920dd64"
       }
     },
     {

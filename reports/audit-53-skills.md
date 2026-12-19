@@ -1,6 +1,6 @@
 # 全部 53 个技能完整兼容性审计报告
 
-- 审计基线：`mattpocock/skills` @ `61703f8f71d6`（39 技能）、`cursor/plugins` (`pstack`) @ `6ddd43568b1b`（14 技能）
+- 审计基线：`mattpocock/skills` @ `349eb107553f`（39 技能）、`cursor/plugins` (`pstack`) @ `6ddd43568b1b`（14 技能）
 - 审计归类统计：A 类 0 个｜B 类 40 个｜C 类 11 个｜D 类 2 个｜E 类 0 个（合计 53 个）
 - 说明：因全部 53 个技能均需提供中文显示元数据，执行正文 100% 保留官方原版的 40 个技能归入 **B 类**；仅 11 个存在真实平台/客户端硬编码问题的技能归入 **C 类**并做最小补丁；2 个强依赖 Claude Code 专属机制的技能归入 **D 类**保留专属定位。
 
@@ -56,10 +56,10 @@
 | `in-your-own-words` | 目标复述对齐 | Lauren Tan (poteto) | **B** | 是 | 1 | 无 | 仅生成中文 agents/openai.yaml + allow_implicit_invocation: false | 静态+构建通过；本机待测 |
 | `interrogate` | 对抗式审查 | Lauren Tan (poteto) | **C** | 是 | 1 | SKILL.md:L17 [cursor_task]; SKILL.md:L3 [shell_unix]; SKILL.md:L25 [shell_unix] | 解耦 generalPurpose 与 Cursor 规则名，复用已适配的 arena 与 in-your-own-words | 静态+构建通过；本机待测 |
 | `maintain-verification-skill` | 维护验收技能 | Lauren Tan (poteto) | **C** | 是 | 1 | SKILL.md:L25 [cursor_paths] | 支持多宿主项目技能目录发现 verify-* 技能 | 静态+构建通过；本机待测 |
-| `poteto-mode` | Poteto 工程模式 | Lauren Tan (poteto) | **C** | 是 | 41 | SKILL.md:L20 [cursor_task]; SKILL.md:L86 [cursor_task]; playbooks/prototype.md:L14 [cursor_task] | 适配子代理调度、宿主权限优先级与范围外 30+ 技能降级 | 静态+构建通过；本机待测 |
+| `poteto-mode` | Poteto 工程模式 | Lauren Tan (poteto) | **C** | 是 | 42（上游 41 + openai.yaml） | SKILL.md、worker.md 及 19 个 playbooks/*.md [cursor_task / cursor_team_kit / scope_autonomy / macOS_cleanup] | 递归适配 SKILL.md、worker.md 与 19 个 playbooks 的 Orca 工作树调度、范围边界、提交/PR 授权门禁与可选依赖降级 | 洁净室构建+校验通过；本机待测 |
 | `reframe` | 专业术语转换 | Lauren Tan (poteto) | **B** | 是 | 1 | 无 | 仅生成中文 agents/openai.yaml + allow_implicit_invocation: false | 静态+构建通过；本机待测 |
 | `sharpen` | 提示词优化 | Lauren Tan (poteto) | **B** | 是 | 1 | 无 | 仅生成中文 agents/openai.yaml + allow_implicit_invocation: false | 静态+构建通过；本机待测 |
-| `statechart` | 状态机验证 | Lauren Tan (poteto) | **B** | 是 | 498 | SKILL.md:L83 [cursor_task]; SKILL.md:L85 [cursor_task]; scripts/backends/report.ts:L95 [cursor_task] | 保留原版 498 文件，生成中文 agents/openai.yaml | 静态+构建通过；本机待测 |
+| `statechart` | 状态机验证 | Lauren Tan (poteto) | **B** | 是 | 56（上游 498 排除 443 个 scripts/test/ 纯测试文件 + openai.yaml） | SKILL.md:L83; scripts/backends/report.ts:L95 | 保留全部 55 个运行时文件（排除零运行时引用的 scripts/test/），生成中文 agents/openai.yaml | 洁净室构建+Node 22 TLA+/Lean 4 端到端实测通过；本机待测 |
 | `why` | 历史设计溯源 | Lauren Tan (poteto) | **B** | 是 | 1 | 无 | 仅生成中文 agents/openai.yaml + allow_implicit_invocation: false | 静态+构建通过；本机待测 |
 
 ## 重点 C 类与 D 类技能说明
@@ -152,5 +152,5 @@
 - **上游路径**：`pstack/skills/poteto-mode` @ `6ddd43568b1b`
 - **风险位置**：SKILL.md:L20 [cursor_task], SKILL.md:L86 [cursor_task], playbooks/prototype.md:L14 [cursor_task], SKILL.md:L88 [cursor_paths], playbooks/eval.md:L22 [cursor_paths], playbooks/session-pickup.md:L5 [cursor_paths]
 - **受影响客户端**：非 Cursor 客户端 / Windows 原生 PowerShell
-- **最小适配方案**：适配子代理调度、宿主权限优先级与范围外 30+ 技能降级
+- **最小适配方案**：递归适配 `SKILL.md`、`worker.md` 与 19 个 `playbooks/*.md`（对齐宿主工作树分配、严禁 Worker 擅自扩范围或提带外 PR、补齐提交/推送/合并授权门禁、兼容 Windows 临时目录与工作树巡检、标注 30+ 范围外可选依赖优雅降级）
 - **依赖项**：worker.md, playbooks/*, scripts/*, out-of-scope: 24 principle-*, architect, swarm, unslop, technical-writing, no-comments, show-me-your-work, figure-it-out, setup-pstack, cursor-team-kit

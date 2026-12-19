@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Deterministic, atomic builder for agent-skills-adapters.
+"""Deterministic, atomic builder and release-bundle rollback manager for agent-skills-adapters.
 
 Builds skills/<skill-id>/ from pinned upstream caches, applies strict patches,
 merges zh-CN agents/openai.yaml metadata, and regenerates docs/CHEATSHEET.zh-CN.md.
-Supports rollback to the previous verified snapshot on failure or explicit --rollback.
+Supports full consistent bundle rollback (.release.last-good) and verified Git ref restoration.
 """
 
 from __future__ import annotations
 
 import argparse
 import shutil
+import subprocess
 import sys
+import tarfile
 import tempfile
+from io import BytesIO
 from pathlib import Path
 
 from core import (
@@ -21,11 +24,18 @@ from core import (
     apply_patches_strict,
     atomic_swap_dir,
     hash_directory,
+    is_valid_git_sha1,
+    is_valid_sha256,
     load_all_locales,
     load_all_manifests,
     merge_openai_yaml,
     parse_frontmatter,
+    resolve_upstream_repo_at_sha,
+    safe_extract_tar,
 )
+
+RELEASE_COUPLED_DIRS = ("skills", "upstream", "locales", "patches")
+RELEASE_CHEATSHEET_REL = Path("docs") / "CHEATSHEET.zh-CN.md"
 
 CATEGORY_ORDER = [
     "需求表达",
@@ -112,103 +122,160 @@ def generate_cheatsheet(manifests: list[dict], locales: dict[str, dict]) -> str:
     return "\n".join(lines)
 
 
+def stage_expected_skills(
+    upstream_cache: Path,
+    staged_skills: Path,
+    scratch_root: Path,
+    repo_root: Path = REPO_ROOT,
+    verify_hashes: bool = True,
+) -> tuple[dict[str, list[str]], str]:
+    """Reconstruct all 53 expected skill directories and expected cheatsheet text into staged_skills."""
+    manifests = load_all_manifests(repo_root)
+    locales = load_all_locales(repo_root)
+    staged_skills.mkdir(parents=True, exist_ok=True)
+    report: dict[str, list[str]] = {}
+
+    for manifest in manifests:
+        source_key = manifest["source"]
+        pinned_sha = manifest.get("pinned_sha", "")
+        if not is_valid_git_sha1(pinned_sha):
+            raise BuildError(f"[{source_key}] Invalid 40-char lowercase hex pinned_sha: {pinned_sha!r}")
+
+        repo_cache = resolve_upstream_repo_at_sha(
+            upstream_cache / manifest["cache_dir"],
+            pinned_sha,
+            scratch_root,
+        )
+
+        for skill in manifest["skills"]:
+            sid = skill["id"]
+            if sid not in locales:
+                raise BuildError(f"Missing zh-CN locale metadata for skill: {sid}")
+
+            src_dir = repo_cache / skill["upstream_path"]
+            if not src_dir.is_dir():
+                raise BuildError(f"Upstream skill path missing: {src_dir}")
+
+            excl_prefixes = EXCLUDED_UPSTREAM_PREFIXES.get(sid, ())
+
+            if verify_hashes and "upstream_hashes" in skill:
+                expected_hashes = skill["upstream_hashes"]
+                for rel_k, h_val in expected_hashes.items():
+                    if not is_valid_sha256(h_val):
+                        raise BuildError(
+                            f"Invalid 64-char lowercase hex SHA-256 for {sid}/{rel_k}: {h_val!r}"
+                        )
+                actual_hashes = hash_directory(src_dir, exclude_prefixes=excl_prefixes)
+                if actual_hashes != expected_hashes:
+                    added = sorted(set(actual_hashes) - set(expected_hashes))
+                    removed = sorted(set(expected_hashes) - set(actual_hashes))
+                    changed = sorted(
+                        k
+                        for k in set(actual_hashes) & set(expected_hashes)
+                        if actual_hashes[k] != expected_hashes[k]
+                    )
+                    raise BuildError(
+                        f"Upstream hash mismatch for {sid}: added={added}, removed={removed}, changed={changed}"
+                    )
+
+            dst_dir = staged_skills / sid
+
+            def _ignore_excluded(cur_dir: str, names: list[str], _src=src_dir, _prefs=excl_prefixes) -> list[str]:
+                if not _prefs:
+                    return []
+                rel_base = Path(cur_dir).relative_to(_src).as_posix()
+                ignored = []
+                for n in names:
+                    rel_item = n if rel_base == "." else f"{rel_base}/{n}"
+                    if any((rel_item + "/").startswith(p) or rel_item.startswith(p) for p in _prefs):
+                        ignored.append(n)
+                return ignored
+
+            shutil.copytree(src_dir, dst_dir, ignore=_ignore_excluded)
+
+            patch_dir = repo_root / "patches" / source_key / sid
+            applied = apply_patches_strict(dst_dir, patch_dir)
+
+            skill_md_path = dst_dir / "SKILL.md"
+            fm, _ = parse_frontmatter(skill_md_path.read_text(encoding="utf-8"))
+            disable_model_inv = bool(fm.get("disable-model-invocation", False))
+
+            openai_yaml_path = dst_dir / "agents" / "openai.yaml"
+            existing_yaml = (
+                openai_yaml_path.read_text(encoding="utf-8")
+                if openai_yaml_path.exists()
+                else None
+            )
+            loc = locales[sid]
+            merged_yaml = merge_openai_yaml(
+                existing_yaml_text=existing_yaml,
+                display_name=loc["display_name"],
+                short_description=loc["short_description"],
+                disable_model_invocation=disable_model_inv,
+            )
+            openai_yaml_path.parent.mkdir(parents=True, exist_ok=True)
+            openai_yaml_path.write_text(merged_yaml, encoding="utf-8", newline="\n")
+
+            report[sid] = applied
+
+    cheatsheet = generate_cheatsheet(manifests, locales)
+    return report, cheatsheet
+
+
+def _save_release_snapshot(repo_root: Path) -> None:
+    """Save a complete coupled snapshot (skills, upstream, locales, patches, cheatsheet) before swap."""
+    skills_dir = repo_root / "skills"
+    if not skills_dir.is_dir():
+        return
+    snap_stage = Path(tempfile.mkdtemp(prefix=".snap_stage_", dir=str(repo_root)))
+    try:
+        bundle_dir = snap_stage / "bundle"
+        bundle_dir.mkdir(parents=True, exist_ok=True)
+        for sub in RELEASE_COUPLED_DIRS:
+            src = repo_root / sub
+            if src.is_dir():
+                shutil.copytree(src, bundle_dir / sub)
+        cs = repo_root / RELEASE_CHEATSHEET_REL
+        if cs.is_file():
+            dst_cs = bundle_dir / RELEASE_CHEATSHEET_REL
+            dst_cs.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(cs, dst_cs)
+        atomic_swap_dir(bundle_dir, repo_root / ".release.last-good", backup_dir=None)
+    finally:
+        if snap_stage.exists():
+            shutil.rmtree(snap_stage, ignore_errors=True)
+
+
 def build_all(
     upstream_cache: Path,
     repo_root: Path = REPO_ROOT,
     verify_hashes: bool = True,
     write_docs: bool = True,
 ) -> dict[str, list[str]]:
-    manifests = load_all_manifests(repo_root)
-    locales = load_all_locales(repo_root)
-
     staging_root = Path(tempfile.mkdtemp(prefix=".build_stage_", dir=str(repo_root)))
     staged_skills = staging_root / "skills"
-    staged_skills.mkdir(parents=True, exist_ok=True)
-    report: dict[str, list[str]] = {}
+    scratch_root = staging_root / "scratch"
+    scratch_root.mkdir(parents=True, exist_ok=True)
 
     try:
-        for manifest in manifests:
-            source_key = manifest["source"]
-            repo_cache = upstream_cache / manifest["cache_dir"]
-            if not repo_cache.exists():
-                raise BuildError(f"Missing upstream cache directory: {repo_cache}")
+        report, cheatsheet = stage_expected_skills(
+            upstream_cache=upstream_cache,
+            staged_skills=staged_skills,
+            scratch_root=scratch_root,
+            repo_root=repo_root,
+            verify_hashes=verify_hashes,
+        )
 
-            for skill in manifest["skills"]:
-                sid = skill["id"]
-                if sid not in locales:
-                    raise BuildError(f"Missing zh-CN locale metadata for skill: {sid}")
-
-                src_dir = repo_cache / skill["upstream_path"]
-                if not src_dir.is_dir():
-                    raise BuildError(f"Upstream skill path missing: {src_dir}")
-
-                excl_prefixes = EXCLUDED_UPSTREAM_PREFIXES.get(sid, ())
-
-                # Verify upstream source file hashes match pinned manifest
-                if verify_hashes and "upstream_hashes" in skill:
-                    actual_hashes = hash_directory(src_dir, exclude_prefixes=excl_prefixes)
-                    expected_hashes = skill["upstream_hashes"]
-                    if actual_hashes != expected_hashes:
-                        added = sorted(set(actual_hashes) - set(expected_hashes))
-                        removed = sorted(set(expected_hashes) - set(actual_hashes))
-                        changed = sorted(
-                            k
-                            for k in set(actual_hashes) & set(expected_hashes)
-                            if actual_hashes[k] != expected_hashes[k]
-                        )
-                        raise BuildError(
-                            f"Upstream hash mismatch for {sid}: added={added}, removed={removed}, changed={changed}"
-                        )
-
-                dst_dir = staged_skills / sid
-                def _ignore_excluded(cur_dir: str, names: list[str], _src=src_dir, _prefs=excl_prefixes) -> list[str]:
-                    if not _prefs:
-                        return []
-                    rel_base = Path(cur_dir).relative_to(_src).as_posix()
-                    ignored = []
-                    for n in names:
-                        rel_item = n if rel_base == "." else f"{rel_base}/{n}"
-                        if any((rel_item + "/").startswith(p) or rel_item.startswith(p) for p in _prefs):
-                            ignored.append(n)
-                    return ignored
-                shutil.copytree(src_dir, dst_dir, ignore=_ignore_excluded)
-
-                # Apply strict patches if any
-                patch_dir = repo_root / "patches" / source_key / sid
-                applied = apply_patches_strict(dst_dir, patch_dir)
-
-                # Parse SKILL.md frontmatter to preserve invocation policy
-                skill_md_path = dst_dir / "SKILL.md"
-                fm, _ = parse_frontmatter(skill_md_path.read_text(encoding="utf-8"))
-                disable_model_inv = bool(fm.get("disable-model-invocation", False))
-
-                # Losslessly merge or create agents/openai.yaml with zh-CN display metadata
-                openai_yaml_path = dst_dir / "agents" / "openai.yaml"
-                existing_yaml = (
-                    openai_yaml_path.read_text(encoding="utf-8")
-                    if openai_yaml_path.exists()
-                    else None
-                )
-                loc = locales[sid]
-                merged_yaml = merge_openai_yaml(
-                    existing_yaml_text=existing_yaml,
-                    display_name=loc["display_name"],
-                    short_description=loc["short_description"],
-                    disable_model_invocation=disable_model_inv,
-                )
-                openai_yaml_path.parent.mkdir(parents=True, exist_ok=True)
-                openai_yaml_path.write_text(merged_yaml, encoding="utf-8")
-
-                report[sid] = applied
+        # Save complete coupled release snapshot prior to mutating skills/ and docs/
+        _save_release_snapshot(repo_root)
 
         backup_dir = repo_root / ".skills.last-good"
         atomic_swap_dir(staged_skills, repo_root / "skills", backup_dir=backup_dir)
 
         if write_docs:
-            cheatsheet = generate_cheatsheet(manifests, locales)
-            (repo_root / "docs" / "CHEATSHEET.zh-CN.md").write_text(
-                cheatsheet, encoding="utf-8"
-            )
+            cs_path = repo_root / RELEASE_CHEATSHEET_REL
+            cs_path.parent.mkdir(parents=True, exist_ok=True)
+            cs_path.write_text(cheatsheet, encoding="utf-8", newline="\n")
     finally:
         if staging_root.exists():
             shutil.rmtree(staging_root, ignore_errors=True)
@@ -217,14 +284,86 @@ def build_all(
 
 
 def rollback(repo_root: Path = REPO_ROOT) -> None:
-    backup_dir = repo_root / ".skills.last-good"
-    target_dir = repo_root / "skills"
-    if not backup_dir.exists():
-        raise BuildError("No .skills.last-good backup snapshot available for rollback.")
-    tmp_stage = Path(tempfile.mkdtemp(prefix=".rollback_stage_", dir=str(repo_root)))
+    """Atomically restore the full coupled release bundle (skills, upstream, locales, patches, cheatsheet)."""
+    bundle_backup = repo_root / ".release.last-good"
+    legacy_backup = repo_root / ".skills.last-good"
+
+    if bundle_backup.is_dir():
+        tmp_stage = Path(tempfile.mkdtemp(prefix=".rollback_stage_", dir=str(repo_root)))
+        try:
+            for sub in RELEASE_COUPLED_DIRS:
+                src = bundle_backup / sub
+                if src.is_dir():
+                    shutil.copytree(src, tmp_stage / sub)
+            for sub in RELEASE_COUPLED_DIRS:
+                staged_sub = tmp_stage / sub
+                if staged_sub.is_dir():
+                    atomic_swap_dir(staged_sub, repo_root / sub, backup_dir=None)
+            snap_cs = bundle_backup / RELEASE_CHEATSHEET_REL
+            if snap_cs.is_file():
+                dst_cs = repo_root / RELEASE_CHEATSHEET_REL
+                dst_cs.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(snap_cs, dst_cs)
+        finally:
+            if tmp_stage.exists():
+                shutil.rmtree(tmp_stage, ignore_errors=True)
+        return
+
+    if legacy_backup.is_dir():
+        tmp_stage = Path(tempfile.mkdtemp(prefix=".rollback_stage_", dir=str(repo_root)))
+        try:
+            shutil.copytree(legacy_backup, tmp_stage / "skills")
+            atomic_swap_dir(tmp_stage / "skills", repo_root / "skills", backup_dir=None)
+        finally:
+            if tmp_stage.exists():
+                shutil.rmtree(tmp_stage, ignore_errors=True)
+        return
+
+    raise BuildError("No .release.last-good or .skills.last-good backup snapshot available for rollback.")
+
+
+def restore_git_ref(git_ref: str, repo_root: Path = REPO_ROOT) -> None:
+    """Restore the full coupled release bundle from a verified Git tag or commit SHA without rewriting history."""
+    verify = subprocess.run(
+        ["git", "rev-parse", "--verify", f"{git_ref}^{{commit}}"],
+        cwd=str(repo_root),
+        capture_output=True,
+        text=True,
+    )
+    if verify.returncode != 0:
+        raise BuildError(f"Unknown or invalid Git ref for release rollback: {git_ref}")
+
+    archive_paths = [*RELEASE_COUPLED_DIRS, RELEASE_CHEATSHEET_REL.as_posix()]
+    archive = subprocess.run(
+        ["git", "-c", "core.autocrlf=false", "archive", "--format=tar", git_ref, "--", *archive_paths],
+        cwd=str(repo_root),
+        capture_output=True,
+    )
+    if archive.returncode != 0:
+        raise BuildError(
+            f"git archive failed for ref {git_ref}: {archive.stderr.decode('utf-8', 'replace').strip()}"
+        )
+
+    tmp_stage = Path(tempfile.mkdtemp(prefix=".git_restore_stage_", dir=str(repo_root)))
     try:
-        shutil.copytree(backup_dir, tmp_stage / "skills")
-        atomic_swap_dir(tmp_stage / "skills", target_dir, backup_dir=None)
+        extracted = tmp_stage / "extracted"
+        extracted.mkdir(parents=True, exist_ok=True)
+        with tarfile.open(fileobj=BytesIO(archive.stdout), mode="r:") as tf:
+            safe_extract_tar(tf, extracted)
+
+        for sub in RELEASE_COUPLED_DIRS:
+            staged_sub = extracted / sub
+            if not staged_sub.is_dir():
+                raise BuildError(f"Git ref {git_ref} is missing required directory '{sub}/'")
+
+        _save_release_snapshot(repo_root)
+        for sub in RELEASE_COUPLED_DIRS:
+            atomic_swap_dir(extracted / sub, repo_root / sub, backup_dir=None)
+        restored_cs = extracted / RELEASE_CHEATSHEET_REL
+        if restored_cs.is_file():
+            dst_cs = repo_root / RELEASE_CHEATSHEET_REL
+            dst_cs.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(restored_cs, dst_cs)
     finally:
         if tmp_stage.exists():
             shutil.rmtree(tmp_stage, ignore_errors=True)
@@ -246,14 +385,24 @@ def main() -> int:
     parser.add_argument(
         "--rollback",
         action="store_true",
-        help="Restore skills/ from .skills.last-good snapshot",
+        help="Restore full coupled bundle (skills, upstream, locales, patches, cheatsheet) from .release.last-good",
+    )
+    parser.add_argument(
+        "--restore-git-ref",
+        type=str,
+        default=None,
+        help="Restore full coupled bundle from a verified Git tag or commit SHA (e.g. v1.0.0)",
     )
     args = parser.parse_args()
 
     try:
         if args.rollback:
             rollback()
-            print("Rolled back skills/ from .skills.last-good")
+            print("Rolled back full release bundle from .release.last-good")
+            return 0
+        if args.restore_git_ref:
+            restore_git_ref(args.restore_git_ref)
+            print(f"Restored full release bundle from git ref {args.restore_git_ref}")
             return 0
         report = build_all(
             upstream_cache=args.upstream_cache,
