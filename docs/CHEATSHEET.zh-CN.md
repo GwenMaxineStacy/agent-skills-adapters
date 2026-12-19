@@ -40,7 +40,7 @@
 | `prototype` | 一次性原型验证 | 快速构建可抛弃的最小原型，直接验证状态模型、逻辑或 UI 交互手感 | 靠空想拿不准状态流转或界面交互是否顺手，需要最快跑出实验样本 | 使用 prototype 技能做一个极简交互原型，验证多选筛选器的状态重置逻辑。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `setup-ts-deep-modules` | TS 深模块约束 | 接入 dependency-cruiser 强制 TypeScript 包只能通过入口文件暴露接口 | 想用自动化规则防止 TS monorepo 跨包私自导入内部实现文件时 | 使用 setup-ts-deep-modules 技能为当前 TS 仓库配置 dependency-cruiser 模块边界检查。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `software-factory` | 软件工厂架构 | 用统一词汇设计自动处理工单、PR 与定时运行的 Agent 软件工厂 | 规划由工单、代码托管、执行器与审查刹车组成的自动化研发流水线时 | 使用 software-factory 技能帮我设计一套基于 GitHub Issues 和定时巡检的自动化维护工厂。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
-| `statechart` | 状态机验证 | 用 TLC 检查 TLA+ 模型或验证 Lean 4 证明并生成 Mermaid 图 | 设计并发协议、复杂状态流转或形式化证明，想穷举最短缺陷路径 | 使用 statechart 技能为订单状态机编写 TLA+ 规约并用 TLC 检查是否存在死锁或非法跳转。 | Lauren Tan (poteto) | B 类（上游已原生支持 Windows Node 22.18+，仅增加中文显示元数据） |
+| `statechart` | 状态机验证 | 用 TLC 检查 TLA+ 模型或验证 Lean 4 证明并生成 Mermaid 图 | 设计并发协议、复杂状态流转或形式化证明，想穷举最短缺陷路径 | 使用 statechart 技能为订单状态机编写 TLA+ 规约并用 TLC 检查是否存在死锁或非法跳转。 | Lauren Tan (poteto) | B 类（上游原生支持 Windows Node 22.18+，排除 scripts/test/ 后发布 56 个运行时与配置项并经 TLA+/Lean 实测） |
 | `wayfinder` | 大型项目探路图 | 将超出单次会话容量的大型工程拆成共享决策工单地图，逐个攻克不确定性 | 面对跨多轮会话、未知项众多的超大型项目，需要先探路再全面开工 | 使用 wayfinder 技能为整套插件架构升级建立决策探路地图。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 
 ### 领域建模（2）
@@ -88,7 +88,7 @@
 | `claude-handoff` | Claude 后台交接 | 将当前会话整理为摘要并直接拉起 Claude Code 后台会话接力 | 仅限 Claude Code 环境，需要把当前上下文直接交给后台新会话继续执行 | 使用 claude-handoff 技能把当前排查进度交接给后台新会话继续修复。 | Matt Pocock | D 类（Claude Code 专属后台交接，跨平台请用 handoff） |
 | `ea` | 全权执行助理 | 把复杂任务直接交办出去，由子代理分工推进并持续沉淀 Wiki 记忆 | 希望少管上下文细节、持续委托推进多阶段长期事务时 | 使用 ea 技能接手这个季度依赖升级计划，拆解推进并把进展记入项目 Wiki。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `handoff` | 会话交接摘要 | 将当前对话浓缩成高信噪比交接文档，方便下一个 Agent 无缝接手 | 上下文快满了或准备换新会话继续干活，需要干净交接进度与关键文件 | 使用 handoff 技能把当前的重构进度整理成给下一个会话的交接文档。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
-| `poteto-mode` | Poteto 工程模式 | 以简洁直接、刻意分工、实测验证为核心的端到端工程工作流 | 需要完整工程规范、多阶段 playbook 与严格验证交付的中大型任务 | 使用 poteto-mode 技能按 bug-fix 剧本定位并修复支付回调重复入账问题。 | Lauren Tan (poteto) | C 类（已解耦 Cursor 调度/模型/越权规则并标注范围外可选依赖） |
+| `poteto-mode` | Poteto 工程模式 | 以简洁直接、刻意分工、实测验证为核心的端到端工程工作流 | 需要完整工程规范、多阶段 playbook 与严格验证交付的中大型任务 | 使用 poteto-mode 技能按 bug-fix 剧本定位并修复支付回调重复入账问题。 | Lauren Tan (poteto) | C 类（已递归适配主文件与 20 个配套文件（worker/playbooks）的跨 Agent 调度与权限边界） |
 
 ### 性能优化（1）
 
