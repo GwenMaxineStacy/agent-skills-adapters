@@ -4,7 +4,7 @@
   "author": "Matt Pocock",
   "repo_url": "https://github.com/mattpocock/skills",
   "default_branch": "main",
-  "pinned_sha": "61703f8f71d668e40369940cc95e0d758d02e67b",
+  "pinned_sha": "349eb107553f051004ac8fb48323ba4e0e804193",
   "cache_dir": "mattpocock-skills",
   "skills_root": "skills",
   "license": "MIT",
@@ -483,7 +483,7 @@
         "EXAMPLE-TASKS.md": "31c73748cd47b040fb11737f47634bba63b32cc6680000a9b22b6bc898155e49",
         "GIT-HOSTS.md": "f6b453cd0b1601c329dcfbffcb4added077683a4b777c819530ff0a940b1147f",
         "OBSERVABILITY-PLATFORMS.md": "c3bd68e1bd105ccdda407a7aa909807131a20117bbf510d1ad0cfefffa25cb4c",
-        "RUNNERS.md": "85aacfb9acac67948c1659562d60b52c2a13936faddd24de26c9094b35ff70e7",
+        "RUNNERS.md": "85aacfb9acac67948c1659562d60b52c2a13936faddd24de26c9094b35ff0e7",
         "SKILL.md": "567326e926d5bab0548aad11effaa6aef3d4dfa1ed385af22413628f49a48285",
         "TICKET-TRACKERS.md": "4b68a198d6c1a6d47f9ad7eb1f02cc3e60778a2b1610f8b2ac23f72230d575b2"
       }
@@ -650,7 +650,7 @@
       "upstream_hashes": {
         "SKILL.md": "bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1",
         "agents/openai.yaml": "98f44d682d58e262f160dc59a8befc365e0aa65820dd0261864af26aa8e59d83",
-        "template.sh": "d7f7010abe1d2b55b014025aab9fec00a02a09d305dfdd61adce89ceb174fea1"
+        "template.sh": "50acbae873cab02ded55e61be817275b83fad4e7f562b2aea49719fe2920dd64"
       }
     },
     {
