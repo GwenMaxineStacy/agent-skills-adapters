@@ -214,7 +214,7 @@ def stage_expected_skills(
                 disable_model_invocation=disable_model_inv,
             )
             openai_yaml_path.parent.mkdir(parents=True, exist_ok=True)
-            openai_yaml_path.write_text(merged_yaml, encoding="utf-8")
+            openai_yaml_path.write_text(merged_yaml, encoding="utf-8", newline="\n")
 
             report[sid] = applied
 
@@ -275,7 +275,7 @@ def build_all(
         if write_docs:
             cs_path = repo_root / RELEASE_CHEATSHEET_REL
             cs_path.parent.mkdir(parents=True, exist_ok=True)
-            cs_path.write_text(cheatsheet, encoding="utf-8")
+            cs_path.write_text(cheatsheet, encoding="utf-8", newline="\n")
     finally:
         if staging_root.exists():
             shutil.rmtree(staging_root, ignore_errors=True)
@@ -335,7 +335,7 @@ def restore_git_ref(git_ref: str, repo_root: Path = REPO_ROOT) -> None:
 
     archive_paths = [*RELEASE_COUPLED_DIRS, RELEASE_CHEATSHEET_REL.as_posix()]
     archive = subprocess.run(
-        ["git", "archive", "--format=tar", git_ref, "--", *archive_paths],
+        ["git", "-c", "core.autocrlf=false", "archive", "--format=tar", git_ref, "--", *archive_paths],
         cwd=str(repo_root),
         capture_output=True,
     )

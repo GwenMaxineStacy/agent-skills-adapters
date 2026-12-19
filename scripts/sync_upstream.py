@@ -48,10 +48,10 @@ def refresh_cache(repo_url: str, cache_dir: Path, sparse_paths: list[str] | None
     if not cache_dir.exists():
         cache_dir.parent.mkdir(parents=True, exist_ok=True)
         if sparse_paths:
-            git_run(["clone", "--filter=blob:none", "--sparse", repo_url, str(cache_dir)], cache_dir.parent)
+            git_run(["clone", "-c", "core.autocrlf=false", "--filter=blob:none", "--sparse", repo_url, str(cache_dir.resolve())], cache_dir.parent)
             git_run(["sparse-checkout", "set", "--no-cone", *sparse_paths], cache_dir)
         else:
-            git_run(["clone", repo_url, str(cache_dir)], cache_dir.parent)
+            git_run(["clone", "-c", "core.autocrlf=false", repo_url, str(cache_dir.resolve())], cache_dir.parent)
     else:
         git_run(["fetch", "origin"], cache_dir)
         # Resolve remote default branch robustly even when HEAD is detached
@@ -179,7 +179,7 @@ def update_manifests(
 
         if changed_skill_ids or bump_unchanged_sha:
             manifest["pinned_sha"] = latest_sha
-            mpath.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            mpath.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
         updated_report["sources"][src] = {
             "pinned_sha": manifest["pinned_sha"],

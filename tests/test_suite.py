@@ -234,7 +234,7 @@ class TestAuditRegressions(unittest.TestCase):
             UPSTREAM_CACHE / "cursor-plugins" / "pstack" / "skills" / "statechart" / "scripts" / "test"
         )
         if not node_bin or not upstream_test_dir.is_dir():
-            return
+            self.skipTest("Statechart replay needs Node and the upstream test corpus")
 
         cli_path = sc_dir / "scripts" / "statechart.ts"
         # Lean E2E (Clean -> exit 0, WithSorry -> exit 1)
@@ -273,10 +273,14 @@ class TestAuditRegressions(unittest.TestCase):
                 env.update(
                     {
                         "JAVA": str(java_stub),
-                        "TLA2TOOLS": "/dev/null",
+                        "TLA2TOOLS": os.devnull,
                         "STATECHART_REPLAY": str(case_dir),
                     }
                 )
+                if os.name == "nt":
+                    # Windows cannot execute the upstream Java replay stub by shebang.
+                    preload = Path(__file__).with_name("windows-java-replay.cjs").as_posix()
+                    env["NODE_OPTIONS"] = f'{env.get("NODE_OPTIONS", "")} --require "{preload}"'.strip()
                 res = subprocess.run(cmd, capture_output=True, text=True, env=env)
                 self.assertEqual(res.returncode, expected_rc, res.stderr)
                 for fname in ("report.md", "chart.mmd"):
@@ -295,8 +299,12 @@ class TestBuildAndValidateIntegration(unittest.TestCase):
         if not UPSTREAM_CACHE.exists():
             self.skipTest("Upstream cache not present")
         before = hash_directory(REPO_ROOT / "skills")
-        build_all(UPSTREAM_CACHE, repo_root=REPO_ROOT, verify_hashes=True, write_docs=False)
-        after = hash_directory(REPO_ROOT / "skills")
+        with tempfile.TemporaryDirectory(prefix="deterministic_") as tmp:
+            iso = _copy_isolated_repo(Path(tmp) / "repo")
+            build_all(UPSTREAM_CACHE, repo_root=iso, verify_hashes=True, write_docs=True)
+            after = hash_directory(iso / "skills")
+            cheatsheet = Path("docs/CHEATSHEET.zh-CN.md")
+            self.assertEqual((iso / cheatsheet).read_bytes(), (REPO_ROOT / cheatsheet).read_bytes())
         self.assertEqual(before, after)
 
     def test_failed_build_does_not_corrupt_existing_skills_and_git_restore_works(self) -> None:

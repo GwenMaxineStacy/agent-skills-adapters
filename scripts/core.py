@@ -212,6 +212,8 @@ def resolve_upstream_repo_at_sha(repo_cache: Path, pinned_sha: str, scratch_root
         text=True,
     )
     if git_check.returncode != 0:
+        if (repo_cache / ".git").exists():
+            raise BuildError(f"Cannot read Git cache {repo_cache}: {git_check.stderr.strip()}")
         # Non-git synthetic directory
         return repo_cache
 
@@ -246,7 +248,7 @@ def resolve_upstream_repo_at_sha(repo_cache: Path, pinned_sha: str, scratch_root
         return extracted
     extracted.mkdir(parents=True, exist_ok=True)
     archive = subprocess.run(
-        ["git", "archive", "--format=tar", pinned_sha],
+        ["git", "-c", "core.autocrlf=false", "archive", "--format=tar", pinned_sha],
         cwd=str(repo_cache),
         capture_output=True,
     )
