@@ -9,7 +9,7 @@
 
 ## 安装与分工
 
-从 Magpie Library 选择 GitHub 来源和 skills 子目录，选择所需客户端并同步。新会话核对可见技能。主代理需要已有的 worker-management、agent-coordination 和官方 orchestration、orca-cli。专属操作沿用本机分配，缺少授权或工具时报告缺口。单独安装本仓库不会配置模型供应商或扩大权限。
+从 Magpie Library 选择 GitHub 来源和 skills 子目录，选择所需客户端并同步。新会话核对可见技能。主代理按宿主的 worker-management 选择允许的路径和模型，写入协调使用 agent-coordination。Codex 原生子代理通过 agent_id 跟踪和回报。Orca 路径使用官方 orchestration、orca-cli，核对 dispatchId 与 worker_done。专属操作沿用本机分配，缺少授权或工具时报告缺口。单独安装本仓库不会配置模型供应商或扩大权限。
 
 主代理按任务拆出可独立验证的产出。先判定工具、权限和模型是否适合，再以真实可用性筛选。低正余额仍可使用，同等适配时比较共享额度、并发与负载。以实际派单回执与供应商路由记录区分请求模型和执行模型。Worker 不递归派单。
 

@@ -39,4 +39,6 @@ class FusionTests(unittest.TestCase):
         self.assertIn('writing4agent', skill('writing-for-agents'))
         self.assertNotIn('Once done, commit', skill('implement'))
         self.assertNotIn('git reset', skill('implement-spec'))
+        for term in ('spawn_agent', 'agent_id', 'close_agent', 'dispatchId', 'worker_done', 'native messages'):
+            self.assertIn(term, skill('swarm'))
         self.assertNotIn('subagent_type', skill('swarm'))

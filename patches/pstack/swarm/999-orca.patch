@@ -1,6 +1,6 @@
 --- a/SKILL.md
 +++ b/SKILL.md
-@@ -1,41 +1,28 @@
+@@ -1,41 +1,30 @@
  ---
  name: swarm
 -description: "Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
@@ -9,7 +9,7 @@
  ---
  
 -# Swarm
-+**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and the selected host. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
  
 -## Start
 +# Coordinate independent work
@@ -24,7 +24,7 @@
 +## Frame
  
 -## Phase A: Frame
-+Read worker-management and the host's official orchestration guide. Check active work, reuse matching dispatches and confirm the sole integrator. Freeze the relevant base SHA and dirty changes. Define required outputs, proof and coverage before dispatch. For measurements fix the sample unit, count, order and environment.
++Read worker-management. For Orca routes also read the official orchestration guide. Check active work, reuse matching dispatches and confirm the sole integrator. Freeze the relevant base SHA and dirty changes. Define required outputs, proof and coverage before dispatch. For measurements fix the sample unit, count, order and environment.
  
 -1. State the done predicate and the artifact or report the swarm must return.
 -2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
@@ -42,7 +42,9 @@
 +Before each wave check current authorized models, tools, context, host and quota windows via worker-management. Rank by task fit first. Keep the best suitable model while available even at low positive balance. Break ties by usable quota and load, accounting for shared pools. Refresh unknown data once and distinguish unknown from exhausted. Switch only when unavailable, exhausted or unable to meet requirements. Preserve work and re-evaluate pending tasks after recovery. Verify actual routing when possible, never infer it from an alias.
  
 -Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
-+In Orca use official orchestration worker-start with an explicit verified agent and model, task title, authorized workspace and self-contained brief. Record dispatchId and check the receipt. Read-only stays read-only. For writes use agent-coordination, allocate separate worktrees, wait for the worker's ask with root, branch, HEAD and changes before releasing writes. Specify allowed paths and tools, verification and reporting. Serialize shared resources. Workers return worker_done with PASS, ISSUES or BLOCKED, evidence, all proven defects, gaps and remaining resources.
++Choose only routes and model families allowed by the host's worker-management policy. Apply the same scope, evidence and approval requirements to both paths. For native Codex use spawn_agent with an explicit supported model and effort. Track agent_id, verify completion and close_agent after review. Before parallel writes, use agent-coordination and obtain root, branch, HEAD and changes via native messages before granting write clearance. Native workers report results directly.
++
++For Orca workers use official orchestration worker-start with an explicit verified agent and model, task title, authorized workspace and self-contained brief. Record dispatchId and check the receipt. Read-only stays read-only. For writes use agent-coordination, allocate separate worktrees, wait for the worker's ask with root, branch, HEAD and changes before releasing writes. Specify allowed paths and tools, verification and reporting. Serialize shared resources. Workers return worker_done with PASS, ISSUES or BLOCKED, evidence, all proven defects, gaps and remaining resources.
  
 -If a worker drops out, proceed with N-1 and note it.
 +## Aggregate
@@ -54,4 +56,4 @@
 -## Phase D: Report
 -
 -Return one consolidated in-chat report with a result table, issue one-liners, gaps or dropouts, and the race rule when used.
-+Check dispatch identities and outcomes. Verify evidence against the assigned revision and measurement method. Request missing proof from the original worker once. For a failed dispatch use worker-show and official recovery before replacement. A missing slice stays open. Continue independent work, resolve disagreements by reproduction and use independent review for material risk. Only the lead integrates authorized changes. Recheck the integrated result and release dedicated resources. Report one deduplicated result with gaps and any race decision.
++Check dispatch identities and outcomes. Verify evidence against the assigned revision and measurement method. Request missing proof from the original worker once. For a failed native task check its status before reuse or replacement. For a failed Orca dispatch use worker-show and official recovery before replacement. A missing slice stays open. Continue independent work, resolve disagreements by reproduction and use independent review for material risk. Only the lead integrates authorized changes. Recheck the integrated result and release dedicated resources. Report one deduplicated result with gaps and any race decision.

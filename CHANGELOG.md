@@ -2,6 +2,11 @@
 
 All notable changes to `agent-skills-adapters` are documented in this file.
 
+## [1.1.0] - 2026-12-22
+
+- Expand the previous 53-skill bundle to 97 entries with Orca adaptations and reviewed implicit triggers.
+- Support native Codex and Orca worker lifecycles in swarm. Local host policy controls eligible models, tools and permissions.
+
 ## [1.0.1] - 2026-12-19
 
 ### P0–P2 Audit Remediation & Upstream Sync
