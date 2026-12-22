@@ -1,0 +1,5 @@
+interface:
+  display_name: 基础假设分析
+  short_description: 基础假设分析｜在相关任务中应用「基础假设分析」并核对适用条件
+policy:
+  allow_implicit_invocation: false

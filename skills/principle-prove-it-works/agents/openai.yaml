@@ -1,0 +1,5 @@
+interface:
+  display_name: 实证验证
+  short_description: 实证验证｜在相关任务中应用「实证验证」并核对适用条件
+policy:
+  allow_implicit_invocation: false

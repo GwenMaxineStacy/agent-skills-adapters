@@ -1,0 +1,5 @@
+interface:
+  display_name: 架构边界设计
+  short_description: 架构边界设计｜设计模块边界、接口与数据流
+policy:
+  allow_implicit_invocation: true

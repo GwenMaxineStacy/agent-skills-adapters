@@ -1,0 +1,5 @@
+interface:
+  display_name: 个人偏好提炼
+  short_description: 个人偏好提炼｜在相关任务中应用「个人偏好提炼」并核对适用条件
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: 管理上下文
+  short_description: 管理上下文｜在相关任务中应用「管理上下文」并核对适用条件
+policy:
+  allow_implicit_invocation: false

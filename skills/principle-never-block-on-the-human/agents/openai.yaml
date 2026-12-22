@@ -1,0 +1,5 @@
+interface:
+  display_name: 自主推进可行工作
+  short_description: 自主推进可行工作｜在相关任务中应用「自主推进可行工作」并核对适用条件
+policy:
+  allow_implicit_invocation: false

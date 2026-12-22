@@ -1,0 +1,14 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -1,8 +1,9 @@
+ ---
+ name: blast-radius
+-description: "Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you don't trust."
+-disable-model-invocation: true
++description: "Check indirect regressions beyond a diff, especially shared interfaces, schema, state or configuration changes. 排查改动的连带影响。"
+ ---
++
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
+ 
+ # Blast radius
+ 

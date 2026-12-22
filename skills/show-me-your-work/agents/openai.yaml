@@ -1,0 +1,5 @@
+interface:
+  display_name: 展示验收证据
+  short_description: 展示验收证据｜提供可复核的操作步骤、运行结果和证据
+policy:
+  allow_implicit_invocation: true

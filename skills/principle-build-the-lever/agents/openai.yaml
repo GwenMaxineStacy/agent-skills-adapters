@@ -1,0 +1,5 @@
+interface:
+  display_name: 构建可复用工具
+  short_description: 构建可复用工具｜在相关任务中应用「构建可复用工具」并核对适用条件
+policy:
+  allow_implicit_invocation: false

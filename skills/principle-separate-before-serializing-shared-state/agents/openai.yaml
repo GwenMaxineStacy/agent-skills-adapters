@@ -1,0 +1,5 @@
+interface:
+  display_name: 先隔离再串行共享状态
+  short_description: 先隔离再串行共享状态｜在相关任务中应用「先隔离再串行共享状态」并核对适用条件
+policy:
+  allow_implicit_invocation: false

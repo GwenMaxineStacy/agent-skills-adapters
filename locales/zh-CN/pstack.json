@@ -100,6 +100,314 @@
       "category": "架构设计",
       "when_to_use": "设计并发协议、复杂状态流转或形式化证明，想穷举最短缺陷路径",
       "example": "使用 statechart 技能为订单状态机编写 TLA+ 规约并用 TLC 检查是否存在死锁或非法跳转。"
+    },
+    "architect": {
+      "display_name": "架构边界设计",
+      "short_description": "设计模块边界、接口与数据流",
+      "category": "架构设计",
+      "when_to_use": "设计模块边界、接口与数据流",
+      "example": "请用 architect 检查当前任务中涉及的架构边界设计。"
+    },
+    "automate-me": {
+      "display_name": "个人偏好提炼",
+      "short_description": "在相关任务中应用「个人偏好提炼」并核对适用条件",
+      "category": "项目维护",
+      "when_to_use": "在相关任务中应用「个人偏好提炼」并核对适用条件",
+      "example": "请用 automate-me 检查当前任务中涉及的个人偏好提炼。"
+    },
+    "bro": {
+      "display_name": "口语风格",
+      "short_description": "在相关任务中应用「口语风格」并核对适用条件",
+      "category": "项目维护",
+      "when_to_use": "在相关任务中应用「口语风格」并核对适用条件",
+      "example": "请用 bro 检查当前任务中涉及的口语风格。"
+    },
+    "create-formal-verification-skill": {
+      "display_name": "生成形式验证流程",
+      "short_description": "在相关任务中应用「生成形式验证流程」并核对适用条件",
+      "category": "项目维护",
+      "when_to_use": "在相关任务中应用「生成形式验证流程」并核对适用条件",
+      "example": "请用 create-formal-verification-skill 检查当前任务中涉及的生成形式验证流程。"
+    },
+    "figure-it-out": {
+      "display_name": "自主调查",
+      "short_description": "调查可自行核实的技术阻塞",
+      "category": "项目维护",
+      "when_to_use": "调查可自行核实的技术阻塞",
+      "example": "请用 figure-it-out 检查当前任务中涉及的自主调查。"
+    },
+    "ketchup": {
+      "display_name": "工作进展摘要",
+      "short_description": "在相关任务中应用「工作进展摘要」并核对适用条件",
+      "category": "项目维护",
+      "when_to_use": "在相关任务中应用「工作进展摘要」并核对适用条件",
+      "example": "请用 ketchup 检查当前任务中涉及的工作进展摘要。"
+    },
+    "ketchup-video": {
+      "display_name": "进展视频",
+      "short_description": "在相关任务中应用「进展视频」并核对适用条件",
+      "category": "项目维护",
+      "when_to_use": "在相关任务中应用「进展视频」并核对适用条件",
+      "example": "请用 ketchup-video 检查当前任务中涉及的进展视频。"
+    },
+    "maintain-formal-verification-skill": {
+      "display_name": "维护形式验证流程",
+      "short_description": "在相关任务中应用「维护形式验证流程」并核对适用条件",
+      "category": "项目维护",
+      "when_to_use": "在相关任务中应用「维护形式验证流程」并核对适用条件",
+      "example": "请用 maintain-formal-verification-skill 检查当前任务中涉及的维护形式验证流程。"
+    },
+    "make-bot-ui": {
+      "display_name": "机器人界面设计",
+      "short_description": "在相关任务中应用「机器人界面设计」并核对适用条件",
+      "category": "项目维护",
+      "when_to_use": "在相关任务中应用「机器人界面设计」并核对适用条件",
+      "example": "请用 make-bot-ui 检查当前任务中涉及的机器人界面设计。"
+    },
+    "no-comments": {
+      "display_name": "精简注释",
+      "short_description": "在相关任务中应用「精简注释」并核对适用条件",
+      "category": "项目维护",
+      "when_to_use": "在相关任务中应用「精简注释」并核对适用条件",
+      "example": "请用 no-comments 检查当前任务中涉及的精简注释。"
+    },
+    "no-prose": {
+      "display_name": "极简输出",
+      "short_description": "在相关任务中应用「极简输出」并核对适用条件",
+      "category": "文档编写",
+      "when_to_use": "在相关任务中应用「极简输出」并核对适用条件",
+      "example": "请用 no-prose 检查当前任务中涉及的极简输出。"
+    },
+    "poteto-help": {
+      "display_name": "土豆技能导航",
+      "short_description": "在相关任务中应用「土豆技能导航」并核对适用条件",
+      "category": "多 Agent 协作",
+      "when_to_use": "在相关任务中应用「土豆技能导航」并核对适用条件",
+      "example": "请用 poteto-help 检查当前任务中涉及的土豆技能导航。"
+    },
+    "principle-attack-the-premise": {
+      "display_name": "质疑前提",
+      "short_description": "在相关任务中应用「质疑前提」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「质疑前提」并核对适用条件",
+      "example": "请用 principle-attack-the-premise 检查当前任务中涉及的质疑前提。"
+    },
+    "principle-boundary-discipline": {
+      "display_name": "严守边界",
+      "short_description": "在相关任务中应用「严守边界」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「严守边界」并核对适用条件",
+      "example": "请用 principle-boundary-discipline 检查当前任务中涉及的严守边界。"
+    },
+    "principle-build-the-lever": {
+      "display_name": "构建可复用工具",
+      "short_description": "在相关任务中应用「构建可复用工具」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「构建可复用工具」并核对适用条件",
+      "example": "请用 principle-build-the-lever 检查当前任务中涉及的构建可复用工具。"
+    },
+    "principle-encode-lessons-in-structure": {
+      "display_name": "用结构沉淀经验",
+      "short_description": "在相关任务中应用「用结构沉淀经验」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「用结构沉淀经验」并核对适用条件",
+      "example": "请用 principle-encode-lessons-in-structure 检查当前任务中涉及的用结构沉淀经验。"
+    },
+    "principle-exhaust-the-design-space": {
+      "display_name": "探索设计空间",
+      "short_description": "在相关任务中应用「探索设计空间」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「探索设计空间」并核对适用条件",
+      "example": "请用 principle-exhaust-the-design-space 检查当前任务中涉及的探索设计空间。"
+    },
+    "principle-experience-first": {
+      "display_name": "体验优先",
+      "short_description": "在相关任务中应用「体验优先」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「体验优先」并核对适用条件",
+      "example": "请用 principle-experience-first 检查当前任务中涉及的体验优先。"
+    },
+    "principle-explain-the-number": {
+      "display_name": "解释数据",
+      "short_description": "在相关任务中应用「解释数据」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「解释数据」并核对适用条件",
+      "example": "请用 principle-explain-the-number 检查当前任务中涉及的解释数据。"
+    },
+    "principle-fix-root-causes": {
+      "display_name": "修复根因",
+      "short_description": "在相关任务中应用「修复根因」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「修复根因」并核对适用条件",
+      "example": "请用 principle-fix-root-causes 检查当前任务中涉及的修复根因。"
+    },
+    "principle-foundational-thinking": {
+      "display_name": "基础假设分析",
+      "short_description": "在相关任务中应用「基础假设分析」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「基础假设分析」并核对适用条件",
+      "example": "请用 principle-foundational-thinking 检查当前任务中涉及的基础假设分析。"
+    },
+    "principle-guard-the-context-window": {
+      "display_name": "管理上下文",
+      "short_description": "在相关任务中应用「管理上下文」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「管理上下文」并核对适用条件",
+      "example": "请用 principle-guard-the-context-window 检查当前任务中涉及的管理上下文。"
+    },
+    "principle-laziness-protocol": {
+      "display_name": "减少无效劳动",
+      "short_description": "在相关任务中应用「减少无效劳动」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「减少无效劳动」并核对适用条件",
+      "example": "请用 principle-laziness-protocol 检查当前任务中涉及的减少无效劳动。"
+    },
+    "principle-make-operations-idempotent": {
+      "display_name": "操作幂等",
+      "short_description": "在相关任务中应用「操作幂等」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「操作幂等」并核对适用条件",
+      "example": "请用 principle-make-operations-idempotent 检查当前任务中涉及的操作幂等。"
+    },
+    "principle-migrate-callers-then-delete-legacy-apis": {
+      "display_name": "先迁移再移除旧接口",
+      "short_description": "在相关任务中应用「先迁移再移除旧接口」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「先迁移再移除旧接口」并核对适用条件",
+      "example": "请用 principle-migrate-callers-then-delete-legacy-apis 检查当前任务中涉及的先迁移再移除旧接口。"
+    },
+    "principle-minimize-reader-load": {
+      "display_name": "降低阅读负担",
+      "short_description": "在相关任务中应用「降低阅读负担」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「降低阅读负担」并核对适用条件",
+      "example": "请用 principle-minimize-reader-load 检查当前任务中涉及的降低阅读负担。"
+    },
+    "principle-model-the-domain": {
+      "display_name": "建模业务领域",
+      "short_description": "在相关任务中应用「建模业务领域」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「建模业务领域」并核对适用条件",
+      "example": "请用 principle-model-the-domain 检查当前任务中涉及的建模业务领域。"
+    },
+    "principle-never-block-on-the-human": {
+      "display_name": "自主推进可行工作",
+      "short_description": "在相关任务中应用「自主推进可行工作」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「自主推进可行工作」并核对适用条件",
+      "example": "请用 principle-never-block-on-the-human 检查当前任务中涉及的自主推进可行工作。"
+    },
+    "principle-outcome-oriented-execution": {
+      "display_name": "结果导向",
+      "short_description": "在相关任务中应用「结果导向」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「结果导向」并核对适用条件",
+      "example": "请用 principle-outcome-oriented-execution 检查当前任务中涉及的结果导向。"
+    },
+    "principle-prove-it-works": {
+      "display_name": "实证验证",
+      "short_description": "在相关任务中应用「实证验证」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「实证验证」并核对适用条件",
+      "example": "请用 principle-prove-it-works 检查当前任务中涉及的实证验证。"
+    },
+    "principle-redesign-from-first-principles": {
+      "display_name": "从基本原理重构",
+      "short_description": "在相关任务中应用「从基本原理重构」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「从基本原理重构」并核对适用条件",
+      "example": "请用 principle-redesign-from-first-principles 检查当前任务中涉及的从基本原理重构。"
+    },
+    "principle-separate-before-serializing-shared-state": {
+      "display_name": "先隔离再串行共享状态",
+      "short_description": "在相关任务中应用「先隔离再串行共享状态」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「先隔离再串行共享状态」并核对适用条件",
+      "example": "请用 principle-separate-before-serializing-shared-state 检查当前任务中涉及的先隔离再串行共享状态。"
+    },
+    "principle-sequence-verifiable-units": {
+      "display_name": "按可验证单元推进",
+      "short_description": "在相关任务中应用「按可验证单元推进」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「按可验证单元推进」并核对适用条件",
+      "example": "请用 principle-sequence-verifiable-units 检查当前任务中涉及的按可验证单元推进。"
+    },
+    "principle-subtract-before-you-add": {
+      "display_name": "先减后增",
+      "short_description": "在相关任务中应用「先减后增」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「先减后增」并核对适用条件",
+      "example": "请用 principle-subtract-before-you-add 检查当前任务中涉及的先减后增。"
+    },
+    "principle-test-behavior-not-implementation": {
+      "display_name": "测试行为而非实现",
+      "short_description": "在相关任务中应用「测试行为而非实现」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「测试行为而非实现」并核对适用条件",
+      "example": "请用 principle-test-behavior-not-implementation 检查当前任务中涉及的测试行为而非实现。"
+    },
+    "principle-type-system-discipline": {
+      "display_name": "类型系统约束",
+      "short_description": "在相关任务中应用「类型系统约束」并核对适用条件",
+      "category": "架构设计",
+      "when_to_use": "在相关任务中应用「类型系统约束」并核对适用条件",
+      "example": "请用 principle-type-system-discipline 检查当前任务中涉及的类型系统约束。"
+    },
+    "recall": {
+      "display_name": "工作上下文回顾",
+      "short_description": "在相关任务中应用「工作上下文回顾」并核对适用条件",
+      "category": "项目维护",
+      "when_to_use": "在相关任务中应用「工作上下文回顾」并核对适用条件",
+      "example": "请用 recall 检查当前任务中涉及的工作上下文回顾。"
+    },
+    "reflect": {
+      "display_name": "经验反思",
+      "short_description": "在相关任务中应用「经验反思」并核对适用条件",
+      "category": "项目维护",
+      "when_to_use": "在相关任务中应用「经验反思」并核对适用条件",
+      "example": "请用 reflect 检查当前任务中涉及的经验反思。"
+    },
+    "setup-pstack": {
+      "display_name": "配置土豆技能",
+      "short_description": "在相关任务中应用「配置土豆技能」并核对适用条件",
+      "category": "项目维护",
+      "when_to_use": "在相关任务中应用「配置土豆技能」并核对适用条件",
+      "example": "请用 setup-pstack 检查当前任务中涉及的配置土豆技能。"
+    },
+    "show-me-your-work": {
+      "display_name": "展示验收证据",
+      "short_description": "提供可复核的操作步骤、运行结果和证据",
+      "category": "多 Agent 协作",
+      "when_to_use": "提供可复核的操作步骤、运行结果和证据",
+      "example": "请用 show-me-your-work 检查当前任务中涉及的展示验收证据。"
+    },
+    "swarm": {
+      "display_name": "并行任务协作",
+      "short_description": "按任务依赖和模型适配度派单、交叉复核并汇总遗漏",
+      "category": "多 Agent 协作",
+      "when_to_use": "按任务依赖和模型适配度派单、交叉复核并汇总遗漏",
+      "example": "请用 swarm 检查当前任务中涉及的并行任务协作。"
+    },
+    "technical-writing": {
+      "display_name": "技术写作",
+      "short_description": "为技术读者组织说明、变更与示例",
+      "category": "文档编写",
+      "when_to_use": "为技术读者组织说明、变更与示例",
+      "example": "请用 technical-writing 检查当前任务中涉及的技术写作。"
+    },
+    "typescript-best-practices": {
+      "display_name": "TypeScript实践",
+      "short_description": "在相关任务中应用「TypeScript实践」并核对适用条件",
+      "category": "项目维护",
+      "when_to_use": "在相关任务中应用「TypeScript实践」并核对适用条件",
+      "example": "请用 typescript-best-practices 检查当前任务中涉及的TypeScript实践。"
+    },
+    "unslop": {
+      "display_name": "清理套话",
+      "short_description": "删去模板化语句并保留事实和限定条件",
+      "category": "文档编写",
+      "when_to_use": "删去模板化语句并保留事实和限定条件",
+      "example": "请用 unslop 检查当前任务中涉及的清理套话。"
     }
   }
 }

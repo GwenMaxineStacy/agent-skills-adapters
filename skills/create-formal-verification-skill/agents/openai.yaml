@@ -1,0 +1,5 @@
+interface:
+  display_name: 生成形式验证流程
+  short_description: 生成形式验证流程｜在相关任务中应用「生成形式验证流程」并核对适用条件
+policy:
+  allow_implicit_invocation: false

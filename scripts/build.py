@@ -9,6 +9,8 @@ Supports full consistent bundle rollback (.release.last-good) and verified Git r
 from __future__ import annotations
 
 import argparse
+import json
+import yaml
 import shutil
 import subprocess
 import sys
@@ -91,7 +93,7 @@ def generate_cheatsheet(manifests: list[dict], locales: dict[str, dict]) -> str:
             )
 
     lines = [
-        "# 53 个 Agent Skills 中文使用速查表",
+        "# 97 个 Agent Skills 中文使用速查表",
         "",
         "> 本文件由 `scripts/build.py` 从 `upstream/*.json` 与 `locales/zh-CN/*.json` 自动生成，请勿手工编辑。",
         "",
@@ -129,7 +131,7 @@ def stage_expected_skills(
     repo_root: Path = REPO_ROOT,
     verify_hashes: bool = True,
 ) -> tuple[dict[str, list[str]], str]:
-    """Reconstruct all 53 expected skill directories and expected cheatsheet text into staged_skills."""
+    """Reconstruct all 97 expected skill directories and expected cheatsheet text into staged_skills."""
     manifests = load_all_manifests(repo_root)
     locales = load_all_locales(repo_root)
     staged_skills.mkdir(parents=True, exist_ok=True)
@@ -213,6 +215,12 @@ def stage_expected_skills(
                 short_description=loc["short_description"],
                 disable_model_invocation=disable_model_inv,
             )
+            if sid in json.loads((repo_root / "upstream/implicit.json").read_text(encoding="utf-8")):
+                if disable_model_inv:
+                    raise BuildError(f"Manual frontmatter conflicts with approved trigger: {sid}")
+                metadata = yaml.safe_load(merged_yaml)
+                metadata.setdefault("policy", {})["allow_implicit_invocation"] = True
+                merged_yaml = yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False)
             openai_yaml_path.parent.mkdir(parents=True, exist_ok=True)
             openai_yaml_path.write_text(merged_yaml, encoding="utf-8", newline="\n")
 

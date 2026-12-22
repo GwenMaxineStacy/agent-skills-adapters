@@ -1,0 +1,5 @@
+interface:
+  display_name: 并行任务协作
+  short_description: 并行任务协作｜按任务依赖和模型适配度派单、交叉复核并汇总遗漏
+policy:
+  allow_implicit_invocation: true

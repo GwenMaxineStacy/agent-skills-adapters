@@ -1,0 +1,5 @@
+interface:
+  display_name: 按可验证单元推进
+  short_description: 按可验证单元推进｜在相关任务中应用「按可验证单元推进」并核对适用条件
+policy:
+  allow_implicit_invocation: false

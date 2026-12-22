@@ -1,0 +1,5 @@
+interface:
+  display_name: 质疑前提
+  short_description: 质疑前提｜在相关任务中应用「质疑前提」并核对适用条件
+policy:
+  allow_implicit_invocation: false

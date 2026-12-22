@@ -1,0 +1,5 @@
+interface:
+  display_name: 用结构沉淀经验
+  short_description: 用结构沉淀经验｜在相关任务中应用「用结构沉淀经验」并核对适用条件
+policy:
+  allow_implicit_invocation: false

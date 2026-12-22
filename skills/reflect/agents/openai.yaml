@@ -1,0 +1,5 @@
+interface:
+  display_name: 经验反思
+  short_description: 经验反思｜在相关任务中应用「经验反思」并核对适用条件
+policy:
+  allow_implicit_invocation: false

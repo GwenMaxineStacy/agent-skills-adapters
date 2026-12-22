@@ -4,6 +4,8 @@ description: "Generate a project-local verification skill that drives your app t
 disable-model-invocation: true
 ---
 
+**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
+
 # Create a verification skill
 
 Every serious project needs a scripted way to drive the real app and prove behavior: launch it, exercise a feature the way a user would, and capture evidence. This skill generates that as a project-local skill (`verify-<app>/`) placed according to the host environment's project skill convention (for example managed via Magpie Library if supported, `.agents/skills/verify-<app>/`, or `.cursor/skills/verify-<app>/` in Cursor; report the limitation and ask the user if the active skill manager does not support project-scoped skills instead of silently writing to unrelated agent directories). You write the generator's output for the next agent, not for a human: it will be read cold, mid-task, by an agent that has never seen the app.

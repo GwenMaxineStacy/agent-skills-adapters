@@ -1,0 +1,11 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -7,7 +7,7 @@
+ 
+ # Scaffold Exercises
+ 
+-Create exercise directory structures that pass `pnpm ai-hero-cli internal lint`, then commit with `git commit`.
++Create exercises and run the project lint check. Commit only if authorized.
+ 
+ ## Directory naming
+ 

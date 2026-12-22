@@ -1,0 +1,5 @@
+interface:
+  display_name: 减少无效劳动
+  short_description: 减少无效劳动｜在相关任务中应用「减少无效劳动」并核对适用条件
+policy:
+  allow_implicit_invocation: false

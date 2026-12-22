@@ -1,7 +1,11 @@
 ---
 name: writing-for-agents
-description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
+description: "Before drafting, editing, merging or reviewing skills, agent prompts, AGENTS.md, CLAUDE.md, role rules, workflow instructions, handoffs or automations. Includes writing4agent, 编写技能、审查提示词和代理指令. Skip human documentation and routine execution."
 ---
+
+**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
+
+Read SKILL-MECHANICS.md for skill work. Test positive and negative prompts in fresh sessions. Use Magpie Library for managed updates, sync and verify read-only.
 
 Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / `CLAUDE.md`, a doc reached by a pointer. The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output.
 

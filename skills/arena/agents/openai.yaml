@@ -2,4 +2,4 @@ interface:
   display_name: 多方案竞争
   short_description: 多方案竞争｜让多个独立候选并行解决同一问题并择优整合
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

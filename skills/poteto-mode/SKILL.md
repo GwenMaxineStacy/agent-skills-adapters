@@ -6,6 +6,10 @@ icon: crown
 color: yellow
 ---
 
+**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
+
+Use swarm proactively. Pair feature work with domain-modeling, to-spec, to-tickets and implement-spec as needed. Route failures to diagnosing-bugs and performance claims to benchmark-checklist. Finish with code-review and observable evidence.
+
 # Poteto mode
 
 Sibling skills (when installed together) live at `../<name>/SKILL.md` from this file. Pass this skill directory's absolute path when dispatching workers that need `worker.md` or `playbooks/`. Optional pstack/Cursor skills referenced below (`principle-*`, `architect`, `swarm`, `unslop`, `technical-writing`, `no-comments`, `show-me-your-work`, `figure-it-out`, `ketchup`, or `cursor-team-kit` tools such as `/deslop`, `control-ui`, `control-cli`) may not be installed; when absent, apply their inline rules directly and drive live verification through the project's verification skill or the host's dedicated browser/desktop/CLI subagents.

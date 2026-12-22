@@ -1,0 +1,5 @@
+interface:
+  display_name: 类型系统约束
+  short_description: 类型系统约束｜在相关任务中应用「类型系统约束」并核对适用条件
+policy:
+  allow_implicit_invocation: false

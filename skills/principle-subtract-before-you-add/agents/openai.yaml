@@ -1,0 +1,5 @@
+interface:
+  display_name: 先减后增
+  short_description: 先减后增｜在相关任务中应用「先减后增」并核对适用条件
+policy:
+  allow_implicit_invocation: false

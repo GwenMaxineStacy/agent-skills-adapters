@@ -1,0 +1,8 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -16,4 +16,4 @@
+ 
+ Present Accepted (problem, proposal, skill), Rejected (reason) and Backlog, and wait for approval before editing any skill.
+ 
+-Never edit a skill under `plugins/cache/`. Before approval, show its destination, `.cursor/skills/<skill>/` or `~/.cursor/skills/<skill>/`. After approval, copy the skill folder there and edit the copy. Never open a PR or push.
++Show the exact Library destination and diff before approval. Apply authorized edits through Magpie Library only.

@@ -1,0 +1,5 @@
+interface:
+  display_name: 精简注释
+  short_description: 精简注释｜在相关任务中应用「精简注释」并核对适用条件
+policy:
+  allow_implicit_invocation: false

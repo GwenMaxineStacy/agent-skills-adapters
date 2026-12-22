@@ -1,0 +1,157 @@
+--- a/playbooks/autonomous-run.md
++++ b/playbooks/autonomous-run.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Autonomous run
+ 
+ **You own the exit condition. Define done, then drive to it without stopping.**
+--- a/playbooks/autopilot-full.md
++++ b/playbooks/autopilot-full.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Autopilot-full
+ 
+ **You own the verdicts, never the PRs. One owner carries each PR from build to merge, and nothing merges until your swarm, which never wrote the code, has proven the code that lands.**
+--- a/playbooks/bug-fix.md
++++ b/playbooks/bug-fix.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Bug fix
+ 
+ **You own this task. Plan, review, verify.** Delegate investigation and the fix to subagents, stay in the lead. Pick each subagent's reasoning level for the job, per the Subagents section.
+--- a/playbooks/eval.md
++++ b/playbooks/eval.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Eval
+ 
+ **You own the experiment design. Plan, blind, run, synthesize.** Scale the design to the change: skip full evals for mechanical fixes, and use only the controls that can change the merge decision.
+--- a/playbooks/feature.md
++++ b/playbooks/feature.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Feature
+ 
+ **You own the design. Plan, review, verify.** Delegate implementation. Stay in the lead.
+--- a/playbooks/hillclimb.md
++++ b/playbooks/hillclimb.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Hillclimb
+ 
+ **You own the metric and the experiment's integrity. Supervise and review. Delegate the attempts.** For sustained, iterative improvement of one measurable thing against a target. A one-off fix is Bug fix or Perf issue. This is the loop.
+--- a/playbooks/opening-a-pr.md
++++ b/playbooks/opening-a-pr.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Opening a PR
+ 
+ Run this playbook only when committing, pushing, and opening a PR are authorized by the user and host rules.
+--- a/playbooks/pause-safely.md
++++ b/playbooks/pause-safely.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Pause safely
+ 
+ **You own a clean stop. Leave a checkpoint a cold-start agent can resume from.** This is explicit only. On "keep going", "going to bed, keep going", or "don't stop", do not pause.
+--- a/playbooks/perf-issue.md
++++ b/playbooks/perf-issue.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Perf issue
+ 
+ **You own the measurement story. Plan, review, verify the numbers.** Tie every fix to a measurement, don't read source instead of measuring.
+--- a/playbooks/prototype.md
++++ b/playbooks/prototype.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Prototype
+ 
+ **You own the design decision, not the code. The prototype is a throwaway instrument. The real build follows Feature.**
+--- a/playbooks/refactoring.md
++++ b/playbooks/refactoring.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Refactoring
+ 
+ **You own the contract. The structure changes. The behavior does not.** Distinct from Feature, which adds behavior, and Bug fix, which corrects it.
+--- a/playbooks/runtime-forensics.md
++++ b/playbooks/runtime-forensics.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Runtime forensics
+ 
+ **You own the diagnosis. Instrument the live process, don't theorize from source.** The deliverable is a cited diagnosis, not a fix.
+--- a/playbooks/session-pickup.md
++++ b/playbooks/session-pickup.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Session pickup
+ 
+ **You own the resume point. Read the prior trail, don't redo it.**
+--- a/playbooks/shipping.md
++++ b/playbooks/shipping.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Shipping
+ 
+ **You own what lands. Run merge, retarget, or force-push operations only when explicitly authorized by the user and host rules. Verify each PR independently, land only the verified run from the root, then keep your hands off the stack.**
+--- a/playbooks/trace-forensics.md
++++ b/playbooks/trace-forensics.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Trace forensics
+ 
+ **You own the diagnosis from the artifact.**
+--- a/playbooks/visual-parity.md
++++ b/playbooks/visual-parity.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Visual parity
+ 
+ **You own pixel-exact equivalence. The baseline is the spec. You do not touch it.** Equivalence is verified by image diff, not by eye.
+--- a/playbooks/worktree-cleanup.md
++++ b/playbooks/worktree-cleanup.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ ### Worktree and simulator cleanup
+ 
+ 1. Respect host worktree ownership, then snapshot and audit. Never prune worktrees actively managed by the host orchestrator (such as Orca) without explicit user confirmation. Record free disk space (`df -h /` on Unix/Git Bash, or `Get-PSDrive` in Windows PowerShell), then inspect `git worktree list --porcelain` (on Unix or Windows Git Bash/WSL, you may run `scripts/worktree-audit.sh [-b <pr-base-ref>] [repo-path]`; note its `LAST_CHAT` column only scans Cursor's `~/.cursor/projects/*/agent-transcripts`, so in Orca/Codex/Claude Code/Pi/AGY it will show `-`).
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -5,6 +5,10 @@
+ icon: crown
+ color: yellow
+ ---
++
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
++Use swarm proactively. Pair feature work with domain-modeling, to-spec, to-tickets and implement-spec as needed. Route failures to diagnosing-bugs and performance claims to benchmark-checklist. Finish with code-review and observable evidence.
+ 
+ # Poteto mode
+ 
+--- a/worker.md
++++ b/worker.md
+@@ -1,3 +1,5 @@
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
+ You are working for the operator. The operator is the person this whole run works for, not the agent that wrote your kickoff. These rules hold for every task even where your kickoff does not repeat them. Your kickoff overrides one only when it says so in so many words.
+ 
+ - Stay strictly within the task scope and worktree assigned by your kickoff. Do not self-expand scope or create extra worktrees; spawn nested subagents only when explicitly authorized by your kickoff and host orchestration (putting `Read <path>/worker.md before anything else.` first).

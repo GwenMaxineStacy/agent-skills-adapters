@@ -4,7 +4,7 @@
   "author": "Lauren Tan (poteto)",
   "repo_url": "https://github.com/cursor/plugins",
   "default_branch": "main",
-  "pinned_sha": "6ddd43568b1b1629fa4a51a7e834324e8fae88eb",
+  "pinned_sha": "0e62c9820c8b4a4b755e5fd3d7942635298fdd4d",
   "cache_dir": "cursor-plugins",
   "skills_root": "pstack/skills",
   "license": "MIT",
@@ -367,6 +367,715 @@
       "verification_status": "static_and_build_verified",
       "upstream_hashes": {
         "SKILL.md": "6b65b3180f1f1bd3b696d7933daf900747410c82931d220a3f57a98addb1c0fd"
+      }
+    },
+    {
+      "id": "architect",
+      "upstream_path": "pstack/skills/architect",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/architect",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "aea83d7aa109eb73402182701b14c289844663ad9c8f959fedbef2df66787ce0"
+      }
+    },
+    {
+      "id": "automate-me",
+      "upstream_path": "pstack/skills/automate-me",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/automate-me",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "ffdb2db6d56b29518f50837d4e5d9194034bb3a767d77eb76efe82351ab1489c"
+      }
+    },
+    {
+      "id": "bro",
+      "upstream_path": "pstack/skills/bro",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/bro",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "aa329d0ceeeecb6822a7174ad76bb07a7826a3c52ceb6a588dec4138815084bb"
+      }
+    },
+    {
+      "id": "create-formal-verification-skill",
+      "upstream_path": "pstack/skills/create-formal-verification-skill",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/create-formal-verification-skill",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "30ef0ac27612ecd16fdc081112113221d673053cef3f8603db11932193861211"
+      }
+    },
+    {
+      "id": "figure-it-out",
+      "upstream_path": "pstack/skills/figure-it-out",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/figure-it-out",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "30693f2510b111128a6bae0d0ac35f97d972a30c0b84364dc87290b9fdc3b699"
+      }
+    },
+    {
+      "id": "ketchup",
+      "upstream_path": "pstack/skills/ketchup",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/ketchup",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "f2923ffd14f6fc778f75a47aaed1f317fb5fd00b5701ca769d6446c74106dead"
+      }
+    },
+    {
+      "id": "ketchup-video",
+      "upstream_path": "pstack/skills/ketchup-video",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/ketchup-video",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "027aed9a01adf208aeac3a134f47d12f7c1e42d6fea03095aedc2bae58cdcfd1"
+      }
+    },
+    {
+      "id": "maintain-formal-verification-skill",
+      "upstream_path": "pstack/skills/maintain-formal-verification-skill",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/maintain-formal-verification-skill",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "0c96f54293542d3818b68754562b338073958781a9684454611dca37592e2d2c"
+      }
+    },
+    {
+      "id": "make-bot-ui",
+      "upstream_path": "pstack/skills/make-bot-ui",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/make-bot-ui",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "ad19d0bc6764287ec08c2521701974e7dac941f72e4d0fe81a24f4614494586f"
+      }
+    },
+    {
+      "id": "no-comments",
+      "upstream_path": "pstack/skills/no-comments",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/no-comments",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "054a46f2662c725add02d9e0440d8dcb4351f3bd0afcf797acc22a501b527b54"
+      }
+    },
+    {
+      "id": "no-prose",
+      "upstream_path": "pstack/skills/no-prose",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/no-prose",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "95434ab1187858c5f8025a2186d8dbef1b0791d3ea184e246fc1e6b8bbb8d070"
+      }
+    },
+    {
+      "id": "poteto-help",
+      "upstream_path": "pstack/skills/poteto-help",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/poteto-help",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "references/prompting.md": "463f450c44a60afd001a2f69fdf8a5dea174351f339369b12ec3c41515e564d3",
+        "references/recipes.md": "2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce",
+        "SKILL.md": "6fe8944414549949da1f4ae23935c7b238a24c54a35b77314ce30d1a40614412"
+      }
+    },
+    {
+      "id": "principle-attack-the-premise",
+      "upstream_path": "pstack/skills/principle-attack-the-premise",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-attack-the-premise",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "831e916c540f4b6b720b7472aeea6e6ef93996655e36cc2517221f6f2081b480"
+      }
+    },
+    {
+      "id": "principle-boundary-discipline",
+      "upstream_path": "pstack/skills/principle-boundary-discipline",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-boundary-discipline",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48"
+      }
+    },
+    {
+      "id": "principle-build-the-lever",
+      "upstream_path": "pstack/skills/principle-build-the-lever",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-build-the-lever",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "753d81cf9ca2a4e9d1f057429f0c63c9c622e6022dd877ec97ec15f442076aac"
+      }
+    },
+    {
+      "id": "principle-encode-lessons-in-structure",
+      "upstream_path": "pstack/skills/principle-encode-lessons-in-structure",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-encode-lessons-in-structure",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "228963799189f481827d6f28065f278bc2008ffa37030b1234cbd5814d36b9e9"
+      }
+    },
+    {
+      "id": "principle-exhaust-the-design-space",
+      "upstream_path": "pstack/skills/principle-exhaust-the-design-space",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-exhaust-the-design-space",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "2de83d99f93f60ec6313455b0bc9aa9f0bfb93dd59f414f403691322db00d4db"
+      }
+    },
+    {
+      "id": "principle-experience-first",
+      "upstream_path": "pstack/skills/principle-experience-first",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-experience-first",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "58903529d733b1c1a7c9ccf127d45ef3c7d0d9f0b81164a4dc6b80efe6f2912b"
+      }
+    },
+    {
+      "id": "principle-explain-the-number",
+      "upstream_path": "pstack/skills/principle-explain-the-number",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-explain-the-number",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "e6a3f00991f4949cf18a0b5c77dd3126ca4402b8553f88c9c7905e577512676e"
+      }
+    },
+    {
+      "id": "principle-fix-root-causes",
+      "upstream_path": "pstack/skills/principle-fix-root-causes",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-fix-root-causes",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "79afd7e67d8951203231f6f1ccfc7b4a1f30d8d6cdb68e92755c80012414dbeb"
+      }
+    },
+    {
+      "id": "principle-foundational-thinking",
+      "upstream_path": "pstack/skills/principle-foundational-thinking",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-foundational-thinking",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "5c63eecf4b83ea5a99eda7a95a96cac0929d2dce7393d7089c83917bc12cf820"
+      }
+    },
+    {
+      "id": "principle-guard-the-context-window",
+      "upstream_path": "pstack/skills/principle-guard-the-context-window",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-guard-the-context-window",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "af0b9dd70b43628ce4a59a4d332e9d9ad055084e460f430e7a757495c627e81a"
+      }
+    },
+    {
+      "id": "principle-laziness-protocol",
+      "upstream_path": "pstack/skills/principle-laziness-protocol",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-laziness-protocol",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "1be6e7a435f26a75a76eb848b9c3d611b9977d0f5822361753244da25ca3ca45"
+      }
+    },
+    {
+      "id": "principle-make-operations-idempotent",
+      "upstream_path": "pstack/skills/principle-make-operations-idempotent",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-make-operations-idempotent",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "76ad0a99b6ff2a05a159accfeee48412d62f62774eb8d05bbff26a1f3aa3eab5"
+      }
+    },
+    {
+      "id": "principle-migrate-callers-then-delete-legacy-apis",
+      "upstream_path": "pstack/skills/principle-migrate-callers-then-delete-legacy-apis",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-migrate-callers-then-delete-legacy-apis",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "580ad9bb1a0994ecb924321ba49efc38a2f85c64e22c76fb133f57a78272a2e6"
+      }
+    },
+    {
+      "id": "principle-minimize-reader-load",
+      "upstream_path": "pstack/skills/principle-minimize-reader-load",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-minimize-reader-load",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "22d27deffb0a3726858d0d4b02d71acd4a3eb4d44e218bc89b66e49dc9823937"
+      }
+    },
+    {
+      "id": "principle-model-the-domain",
+      "upstream_path": "pstack/skills/principle-model-the-domain",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-model-the-domain",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8"
+      }
+    },
+    {
+      "id": "principle-never-block-on-the-human",
+      "upstream_path": "pstack/skills/principle-never-block-on-the-human",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-never-block-on-the-human",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "05030a7a083c337676f793881b4e93cd218e8f1dd676529f56e6ac1d3efb8d1f"
+      }
+    },
+    {
+      "id": "principle-outcome-oriented-execution",
+      "upstream_path": "pstack/skills/principle-outcome-oriented-execution",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-outcome-oriented-execution",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "10eb91633aa570355ba4bb37088fcade2b22e498df7a58edc749e65bc5a78e2d"
+      }
+    },
+    {
+      "id": "principle-prove-it-works",
+      "upstream_path": "pstack/skills/principle-prove-it-works",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-prove-it-works",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "3d6c482e341974cfcb8d19ebf66fb1d4274d8673af35e36d3c231a6aa9e03f25"
+      }
+    },
+    {
+      "id": "principle-redesign-from-first-principles",
+      "upstream_path": "pstack/skills/principle-redesign-from-first-principles",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-redesign-from-first-principles",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "170e0a658783e43fee8ec5a8c2422a4abb8f69cef621dd1819a95910b8207034"
+      }
+    },
+    {
+      "id": "principle-separate-before-serializing-shared-state",
+      "upstream_path": "pstack/skills/principle-separate-before-serializing-shared-state",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-separate-before-serializing-shared-state",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "2e5625d686b657e0b607c329fd8043bf50261b808239308fe4c6776e2817e95a"
+      }
+    },
+    {
+      "id": "principle-sequence-verifiable-units",
+      "upstream_path": "pstack/skills/principle-sequence-verifiable-units",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-sequence-verifiable-units",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1"
+      }
+    },
+    {
+      "id": "principle-subtract-before-you-add",
+      "upstream_path": "pstack/skills/principle-subtract-before-you-add",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-subtract-before-you-add",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "8c93bb9d1a7f38e2ef37655d93f0e790fa59903105af3d500cc8a663ebe45f3f"
+      }
+    },
+    {
+      "id": "principle-test-behavior-not-implementation",
+      "upstream_path": "pstack/skills/principle-test-behavior-not-implementation",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-test-behavior-not-implementation",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d"
+      }
+    },
+    {
+      "id": "principle-type-system-discipline",
+      "upstream_path": "pstack/skills/principle-type-system-discipline",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/principle-type-system-discipline",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "9cd1ce345bc9d666c73c64c89c89164217b659aa4c4dde5600cbbe6f6e775461"
+      }
+    },
+    {
+      "id": "recall",
+      "upstream_path": "pstack/skills/recall",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/recall",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "1f4eda450650a7bd3948f44489a94f6c692f6a14ab9ce56ab9ed6f60c50e2258"
+      }
+    },
+    {
+      "id": "reflect",
+      "upstream_path": "pstack/skills/reflect",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/reflect",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "6f6952f91514dc86257830da93a446c732a1af906f6acd5e5783dc587a29031e"
+      }
+    },
+    {
+      "id": "setup-pstack",
+      "upstream_path": "pstack/skills/setup-pstack",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/setup-pstack",
+      "disable_model_invocation": false,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "9347e6a17d41c92fd9d57e689c63d81defbd63df18dbcd5e9858ab03de5994ea"
+      }
+    },
+    {
+      "id": "show-me-your-work",
+      "upstream_path": "pstack/skills/show-me-your-work",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/show-me-your-work",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "references/decision-log-template.tsv": "6779378006a2f5225e8c06deb84f1d913fb532041ebbb6e50d94600bfe3f4b76",
+        "scripts/log.sh": "a65a4bc5fb7cdeadbdb7b7ff1ca4682f4d9c42420942b2977cd17b46c4ac338e",
+        "SKILL.md": "ec29326ac20515f2941198205bec615320a55b21659692e19650530dbf217bde"
+      }
+    },
+    {
+      "id": "swarm",
+      "upstream_path": "pstack/skills/swarm",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/swarm",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "8558089df5320e4ddf61126ca3d638404341584c8307dd6d20f8984e5ae3bbd1"
+      }
+    },
+    {
+      "id": "technical-writing",
+      "upstream_path": "pstack/skills/technical-writing",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/technical-writing",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "0a620885599cdde5a0a31fa39878144c10f61c894b56bf4a9ff779496e718b14"
+      }
+    },
+    {
+      "id": "typescript-best-practices",
+      "upstream_path": "pstack/skills/typescript-best-practices",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/typescript-best-practices",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "references/patterns.md": "12e70c9419a8b3f5d6a1ab80e272c1f00a43ac0b3bbf72d68199033570e5de77",
+        "SKILL.md": "ec1dac086d3708e5940d45d250c30a37dd953b4e3cb2ca0692f5851d7a039e27"
+      }
+    },
+    {
+      "id": "unslop",
+      "upstream_path": "pstack/skills/unslop",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Orca routing and scope",
+      "patch_dir": "patches/pstack/unslop",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "SKILL.md": "2b823fd069e031c1420180be8e0d4f5e2fd25bf2c428049e5c835c59a489b5e0"
       }
     }
   ]

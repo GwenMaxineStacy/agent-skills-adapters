@@ -1,0 +1,5 @@
+interface:
+  display_name: TypeScript实践
+  short_description: TypeScript实践｜在相关任务中应用「TypeScript实践」并核对适用条件
+policy:
+  allow_implicit_invocation: false

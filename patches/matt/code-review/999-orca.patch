@@ -1,0 +1,22 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -2,6 +2,10 @@
+ name: code-review
+ description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+ ---
++
++**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
++
++Use swarm for independent Standards and Spec passes. Add blast-radius for shared contracts or migrations. Challenge disputed claims with interrogate and reproduce before reporting.
+ 
+ Two-axis review of the changes since a fixed point the user supplies:
+ 
+@@ -55,7 +59,7 @@
+ - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
+ - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
+ 
+-### 4. Spawn both sub-agents in parallel
++### 4. Have the lead coordinate independent passes via swarm
+ 
+ Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+ 

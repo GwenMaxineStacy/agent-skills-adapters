@@ -1,0 +1,5 @@
+interface:
+  display_name: 测试行为而非实现
+  short_description: 测试行为而非实现｜在相关任务中应用「测试行为而非实现」并核对适用条件
+policy:
+  allow_implicit_invocation: false

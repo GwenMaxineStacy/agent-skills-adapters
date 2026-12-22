@@ -1,3 +1,5 @@
+> 历史 53 项基线。当前 97 项发布范围与验证方式见 [Orca 版说明](../docs/ORCA.md)。
+
 # 依赖关系、范围外缺失依赖与上游新增技能报告
 
 > 基线：`mattpocock/skills` @ `61703f8f71d6`（39/39 全量纳入）、`cursor/plugins` (`pstack`) @ `6ddd43568b1b`（14/60 纳入）。

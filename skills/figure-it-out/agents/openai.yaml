@@ -1,0 +1,5 @@
+interface:
+  display_name: 自主调查
+  short_description: 自主调查｜调查可自行核实的技术阻塞
+policy:
+  allow_implicit_invocation: true

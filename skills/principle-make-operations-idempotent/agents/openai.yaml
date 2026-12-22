@@ -1,0 +1,5 @@
+interface:
+  display_name: 操作幂等
+  short_description: 操作幂等｜在相关任务中应用「操作幂等」并核对适用条件
+policy:
+  allow_implicit_invocation: false

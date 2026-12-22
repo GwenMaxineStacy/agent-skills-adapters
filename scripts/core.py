@@ -28,9 +28,9 @@ SKILLS_OUT_DIR = REPO_ROOT / "skills"
 DOCS_DIR = REPO_ROOT / "docs"
 LICENSES_DIR = REPO_ROOT / "licenses"
 
-EXPECTED_TOTAL_SKILLS = 53
+EXPECTED_TOTAL_SKILLS = 97
 EXPECTED_MATT_COUNT = 39
-EXPECTED_PSTACK_COUNT = 14
+EXPECTED_PSTACK_COUNT = 58
 
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 GIT_SHA1_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -282,7 +282,7 @@ def apply_patches_strict(skill_dir: Path, patch_dir: Path) -> list[str]:
     # 2. Apply *.patch files in lexicographical order with strict git apply --check
     for patch_file in sorted(patch_dir.glob("*.patch")):
         check = subprocess.run(
-            ["git", "apply", "--check", "--whitespace=nowarn", str(patch_file.resolve())],
+            ["git", "-c", "core.autocrlf=false", "apply", "--check", "--whitespace=nowarn", str(patch_file.resolve())],
             cwd=str(skill_dir),
             capture_output=True,
             text=True,
@@ -292,7 +292,7 @@ def apply_patches_strict(skill_dir: Path, patch_dir: Path) -> list[str]:
                 f"Patch failed strict check ({patch_file.name}): {check.stderr.strip()}"
             )
         res = subprocess.run(
-            ["git", "apply", "--whitespace=nowarn", str(patch_file.resolve())],
+            ["git", "-c", "core.autocrlf=false", "apply", "--whitespace=nowarn", str(patch_file.resolve())],
             cwd=str(skill_dir),
             capture_output=True,
             text=True,

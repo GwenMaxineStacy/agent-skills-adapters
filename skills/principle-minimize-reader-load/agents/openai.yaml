@@ -1,0 +1,5 @@
+interface:
+  display_name: 降低阅读负担
+  short_description: 降低阅读负担｜在相关任务中应用「降低阅读负担」并核对适用条件
+policy:
+  allow_implicit_invocation: false

@@ -149,7 +149,7 @@ def validate_repo(
         if not fm.get("description") or not isinstance(fm["description"], str):
             errors.append(f"[{sid}] Missing/invalid frontmatter description")
 
-        expected_dmi = bool(s.get("disable_model_invocation", False))
+        expected_dmi = bool(s.get("disable_model_invocation", False)) and sid not in json.loads((repo_root / "upstream/implicit.json").read_text(encoding="utf-8"))
         actual_dmi = bool(fm.get("disable-model-invocation", False))
         if expected_dmi != actual_dmi:
             errors.append(
@@ -169,6 +169,8 @@ def validate_repo(
                 expected_sd = format_openai_short_description(loc["display_name"], loc["short_description"])
                 if iface.get("short_description") != expected_sd:
                     errors.append(f"[{sid}] openai.yaml short_description mismatch")
+                if not expected_dmi and oy.get("policy", {}).get("allow_implicit_invocation") is False:
+                    errors.append(f"[{sid}] implicit invocation blocked")
                 if expected_dmi:
                     pol = oy.get("policy", {})
                     if pol.get("allow_implicit_invocation") is not False:
@@ -331,7 +333,7 @@ def main() -> int:
         else "offline static + patch-target mode"
     )
     print(
-        f"VALIDATION PASSED ({mode_note}): all 53 skills, 64-char SHA-256 hashes, frontmatter, "
+        f"VALIDATION PASSED ({mode_note}): all 97 skills, 64-char SHA-256 hashes, frontmatter, "
         "openai.yaml, patch targets, links, licenses, and secret scans clean."
     )
     return 0

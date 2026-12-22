@@ -1,3 +1,5 @@
+> 历史 53 项基线。当前 97 项发布范围与验证方式见 [Orca 版说明](../docs/ORCA.md)。
+
 # 全部 53 个技能完整兼容性审计报告
 
 - 审计基线：`mattpocock/skills` @ `349eb107553f`（39 技能）、`cursor/plugins` (`pstack`) @ `6ddd43568b1b`（14 技能）

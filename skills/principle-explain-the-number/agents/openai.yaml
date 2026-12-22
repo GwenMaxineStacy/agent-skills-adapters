@@ -1,0 +1,5 @@
+interface:
+  display_name: 解释数据
+  short_description: 解释数据｜在相关任务中应用「解释数据」并核对适用条件
+policy:
+  allow_implicit_invocation: false
