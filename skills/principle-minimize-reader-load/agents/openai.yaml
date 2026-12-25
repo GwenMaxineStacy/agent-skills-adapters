@@ -1,5 +1,5 @@
 interface:
-  display_name: 降低阅读负担
-  short_description: 降低阅读负担｜减少调用层级与隐藏状态，合并单调用方封装并缩小可变作用域
+  display_name: 原则：降低阅读负担
+  short_description: 原则：降低阅读负担｜减少调用层级与隐藏状态，合并单调用方封装并缩小可变作用域
 policy:
   allow_implicit_invocation: false

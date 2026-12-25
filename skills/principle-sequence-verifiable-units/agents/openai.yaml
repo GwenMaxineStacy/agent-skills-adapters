@@ -1,5 +1,5 @@
 interface:
-  display_name: 按可验证单元推进
-  short_description: 按可验证单元推进｜把多步工作拆成可独立验证的小单元，步步核验并有序交付
+  display_name: 原则：按可验证单元推进
+  short_description: 原则：按可验证单元推进｜把多步工作拆成可独立验证的小单元，步步核验并有序交付
 policy:
   allow_implicit_invocation: false

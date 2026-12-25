@@ -1,5 +1,5 @@
 interface:
-  display_name: 质疑前提
-  short_description: 质疑前提｜同一前提下的多次修复均失败时，先写明并直接验证该前提
+  display_name: 原则：质疑前提
+  short_description: 原则：质疑前提｜同一前提下的多次修复均失败时，先写明并直接验证该前提
 policy:
   allow_implicit_invocation: false

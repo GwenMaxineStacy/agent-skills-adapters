@@ -1,5 +1,5 @@
 interface:
-  display_name: 进展视频
-  short_description: 进展视频｜在相关任务中应用「进展视频」并核对适用条件
+  display_name: 进展短视频
+  short_description: 进展短视频｜生成带字幕的简短幻灯片视频同步近期进展与待办
 policy:
   allow_implicit_invocation: false

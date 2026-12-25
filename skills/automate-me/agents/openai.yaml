@@ -1,5 +1,5 @@
 interface:
-  display_name: 个人偏好提炼
-  short_description: 个人偏好提炼｜在相关任务中应用「个人偏好提炼」并核对适用条件
+  display_name: 提炼个人工作流
+  short_description: 提炼个人工作流｜将个人偏好与工作习惯提炼为专属工作流技能
 policy:
   allow_implicit_invocation: false

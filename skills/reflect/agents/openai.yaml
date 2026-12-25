@@ -1,5 +1,5 @@
 interface:
-  display_name: 经验反思
-  short_description: 经验反思｜在相关任务中应用「经验反思」并核对适用条件
+  display_name: 沉淀会话经验
+  short_description: 沉淀会话经验｜从当前会话提炼可复用经验并直接更新到对应技能
 policy:
   allow_implicit_invocation: false

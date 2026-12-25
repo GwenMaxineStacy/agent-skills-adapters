@@ -1,5 +1,5 @@
 interface:
-  display_name: 修复根因
-  short_description: 修复根因｜顺着症状追查系统最初出错的位置并根治，不靠防御判断掩盖
+  display_name: 原则：修复根因
+  short_description: 原则：修复根因｜顺着症状追查系统最初出错的位置并根治，不靠防御判断掩盖
 policy:
   allow_implicit_invocation: false

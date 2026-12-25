@@ -1,5 +1,5 @@
 interface:
-  display_name: 打造杠杆工具
-  short_description: 打造杠杆工具｜用脚本、生成器或技能替代手工操作，让工具本身可复现可复查
+  display_name: 原则：打造杠杆工具
+  short_description: 原则：打造杠杆工具｜用脚本、生成器或技能替代手工操作，让工具本身可复现可复查
 policy:
   allow_implicit_invocation: false

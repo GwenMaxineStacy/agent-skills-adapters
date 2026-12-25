@@ -1,5 +1,5 @@
 interface:
-  display_name: 口语风格
-  short_description: 口语风格｜在相关任务中应用「口语风格」并核对适用条件
+  display_name: 大白话重述
+  short_description: 大白话重述｜用通俗大白话重述上一条回复，去掉专业术语
 policy:
   allow_implicit_invocation: false

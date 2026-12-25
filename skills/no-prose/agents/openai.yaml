@@ -1,5 +1,5 @@
 interface:
-  display_name: 极简输出
-  short_description: 极简输出｜在相关任务中应用「极简输出」并核对适用条件
+  display_name: 精简代理规范文本
+  short_description: 精简代理规范文本｜审计面向 Agent 的长段规范，将可执行规则转为代码、类型与测试
 policy:
   allow_implicit_invocation: false

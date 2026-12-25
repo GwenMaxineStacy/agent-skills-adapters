@@ -1,5 +1,5 @@
 interface:
-  display_name: 极简改动原则
-  short_description: 极简改动原则｜优先删减与最小改动，克制新增抽象层与多余封装
+  display_name: 原则：极简改动原则
+  short_description: 原则：极简改动原则｜优先删减与最小改动，克制新增抽象层与多余封装
 policy:
   allow_implicit_invocation: false

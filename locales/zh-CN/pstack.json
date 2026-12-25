@@ -109,25 +109,25 @@
       "example": "请用 architect 检查当前任务中涉及的架构边界设计。"
     },
     "automate-me": {
-      "display_name": "个人偏好提炼",
-      "short_description": "在相关任务中应用「个人偏好提炼」并核对适用条件",
-      "category": "项目维护",
-      "when_to_use": "在相关任务中应用「个人偏好提炼」并核对适用条件",
-      "example": "请用 automate-me 检查当前任务中涉及的个人偏好提炼。"
+      "display_name": "提炼个人工作流",
+      "short_description": "将个人偏好与工作习惯提炼为专属工作流技能",
+      "category": "工具配置",
+      "when_to_use": "想把自己的偏好、风格或重复工作法沉淀成专属技能时",
+      "example": "请用 automate-me 把我的工作习惯整理成专属模式技能。"
     },
     "bro": {
-      "display_name": "口语风格",
-      "short_description": "在相关任务中应用「口语风格」并核对适用条件",
-      "category": "项目维护",
-      "when_to_use": "在相关任务中应用「口语风格」并核对适用条件",
-      "example": "请用 bro 检查当前任务中涉及的口语风格。"
+      "display_name": "大白话重述",
+      "short_description": "用通俗大白话重述上一条回复，去掉专业术语",
+      "category": "沟通表达",
+      "when_to_use": "上一条回复过于专业晦涩，想换通俗口语重讲时",
+      "example": "请用 bro 把刚才的结论用大白话再讲一遍。"
     },
     "create-formal-verification-skill": {
-      "display_name": "生成形式验证流程",
-      "short_description": "在相关任务中应用「生成形式验证流程」并核对适用条件",
-      "category": "项目维护",
-      "when_to_use": "在相关任务中应用「生成形式验证流程」并核对适用条件",
-      "example": "请用 create-formal-verification-skill 检查当前任务中涉及的生成形式验证流程。"
+      "display_name": "生成形式验证技能",
+      "short_description": "为高风险核心代码生成项目级形式化验证技能",
+      "category": "排障验证",
+      "when_to_use": "为测试难覆盖、出错代价极高的核心逻辑建立形式化验证时",
+      "example": "请用 create-formal-verification-skill 为状态机核心生成形式化验证技能。"
     },
     "figure-it-out": {
       "display_name": "自主调查",
@@ -137,242 +137,242 @@
       "example": "请用 figure-it-out 检查当前任务中涉及的自主调查。"
     },
     "ketchup": {
-      "display_name": "工作进展摘要",
-      "short_description": "在相关任务中应用「工作进展摘要」并核对适用条件",
-      "category": "项目维护",
-      "when_to_use": "在相关任务中应用「工作进展摘要」并核对适用条件",
-      "example": "请用 ketchup 检查当前任务中涉及的工作进展摘要。"
+      "display_name": "进展速览",
+      "short_description": "用简明文字与小图快速同步上次发言以来的所有变化",
+      "category": "沟通表达",
+      "when_to_use": "离开一段时间后想快速了解会话进展与待办事项时",
+      "example": "请用 ketchup 汇总我上次发言以来的全部改动和待决定事项。"
     },
     "ketchup-video": {
-      "display_name": "进展视频",
-      "short_description": "在相关任务中应用「进展视频」并核对适用条件",
-      "category": "项目维护",
-      "when_to_use": "在相关任务中应用「进展视频」并核对适用条件",
-      "example": "请用 ketchup-video 检查当前任务中涉及的进展视频。"
+      "display_name": "进展短视频",
+      "short_description": "生成带字幕的简短幻灯片视频同步近期进展与待办",
+      "category": "沟通表达",
+      "when_to_use": "希望以带字幕的短视频形式快速回顾近期进展时",
+      "example": "请用 ketchup-video 把刚才的改动进展做成带字幕的简短视频。"
     },
     "maintain-formal-verification-skill": {
-      "display_name": "维护形式验证流程",
-      "short_description": "在相关任务中应用「维护形式验证流程」并核对适用条件",
-      "category": "项目维护",
-      "when_to_use": "在相关任务中应用「维护形式验证流程」并核对适用条件",
-      "example": "请用 maintain-formal-verification-skill 检查当前任务中涉及的维护形式验证流程。"
+      "display_name": "维护形式验证技能",
+      "short_description": "代码变更后同步更新项目形式化验证，保持模型与代码一致",
+      "category": "排障验证",
+      "when_to_use": "核心代码改动后需要同步校准既有形式化验证模型时",
+      "example": "请用 maintain-formal-verification-skill 核对近期提交并更新形式化验证。"
     },
     "make-bot-ui": {
       "display_name": "机器人界面设计",
-      "short_description": "在相关任务中应用「机器人界面设计」并核对适用条件",
-      "category": "项目维护",
-      "when_to_use": "在相关任务中应用「机器人界面设计」并核对适用条件",
-      "example": "请用 make-bot-ui 检查当前任务中涉及的机器人界面设计。"
+      "short_description": "设计对话机器人或 Agent 交互界面与状态反馈体验",
+      "category": "产品体验",
+      "when_to_use": "设计或优化 Bot、Chat UI 或 Agent 交互界面时",
+      "example": "请用 make-bot-ui 设计这个协作机器人的交互界面与状态提示。"
     },
     "no-comments": {
-      "display_name": "精简注释",
-      "short_description": "在相关任务中应用「精简注释」并核对适用条件",
-      "category": "项目维护",
-      "when_to_use": "在相关任务中应用「精简注释」并核对适用条件",
-      "example": "请用 no-comments 检查当前任务中涉及的精简注释。"
+      "display_name": "清理冗余注释",
+      "short_description": "审查并清理多余代码注释，将必要约束转为代码或检查",
+      "category": "代码质量",
+      "when_to_use": "代码里充斥废话注释、需要精简并将约束结构化时",
+      "example": "请用 no-comments 清理当前改动中的多余注释并保留必要约束。"
     },
     "no-prose": {
-      "display_name": "极简输出",
-      "short_description": "在相关任务中应用「极简输出」并核对适用条件",
-      "category": "文档编写",
-      "when_to_use": "在相关任务中应用「极简输出」并核对适用条件",
-      "example": "请用 no-prose 检查当前任务中涉及的极简输出。"
+      "display_name": "精简代理规范文本",
+      "short_description": "审计面向 Agent 的长段规范，将可执行规则转为代码、类型与测试",
+      "category": "工程效率",
+      "when_to_use": "代理指令或规范文档过长，需要把规则下沉为自动化检查时",
+      "example": "请用 no-prose 审计这份规范文档，把可校验规则改为 Lint 或测试。"
     },
     "poteto-help": {
-      "display_name": "土豆技能导航",
-      "short_description": "在相关任务中应用「土豆技能导航」并核对适用条件",
-      "category": "多 Agent 协作",
-      "when_to_use": "在相关任务中应用「土豆技能导航」并核对适用条件",
-      "example": "请用 poteto-help 检查当前任务中涉及的土豆技能导航。"
+      "display_name": "Pstack 技能导航",
+      "short_description": "引导配置 pstack 并为当前任务挑选合适技能、剧本或原则",
+      "category": "工具配置",
+      "when_to_use": "不确定该用 pstack 中的哪个技能、剧本或原则时",
+      "example": "请用 poteto-help 推荐最适合当前任务的 pstack 技能。"
     },
     "principle-attack-the-premise": {
-      "display_name": "质疑前提",
+      "display_name": "原则：质疑前提",
       "short_description": "同一前提下的多次修复均失败时，先写明并直接验证该前提",
       "category": "排障验证",
       "when_to_use": "基于同一前提的两次及以上修复都在同一检查点失败时",
       "example": "请用 principle-attack-the-premise 写明当前修复依赖的共同前提并直接验证。"
     },
     "principle-boundary-discipline": {
-      "display_name": "严守系统边界",
+      "display_name": "原则：严守系统边界",
       "short_description": "在系统边界集中校验与错误处理，内部信任类型并保持纯函数",
       "category": "架构设计",
       "when_to_use": "编写校验、错误处理或框架适配层时",
       "example": "请用 principle-boundary-discipline 梳理入口校验与核心纯逻辑的边界。"
     },
     "principle-build-the-lever": {
-      "display_name": "打造杠杆工具",
+      "display_name": "原则：打造杠杆工具",
       "short_description": "用脚本、生成器或技能替代手工操作，让工具本身可复现可复查",
       "category": "工程效率",
       "when_to_use": "面对非琐碎的修改、迁移、分析或检查工作时",
       "example": "请用 principle-build-the-lever 编写可复跑的脚本或检查工具替代手工操作。"
     },
     "principle-encode-lessons-in-structure": {
-      "display_name": "用结构固化经验",
+      "display_name": "原则：用结构固化经验",
       "short_description": "将重复提醒转为 lint、元数据标记、运行时检查或脚本",
       "category": "工程效率",
       "when_to_use": "发现自己第二次写相同提示，或同一纠偏反复出现时",
       "example": "请用 principle-encode-lessons-in-structure 把这条反复出错的规范固化为自动检查。"
     },
     "principle-exhaust-the-design-space": {
-      "display_name": "探索设计空间",
+      "display_name": "原则：探索设计空间",
       "short_description": "无先例时先做 2-3 个竞品原型并排对比，再敲定方案",
       "category": "架构设计",
       "when_to_use": "面对代码库中无先例的新交互或架构决策时",
       "example": "请用 principle-exhaust-the-design-space 产出 2 到 3 个对比原型再做决定。"
     },
     "principle-experience-first": {
-      "display_name": "体验优先",
+      "display_name": "原则：体验优先",
       "short_description": "权衡产品与 UX 时优先用户感受，宁可少而精也不要多而糙",
       "category": "产品体验",
       "when_to_use": "出现产品体验、交互质量或功能范围取舍时",
       "example": "请用 principle-experience-first 评估当前功能范围与交互打磨优先级。"
     },
     "principle-explain-the-number": {
-      "display_name": "深究指标含义",
+      "display_name": "原则：深究指标含义",
       "short_description": "采信性能或评测数据前，先查清瓶颈并排除测错对象",
       "category": "排障验证",
       "when_to_use": "测量、采信或汇报加速比、回归、吞吐、延迟或评测结果前",
       "example": "请用 principle-explain-the-number 核查这组性能数据的真实瓶颈与测量口径。"
     },
     "principle-fix-root-causes": {
-      "display_name": "修复根因",
+      "display_name": "原则：修复根因",
       "short_description": "顺着症状追查系统最初出错的位置并根治，不靠防御判断掩盖",
       "category": "排障验证",
       "when_to_use": "排查缺陷并准备修复异常状态时",
       "example": "请用 principle-fix-root-causes 追查该报错的最初成因并在源头修复。"
     },
     "principle-foundational-thinking": {
-      "display_name": "先定底层结构",
+      "display_name": "原则：先定底层结构",
       "short_description": "写逻辑前先定核心类型、数据结构与并发共享关系",
       "category": "架构设计",
       "when_to_use": "开始写业务逻辑前，设计核心类型、数据结构或并发模型时",
       "example": "请用 principle-foundational-thinking 先确定核心数据结构再展开实现。"
     },
     "principle-guard-the-context-window": {
-      "display_name": "保护上下文窗口",
+      "display_name": "原则：保护上下文窗口",
       "short_description": "将大输出、长文件和批量读取交给子代理，主线程只留摘要",
       "category": "协作效率",
       "when_to_use": "上下文即将膨胀，出现大输出、长文件或反复读取时",
       "example": "请用 principle-guard-the-context-window 将批量检索交给子代理并只保留摘要。"
     },
     "principle-laziness-protocol": {
-      "display_name": "极简改动原则",
+      "display_name": "原则：极简改动原则",
       "short_description": "优先删减与最小改动，克制新增抽象层与多余封装",
       "category": "架构设计",
       "when_to_use": "重构、评估 diff 规模，或想增加抽象层和封装时",
       "example": "请用 principle-laziness-protocol 审视当前改动，去掉不必要的抽象与冗余代码。"
     },
     "principle-make-operations-idempotent": {
-      "display_name": "操作幂等",
+      "display_name": "原则：操作幂等",
       "short_description": "确保命令和流程在崩溃、重启或重试后仍收敛到同一终态",
       "category": "架构设计",
       "when_to_use": "设计可能遭遇中断、重启或重试的命令、生命周期或处理循环时",
       "example": "请用 principle-make-operations-idempotent 确保该部署脚本重复执行结果一致。"
     },
     "principle-migrate-callers-then-delete-legacy-apis": {
-      "display_name": "迁移后即删旧接口",
+      "display_name": "原则：迁移后即删旧接口",
       "short_description": "引入新内部接口时同批迁移调用方并删除旧接口，不留兼容层",
       "category": "架构设计",
       "when_to_use": "引入新的内部 API 且旧调用方仍存在时",
       "example": "请用 principle-migrate-callers-then-delete-legacy-apis 同批迁移调用方并移除旧接口。"
     },
     "principle-minimize-reader-load": {
-      "display_name": "降低阅读负担",
+      "display_name": "原则：降低阅读负担",
       "short_description": "减少调用层级与隐藏状态，合并单调用方封装并缩小可变作用域",
       "category": "代码质量",
       "when_to_use": "审查或整理难以追踪调用链和状态变化的代码时",
       "example": "请用 principle-minimize-reader-load 精简嵌套封装并缩小可变状态范围。"
     },
     "principle-model-the-domain": {
-      "display_name": "领域建模",
+      "display_name": "原则：领域建模",
       "short_description": "用显式领域模型替代分散的条件分支和跨文件隐式结构假设",
       "category": "架构设计",
       "when_to_use": "编写有状态逻辑、分支繁杂或跨文件重复假设数据结构时",
       "example": "请用 principle-model-the-domain 提炼显式领域模型替换分散分支。"
     },
     "principle-never-block-on-the-human": {
-      "display_name": "可逆工作自主推进",
+      "display_name": "原则：可逆工作自主推进",
       "short_description": "面对可逆且低风险的工作直接推进，不因琐碎确认阻塞流程",
       "category": "协作效率",
       "when_to_use": "对可逆操作犹豫是否要停下来向人确认时",
       "example": "请用 principle-never-block-on-the-human 自主推进当前可逆改动并汇报结果。"
     },
     "principle-outcome-oriented-execution": {
-      "display_name": "面向终态执行",
+      "display_name": "原则：面向终态执行",
       "short_description": "按阶段重写或迁移时直奔目标架构，不写一次性过渡兼容层",
       "category": "架构设计",
       "when_to_use": "进行有明确阶段边界的重写与架构迁移时",
       "example": "请用 principle-outcome-oriented-execution 直接收敛到目标架构，避免过渡兼容代码。"
     },
     "principle-prove-it-works": {
-      "display_name": "实证验证",
+      "display_name": "原则：实证验证",
       "short_description": "宣称完成前对照真实产物运行并核对结果，不靠编译通过或自述",
       "category": "排障验证",
       "when_to_use": "任务收尾、准备宣告完成之前",
       "example": "请用 principle-prove-it-works 实跑功能并核对实际输出与差异后再宣告完成。"
     },
     "principle-redesign-from-first-principles": {
-      "display_name": "从第一性原理重新设计",
+      "display_name": "原则：从第一性原理重新设计",
       "short_description": "将新需求融入既有设计时，按从零设计重新构思而非打补丁",
       "category": "架构设计",
       "when_to_use": "将新需求整合到现有设计中时",
       "example": "请用 principle-redesign-from-first-principles 按第一性原理重新设计该模块，而非硬打补丁。"
     },
     "principle-separate-before-serializing-shared-state": {
-      "display_name": "先隔离再串行共享状态",
+      "display_name": "原则：先隔离再串行共享状态",
       "short_description": "并发写同一状态时先消除共享，确有不变量再做结构化串行",
       "category": "架构设计",
       "when_to_use": "多个并发执行体可能写入同一文件、分支、键或状态对象时",
       "example": "请用 principle-separate-before-serializing-shared-state 先拆分共享写入再考虑串行化。"
     },
     "principle-sequence-verifiable-units": {
-      "display_name": "按可验证单元推进",
+      "display_name": "原则：按可验证单元推进",
       "short_description": "把多步工作拆成可独立验证的小单元，步步核验并有序交付",
       "category": "工程效率",
       "when_to_use": "执行批量修改、迁移或组织提交与 PR 顺序时",
       "example": "请用 principle-sequence-verifiable-units 将本次迁移拆分为可逐个验证的小步骤。"
     },
     "principle-subtract-before-you-add": {
-      "display_name": "先减后增",
+      "display_name": "原则：先减后增",
       "short_description": "新增、重构或重写前先清理死代码与冗余校验，再基于精简底座构建",
       "category": "架构设计",
       "when_to_use": "安排功能新增、重构或重写顺序时",
       "example": "请用 principle-subtract-before-you-add 先删除死代码与冗余逻辑，再实现新需求。"
     },
     "principle-test-behavior-not-implementation": {
-      "display_name": "测试行为而非实现",
+      "display_name": "原则：测试行为而非实现",
       "short_description": "断言调用方可见行为，确保重构内部实现时测试不误报",
       "category": "排障验证",
       "when_to_use": "编写、修改或维护测试用例时",
       "example": "请用 principle-test-behavior-not-implementation 改写测试，只断言外部可观察行为。"
     },
     "principle-type-system-discipline": {
-      "display_name": "类型系统约束",
+      "display_name": "原则：类型系统约束",
       "short_description": "用类型让非法状态不可表达，在边界解析外部数据并穷尽分支",
       "category": "架构设计",
       "when_to_use": "在静态类型语言中设计类型、函数签名或边界解析时",
       "example": "请用 principle-type-system-discipline 收紧类型定义，让非法状态在编译期被拦截。"
     },
     "recall": {
-      "display_name": "工作上下文回顾",
-      "short_description": "在相关任务中应用「工作上下文回顾」并核对适用条件",
-      "category": "项目维护",
-      "when_to_use": "在相关任务中应用「工作上下文回顾」并核对适用条件",
-      "example": "请用 recall 检查当前任务中涉及的工作上下文回顾。"
+      "display_name": "恢复工作上下文",
+      "short_description": "从聊天记录、现场状态和共享记录中重建近期工作上下文",
+      "category": "协作效率",
+      "when_to_use": "切换会话或长时间中断后需要快速找回近期上下文时",
+      "example": "请用 recall 重建我最近在这个项目上的工作上下文。"
     },
     "reflect": {
-      "display_name": "经验反思",
-      "short_description": "在相关任务中应用「经验反思」并核对适用条件",
-      "category": "项目维护",
-      "when_to_use": "在相关任务中应用「经验反思」并核对适用条件",
-      "example": "请用 reflect 检查当前任务中涉及的经验反思。"
+      "display_name": "沉淀会话经验",
+      "short_description": "从当前会话提炼可复用经验并直接更新到对应技能",
+      "category": "工程效率",
+      "when_to_use": "想把本轮会话踩过的坑或有效做法直接写回既有技能时",
+      "example": "请用 reflect 提炼本次排查经验并更新对应技能。"
     },
     "setup-pstack": {
-      "display_name": "配置土豆技能",
-      "short_description": "在相关任务中应用「配置土豆技能」并核对适用条件",
-      "category": "项目维护",
-      "when_to_use": "在相关任务中应用「配置土豆技能」并核对适用条件",
-      "example": "请用 setup-pstack 检查当前任务中涉及的配置土豆技能。"
+      "display_name": "配置 Pstack 模型",
+      "short_description": "检测可用模型并为 pstack 各角色配置模型与推理预算",
+      "category": "工具配置",
+      "when_to_use": "首次使用或调整 pstack 各角色的模型分配与推理预算时",
+      "example": "请用 setup-pstack 检测当前可用模型并配置 pstack 角色映射。"
     },
     "show-me-your-work": {
       "display_name": "展示验收证据",
@@ -396,11 +396,11 @@
       "example": "请用 technical-writing 检查当前任务中涉及的技术写作。"
     },
     "typescript-best-practices": {
-      "display_name": "TypeScript实践",
-      "short_description": "在相关任务中应用「TypeScript实践」并核对适用条件",
-      "category": "项目维护",
-      "when_to_use": "在相关任务中应用「TypeScript实践」并核对适用条件",
-      "example": "请用 typescript-best-practices 检查当前任务中涉及的TypeScript实践。"
+      "display_name": "TypeScript 最佳实践",
+      "short_description": "读写 .ts/.tsx 代码时应用的 TypeScript 类型与工程最佳实践",
+      "category": "代码质量",
+      "when_to_use": "阅读、编写或重构任何 TypeScript（.ts/.tsx）代码时",
+      "example": "请用 typescript-best-practices 审查这段 TypeScript 代码的类型设计。"
     },
     "unslop": {
       "display_name": "清理套话",

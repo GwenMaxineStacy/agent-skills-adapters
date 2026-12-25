@@ -1,5 +1,5 @@
 interface:
-  display_name: 用结构固化经验
-  short_description: 用结构固化经验｜将重复提醒转为 lint、元数据标记、运行时检查或脚本
+  display_name: 原则：用结构固化经验
+  short_description: 原则：用结构固化经验｜将重复提醒转为 lint、元数据标记、运行时检查或脚本
 policy:
   allow_implicit_invocation: false

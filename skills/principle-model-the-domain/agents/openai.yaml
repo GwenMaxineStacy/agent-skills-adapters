@@ -1,5 +1,5 @@
 interface:
-  display_name: 领域建模
-  short_description: 领域建模｜用显式领域模型替代分散的条件分支和跨文件隐式结构假设
+  display_name: 原则：领域建模
+  short_description: 原则：领域建模｜用显式领域模型替代分散的条件分支和跨文件隐式结构假设
 policy:
   allow_implicit_invocation: false

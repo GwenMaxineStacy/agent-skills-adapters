@@ -1,5 +1,5 @@
 interface:
-  display_name: 可逆工作自主推进
-  short_description: 可逆工作自主推进｜面对可逆且低风险的工作直接推进，不因琐碎确认阻塞流程
+  display_name: 原则：可逆工作自主推进
+  short_description: 原则：可逆工作自主推进｜面对可逆且低风险的工作直接推进，不因琐碎确认阻塞流程
 policy:
   allow_implicit_invocation: false

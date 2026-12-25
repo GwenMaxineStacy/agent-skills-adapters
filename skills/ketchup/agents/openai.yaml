@@ -1,5 +1,5 @@
 interface:
-  display_name: 工作进展摘要
-  short_description: 工作进展摘要｜在相关任务中应用「工作进展摘要」并核对适用条件
+  display_name: 进展速览
+  short_description: 进展速览｜用简明文字与小图快速同步上次发言以来的所有变化
 policy:
   allow_implicit_invocation: false

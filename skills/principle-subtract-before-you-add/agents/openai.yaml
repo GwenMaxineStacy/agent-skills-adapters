@@ -1,5 +1,5 @@
 interface:
-  display_name: 先减后增
-  short_description: 先减后增｜新增、重构或重写前先清理死代码与冗余校验，再基于精简底座构建
+  display_name: 原则：先减后增
+  short_description: 原则：先减后增｜新增、重构或重写前先清理死代码与冗余校验，再基于精简底座构建
 policy:
   allow_implicit_invocation: false

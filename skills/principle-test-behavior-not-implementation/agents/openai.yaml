@@ -1,5 +1,5 @@
 interface:
-  display_name: 测试行为而非实现
-  short_description: 测试行为而非实现｜断言调用方可见行为，确保重构内部实现时测试不误报
+  display_name: 原则：测试行为而非实现
+  short_description: 原则：测试行为而非实现｜断言调用方可见行为，确保重构内部实现时测试不误报
 policy:
   allow_implicit_invocation: false
