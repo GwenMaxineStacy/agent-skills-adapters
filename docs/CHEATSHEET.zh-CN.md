@@ -1,4 +1,4 @@
-# 97 个 Agent Skills 中文使用速查表
+# 95 个 Agent Skills 中文使用速查表
 
 > 本文件由 `scripts/build.py` 从 `upstream/*.json` 与 `locales/zh-CN/*.json` 自动生成，请勿手工编辑。
 
@@ -130,11 +130,10 @@
 | `writing-fragments` | 写作素材挖掘 | 发散探索并挖掘原始观点、案例与核心关键词，暂不急于定结构 | 动笔前处于灵感探索期，想把脑子里的碎片想法充分挖出来 | 使用 writing-fragments 技能帮我围绕多 Agent 协作踩坑挖掘原始写作素材。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `writing-shape` | 逐段打磨成文 | 将零散素材或节拍大纲逐段雕琢成结构紧凑、流畅可读的成品文章 | 素材和逻辑顺序已确定，准备一段一段打磨成可发布的文章 | 使用 writing-shape 技能根据这份节拍大纲逐段写成最终技术博客。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 
-### 项目维护（7）
+### 项目维护（6）
 
 | 英文 ID | 中文名称 | 通俗解释 | 什么时候使用 | 使用示例 | 作者 | 兼容性 |
 |---|---|---|---|---|---|---|
-| `ask-matt` | 技能路由助手 | 根据当前场景推荐最合适的工程技能或工作流 | 不确定该调用哪个工程技能或流程时做快速导航 | 使用 ask-matt 技能帮我判断：现在需求模糊且涉及多模块重构，该先用哪些技能？ | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `figure-it-out` | 自主调查 | 调查可自行核实的技术阻塞 | 调查可自行核实的技术阻塞 | 请用 figure-it-out 检查当前任务中涉及的自主调查。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
 | `git-guardrails-claude-code` | Git 危险操作护栏 | 为 Claude Code 配置 PreToolUse 钩子拦截强推、硬重置等危险 Git 命令 | 仅限 Claude Code 环境，需要强制拦截 git push/reset --hard 等破坏性命令 | 使用 git-guardrails-claude-code 技能为当前项目安装危险 Git 命令拦截钩子。 | Matt Pocock | D 类（Claude Code 专属 PreToolUse Hook，保留平台专属定位） |
 | `scaffold-exercises` | 课程练习脚手架 | 按规范生成包含题目、解答与讲解目录的课程练习结构并校验 Lint | 开发技术教程或课程仓库，需要批量生成标准格式的练习目录 | 使用 scaffold-exercises 技能为第 3 章异步模式生成 4 个练习目录脚手架。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |

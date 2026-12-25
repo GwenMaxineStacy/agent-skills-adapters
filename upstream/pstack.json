@@ -546,24 +546,6 @@
       }
     },
     {
-      "id": "poteto-help",
-      "upstream_path": "pstack/skills/poteto-help",
-      "audit_class": "C",
-      "compat_summary": "按宿主授权与角色执行",
-      "adaptation_version": "2.0.0",
-      "adaptation_reason": "Orca routing and scope",
-      "patch_dir": "patches/pstack/poteto-help",
-      "disable_model_invocation": true,
-      "dependencies": [],
-      "recommended_source": "agent-skills-adapters",
-      "verification_status": "pending",
-      "upstream_hashes": {
-        "references/prompting.md": "463f450c44a60afd001a2f69fdf8a5dea174351f339369b12ec3c41515e564d3",
-        "references/recipes.md": "2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce",
-        "SKILL.md": "6fe8944414549949da1f4ae23935c7b238a24c54a35b77314ce30d1a40614412"
-      }
-    },
-    {
       "id": "principle-attack-the-premise",
       "upstream_path": "pstack/skills/principle-attack-the-premise",
       "audit_class": "C",
@@ -977,22 +959,6 @@
       "verification_status": "pending",
       "upstream_hashes": {
         "SKILL.md": "6f6952f91514dc86257830da93a446c732a1af906f6acd5e5783dc587a29031e"
-      }
-    },
-    {
-      "id": "setup-pstack",
-      "upstream_path": "pstack/skills/setup-pstack",
-      "audit_class": "C",
-      "compat_summary": "按宿主授权与角色执行",
-      "adaptation_version": "2.0.0",
-      "adaptation_reason": "Orca routing and scope",
-      "patch_dir": "patches/pstack/setup-pstack",
-      "disable_model_invocation": false,
-      "dependencies": [],
-      "recommended_source": "agent-skills-adapters",
-      "verification_status": "pending",
-      "upstream_hashes": {
-        "SKILL.md": "9347e6a17d41c92fd9d57e689c63d81defbd63df18dbcd5e9858ab03de5994ea"
       }
     },
     {

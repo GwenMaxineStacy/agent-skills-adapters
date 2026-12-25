@@ -13,7 +13,7 @@ class FusionTests(unittest.TestCase):
         entries = [s for source in ('matt', 'pstack')
                    for s in json.loads((ROOT / f'upstream/{source}.json').read_text(encoding='utf8'))['skills']]
         ids = {s['id'] for s in entries}
-        self.assertEqual(len(ids), 97)
+        self.assertEqual(len(ids), 95)
         self.assertEqual(len(entries), len(ids))
         self.assertTrue({'writing-for-agents', 'swarm'} <= approved <= ids)
         self.assertTrue(ids.isdisjoint({'setup-benny', 'triage-issue-reports', 'reproduce-and-fix-issues'}))

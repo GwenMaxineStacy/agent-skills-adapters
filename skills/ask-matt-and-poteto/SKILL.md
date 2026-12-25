@@ -1,12 +1,22 @@
 ---
-name: ask-matt
-description: Ask which skill or flow fits your situation. A router over the skills in this repo.
+name: ask-matt-and-poteto
+description: Ask which skill, workflow, playbook, or principle fits your situation across both Matt and Poteto (pstack) skills.
 disable-model-invocation: true
 ---
 
 **Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
 
-# Ask Matt
+# Ask Matt & Poteto
+
+## Poteto (pstack) quick router
+
+Use the host's available skills or Magpie Library inventory alongside Matt's flows below:
+
+- **Parallel work & audits**: `swarm` (parallel delegation), `arena` (competing designs), `interrogate` (adversarial review)
+- **Codebase investigation**: `how` (runtime paths & callers), `why` (historical intent from commits/PRs), `figure-it-out` (autonomous blocker investigation)
+- **Verification & delivery**: `blast-radius` (indirect regressions), `show-me-your-work` (runtime evidence), `benchmark-checklist` (performance claims), `statechart` (TLA+/Lean 4)
+- **Full playbooks & principles**: `poteto-mode` (end-to-end playbooks), `principle-*` (24 focused engineering principles), plus `references/prompting.md` and `references/recipes.md`
+- **Agent & skill config**: manage installations and sync via Magpie Library and `worker-management`
 
 You don't remember every skill, so ask.
 

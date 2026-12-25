@@ -1,5 +1,0 @@
-interface:
-  display_name: Pstack 技能导航
-  short_description: Pstack 技能导航｜引导配置 pstack 并为当前任务挑选合适技能、剧本或原则
-policy:
-  allow_implicit_invocation: false

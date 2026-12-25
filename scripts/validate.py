@@ -333,7 +333,7 @@ def main() -> int:
         else "offline static + patch-target mode"
     )
     print(
-        f"VALIDATION PASSED ({mode_note}): all 97 skills, 64-char SHA-256 hashes, frontmatter, "
+        f"VALIDATION PASSED ({mode_note}): all 95 skills, 64-char SHA-256 hashes, frontmatter, "
         "openai.yaml, patch targets, links, licenses, and secret scans clean."
     )
     return 0

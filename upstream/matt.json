@@ -11,13 +11,13 @@
   "license_file": "licenses/MATT-POCOCK-MIT.txt",
   "skills": [
     {
-      "id": "ask-matt",
+      "id": "ask-matt-and-poteto",
       "upstream_path": "skills/engineering/ask-matt",
       "audit_class": "B",
       "compat_summary": "跨平台可用，仅更新中文显示元数据",
-      "adaptation_version": "1.0.0",
-      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
-      "patch_dir": null,
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Merged ask-matt and poteto-help into a single unified router with Orca contract",
+      "patch_dir": "patches/matt/ask-matt-and-poteto",
       "disable_model_invocation": true,
       "dependencies": [],
       "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",

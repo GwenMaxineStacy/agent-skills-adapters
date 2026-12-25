@@ -1,3 +1,0 @@
-interface:
-  display_name: 配置 Pstack 模型
-  short_description: 配置 Pstack 模型｜检测可用模型并为 pstack 各角色配置模型与推理预算

@@ -3,12 +3,12 @@
   "locale": "zh-CN",
   "source": "matt",
   "skills": {
-    "ask-matt": {
-      "display_name": "技能路由助手",
-      "short_description": "根据当前场景推荐最合适的工程技能或工作流",
-      "category": "项目维护",
-      "when_to_use": "不确定该调用哪个工程技能或流程时做快速导航",
-      "example": "使用 ask-matt 技能帮我判断：现在需求模糊且涉及多模块重构，该先用哪些技能？"
+    "ask-matt-and-poteto": {
+      "display_name": "Matt 与 Poteto 技能导航",
+      "short_description": "根据当前场景从 Matt 与 Poteto 全部技能和原则中推荐最佳工作流",
+      "category": "规划协作",
+      "when_to_use": "不确定当前任务该用 Matt 还是 Poteto 的哪个技能、剧本或原则时",
+      "example": "请用 ask-matt-and-poteto 推荐最适合当前任务的技能组合。"
     },
     "claude-handoff": {
       "display_name": "Claude 后台交接",

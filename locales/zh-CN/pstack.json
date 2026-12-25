@@ -178,13 +178,6 @@
       "when_to_use": "代理指令或规范文档过长，需要把规则下沉为自动化检查时",
       "example": "请用 no-prose 审计这份规范文档，把可校验规则改为 Lint 或测试。"
     },
-    "poteto-help": {
-      "display_name": "Pstack 技能导航",
-      "short_description": "引导配置 pstack 并为当前任务挑选合适技能、剧本或原则",
-      "category": "工具配置",
-      "when_to_use": "不确定该用 pstack 中的哪个技能、剧本或原则时",
-      "example": "请用 poteto-help 推荐最适合当前任务的 pstack 技能。"
-    },
     "principle-attack-the-premise": {
       "display_name": "原则：质疑前提",
       "short_description": "同一前提下的多次修复均失败时，先写明并直接验证该前提",
@@ -366,13 +359,6 @@
       "category": "工程效率",
       "when_to_use": "想把本轮会话踩过的坑或有效做法直接写回既有技能时",
       "example": "请用 reflect 提炼本次排查经验并更新对应技能。"
-    },
-    "setup-pstack": {
-      "display_name": "配置 Pstack 模型",
-      "short_description": "检测可用模型并为 pstack 各角色配置模型与推理预算",
-      "category": "工具配置",
-      "when_to_use": "首次使用或调整 pstack 各角色的模型分配与推理预算时",
-      "example": "请用 setup-pstack 检测当前可用模型并配置 pstack 角色映射。"
     },
     "show-me-your-work": {
       "display_name": "展示验收证据",

@@ -1,0 +1,5 @@
+interface:
+  display_name: Matt 与 Poteto 技能导航
+  short_description: Matt 与 Poteto 技能导航｜根据当前场景从 Matt 与 Poteto 全部技能和原则中推荐最佳工作流
+policy:
+  allow_implicit_invocation: false

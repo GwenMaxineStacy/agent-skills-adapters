@@ -93,7 +93,7 @@ def generate_cheatsheet(manifests: list[dict], locales: dict[str, dict]) -> str:
             )
 
     lines = [
-        "# 97 个 Agent Skills 中文使用速查表",
+        "# 95 个 Agent Skills 中文使用速查表",
         "",
         "> 本文件由 `scripts/build.py` 从 `upstream/*.json` 与 `locales/zh-CN/*.json` 自动生成，请勿手工编辑。",
         "",
@@ -131,7 +131,7 @@ def stage_expected_skills(
     repo_root: Path = REPO_ROOT,
     verify_hashes: bool = True,
 ) -> tuple[dict[str, list[str]], str]:
-    """Reconstruct all 97 expected skill directories and expected cheatsheet text into staged_skills."""
+    """Reconstruct all 95 expected skill directories and expected cheatsheet text into staged_skills."""
     manifests = load_all_manifests(repo_root)
     locales = load_all_locales(repo_root)
     staged_skills.mkdir(parents=True, exist_ok=True)
