@@ -1,5 +1,5 @@
 interface:
-  display_name: 建模业务领域
-  short_description: 建模业务领域｜在相关任务中应用「建模业务领域」并核对适用条件
+  display_name: 领域建模
+  short_description: 领域建模｜用显式领域模型替代分散的条件分支和跨文件隐式结构假设
 policy:
   allow_implicit_invocation: false

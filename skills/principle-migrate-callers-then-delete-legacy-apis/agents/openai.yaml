@@ -1,5 +1,5 @@
 interface:
-  display_name: 先迁移再移除旧接口
-  short_description: 先迁移再移除旧接口｜在相关任务中应用「先迁移再移除旧接口」并核对适用条件
+  display_name: 迁移后即删旧接口
+  short_description: 迁移后即删旧接口｜引入新内部接口时同批迁移调用方并删除旧接口，不留兼容层
 policy:
   allow_implicit_invocation: false

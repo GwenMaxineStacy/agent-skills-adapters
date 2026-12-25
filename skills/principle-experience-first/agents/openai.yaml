@@ -1,5 +1,5 @@
 interface:
   display_name: 体验优先
-  short_description: 体验优先｜在相关任务中应用「体验优先」并核对适用条件
+  short_description: 体验优先｜权衡产品与 UX 时优先用户感受，宁可少而精也不要多而糙
 policy:
   allow_implicit_invocation: false

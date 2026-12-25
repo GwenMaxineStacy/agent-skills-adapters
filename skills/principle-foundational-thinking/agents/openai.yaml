@@ -1,5 +1,5 @@
 interface:
-  display_name: 基础假设分析
-  short_description: 基础假设分析｜在相关任务中应用「基础假设分析」并核对适用条件
+  display_name: 先定底层结构
+  short_description: 先定底层结构｜写逻辑前先定核心类型、数据结构与并发共享关系
 policy:
   allow_implicit_invocation: false

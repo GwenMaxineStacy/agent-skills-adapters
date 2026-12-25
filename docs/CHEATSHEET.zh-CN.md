@@ -31,37 +31,25 @@
 | `research` | 一手资料调研 | 基于高可信度官方文档与源码开展深度调研并输出 Markdown 结论 | 需要核实 API 行为、技术方案细节或把阅读查证工作沉淀成文档时 | 使用 research 技能调研 SQLite WAL 模式在 Windows 多进程下的锁行为并写报告。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `why` | 历史设计溯源 | 从提交和 PR 记录中查明代码当初为什么这样设计 | 遇到反直觉逻辑、历史阈值或回归问题，想知道当年决策依据 | 使用 why 技能查明缓存失效阈值为什么设成 300 秒，给出提交记录依据。 | Lauren Tan (poteto) | B 类（纯通用，仅增加中文显示元数据） |
 
-### 架构设计（32）
+### 架构设计（20）
 
 | 英文 ID | 中文名称 | 通俗解释 | 什么时候使用 | 使用示例 | 作者 | 兼容性 |
 |---|---|---|---|---|---|---|
 | `architect` | 架构边界设计 | 设计模块边界、接口与数据流 | 设计模块边界、接口与数据流 | 请用 architect 检查当前任务中涉及的架构边界设计。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
 | `codebase-design` | 深模块架构设计 | 用深模块、接缝与接口词汇设计高内聚、易测试的模块结构 | 设计新模块接口、评估解耦接缝或消除浅层透传封装时 | 使用 codebase-design 技能评估通知模块的接口深度并给出更合理的接缝设计。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `improve-codebase-architecture` | 架构深化体检 | 扫描代码库寻找模块深化重构机会，输出可视化 HTML 报告并逐项探讨 | 代码库变臃肿、抽象过碎，想系统性找出最值得合并深化的重构点 | 使用 improve-codebase-architecture 技能扫描 src/ 目录并生成架构深化建议报告。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
-| `principle-attack-the-premise` | 质疑前提 | 在相关任务中应用「质疑前提」并核对适用条件 | 在相关任务中应用「质疑前提」并核对适用条件 | 请用 principle-attack-the-premise 检查当前任务中涉及的质疑前提。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-boundary-discipline` | 严守边界 | 在相关任务中应用「严守边界」并核对适用条件 | 在相关任务中应用「严守边界」并核对适用条件 | 请用 principle-boundary-discipline 检查当前任务中涉及的严守边界。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-build-the-lever` | 构建可复用工具 | 在相关任务中应用「构建可复用工具」并核对适用条件 | 在相关任务中应用「构建可复用工具」并核对适用条件 | 请用 principle-build-the-lever 检查当前任务中涉及的构建可复用工具。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-encode-lessons-in-structure` | 用结构沉淀经验 | 在相关任务中应用「用结构沉淀经验」并核对适用条件 | 在相关任务中应用「用结构沉淀经验」并核对适用条件 | 请用 principle-encode-lessons-in-structure 检查当前任务中涉及的用结构沉淀经验。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-exhaust-the-design-space` | 探索设计空间 | 在相关任务中应用「探索设计空间」并核对适用条件 | 在相关任务中应用「探索设计空间」并核对适用条件 | 请用 principle-exhaust-the-design-space 检查当前任务中涉及的探索设计空间。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-experience-first` | 体验优先 | 在相关任务中应用「体验优先」并核对适用条件 | 在相关任务中应用「体验优先」并核对适用条件 | 请用 principle-experience-first 检查当前任务中涉及的体验优先。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-explain-the-number` | 解释数据 | 在相关任务中应用「解释数据」并核对适用条件 | 在相关任务中应用「解释数据」并核对适用条件 | 请用 principle-explain-the-number 检查当前任务中涉及的解释数据。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-fix-root-causes` | 修复根因 | 在相关任务中应用「修复根因」并核对适用条件 | 在相关任务中应用「修复根因」并核对适用条件 | 请用 principle-fix-root-causes 检查当前任务中涉及的修复根因。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-foundational-thinking` | 基础假设分析 | 在相关任务中应用「基础假设分析」并核对适用条件 | 在相关任务中应用「基础假设分析」并核对适用条件 | 请用 principle-foundational-thinking 检查当前任务中涉及的基础假设分析。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-guard-the-context-window` | 管理上下文 | 在相关任务中应用「管理上下文」并核对适用条件 | 在相关任务中应用「管理上下文」并核对适用条件 | 请用 principle-guard-the-context-window 检查当前任务中涉及的管理上下文。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-laziness-protocol` | 减少无效劳动 | 在相关任务中应用「减少无效劳动」并核对适用条件 | 在相关任务中应用「减少无效劳动」并核对适用条件 | 请用 principle-laziness-protocol 检查当前任务中涉及的减少无效劳动。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-make-operations-idempotent` | 操作幂等 | 在相关任务中应用「操作幂等」并核对适用条件 | 在相关任务中应用「操作幂等」并核对适用条件 | 请用 principle-make-operations-idempotent 检查当前任务中涉及的操作幂等。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-migrate-callers-then-delete-legacy-apis` | 先迁移再移除旧接口 | 在相关任务中应用「先迁移再移除旧接口」并核对适用条件 | 在相关任务中应用「先迁移再移除旧接口」并核对适用条件 | 请用 principle-migrate-callers-then-delete-legacy-apis 检查当前任务中涉及的先迁移再移除旧接口。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-minimize-reader-load` | 降低阅读负担 | 在相关任务中应用「降低阅读负担」并核对适用条件 | 在相关任务中应用「降低阅读负担」并核对适用条件 | 请用 principle-minimize-reader-load 检查当前任务中涉及的降低阅读负担。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-model-the-domain` | 建模业务领域 | 在相关任务中应用「建模业务领域」并核对适用条件 | 在相关任务中应用「建模业务领域」并核对适用条件 | 请用 principle-model-the-domain 检查当前任务中涉及的建模业务领域。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-never-block-on-the-human` | 自主推进可行工作 | 在相关任务中应用「自主推进可行工作」并核对适用条件 | 在相关任务中应用「自主推进可行工作」并核对适用条件 | 请用 principle-never-block-on-the-human 检查当前任务中涉及的自主推进可行工作。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-outcome-oriented-execution` | 结果导向 | 在相关任务中应用「结果导向」并核对适用条件 | 在相关任务中应用「结果导向」并核对适用条件 | 请用 principle-outcome-oriented-execution 检查当前任务中涉及的结果导向。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-prove-it-works` | 实证验证 | 在相关任务中应用「实证验证」并核对适用条件 | 在相关任务中应用「实证验证」并核对适用条件 | 请用 principle-prove-it-works 检查当前任务中涉及的实证验证。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-redesign-from-first-principles` | 从基本原理重构 | 在相关任务中应用「从基本原理重构」并核对适用条件 | 在相关任务中应用「从基本原理重构」并核对适用条件 | 请用 principle-redesign-from-first-principles 检查当前任务中涉及的从基本原理重构。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-separate-before-serializing-shared-state` | 先隔离再串行共享状态 | 在相关任务中应用「先隔离再串行共享状态」并核对适用条件 | 在相关任务中应用「先隔离再串行共享状态」并核对适用条件 | 请用 principle-separate-before-serializing-shared-state 检查当前任务中涉及的先隔离再串行共享状态。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-sequence-verifiable-units` | 按可验证单元推进 | 在相关任务中应用「按可验证单元推进」并核对适用条件 | 在相关任务中应用「按可验证单元推进」并核对适用条件 | 请用 principle-sequence-verifiable-units 检查当前任务中涉及的按可验证单元推进。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-subtract-before-you-add` | 先减后增 | 在相关任务中应用「先减后增」并核对适用条件 | 在相关任务中应用「先减后增」并核对适用条件 | 请用 principle-subtract-before-you-add 检查当前任务中涉及的先减后增。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-test-behavior-not-implementation` | 测试行为而非实现 | 在相关任务中应用「测试行为而非实现」并核对适用条件 | 在相关任务中应用「测试行为而非实现」并核对适用条件 | 请用 principle-test-behavior-not-implementation 检查当前任务中涉及的测试行为而非实现。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-type-system-discipline` | 类型系统约束 | 在相关任务中应用「类型系统约束」并核对适用条件 | 在相关任务中应用「类型系统约束」并核对适用条件 | 请用 principle-type-system-discipline 检查当前任务中涉及的类型系统约束。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-boundary-discipline` | 严守系统边界 | 在系统边界集中校验与错误处理，内部信任类型并保持纯函数 | 编写校验、错误处理或框架适配层时 | 请用 principle-boundary-discipline 梳理入口校验与核心纯逻辑的边界。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-exhaust-the-design-space` | 探索设计空间 | 无先例时先做 2-3 个竞品原型并排对比，再敲定方案 | 面对代码库中无先例的新交互或架构决策时 | 请用 principle-exhaust-the-design-space 产出 2 到 3 个对比原型再做决定。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-foundational-thinking` | 先定底层结构 | 写逻辑前先定核心类型、数据结构与并发共享关系 | 开始写业务逻辑前，设计核心类型、数据结构或并发模型时 | 请用 principle-foundational-thinking 先确定核心数据结构再展开实现。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-laziness-protocol` | 极简改动原则 | 优先删减与最小改动，克制新增抽象层与多余封装 | 重构、评估 diff 规模，或想增加抽象层和封装时 | 请用 principle-laziness-protocol 审视当前改动，去掉不必要的抽象与冗余代码。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-make-operations-idempotent` | 操作幂等 | 确保命令和流程在崩溃、重启或重试后仍收敛到同一终态 | 设计可能遭遇中断、重启或重试的命令、生命周期或处理循环时 | 请用 principle-make-operations-idempotent 确保该部署脚本重复执行结果一致。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-migrate-callers-then-delete-legacy-apis` | 迁移后即删旧接口 | 引入新内部接口时同批迁移调用方并删除旧接口，不留兼容层 | 引入新的内部 API 且旧调用方仍存在时 | 请用 principle-migrate-callers-then-delete-legacy-apis 同批迁移调用方并移除旧接口。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-model-the-domain` | 领域建模 | 用显式领域模型替代分散的条件分支和跨文件隐式结构假设 | 编写有状态逻辑、分支繁杂或跨文件重复假设数据结构时 | 请用 principle-model-the-domain 提炼显式领域模型替换分散分支。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-outcome-oriented-execution` | 面向终态执行 | 按阶段重写或迁移时直奔目标架构，不写一次性过渡兼容层 | 进行有明确阶段边界的重写与架构迁移时 | 请用 principle-outcome-oriented-execution 直接收敛到目标架构，避免过渡兼容代码。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-redesign-from-first-principles` | 从第一性原理重新设计 | 将新需求融入既有设计时，按从零设计重新构思而非打补丁 | 将新需求整合到现有设计中时 | 请用 principle-redesign-from-first-principles 按第一性原理重新设计该模块，而非硬打补丁。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-separate-before-serializing-shared-state` | 先隔离再串行共享状态 | 并发写同一状态时先消除共享，确有不变量再做结构化串行 | 多个并发执行体可能写入同一文件、分支、键或状态对象时 | 请用 principle-separate-before-serializing-shared-state 先拆分共享写入再考虑串行化。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-subtract-before-you-add` | 先减后增 | 新增、重构或重写前先清理死代码与冗余校验，再基于精简底座构建 | 安排功能新增、重构或重写顺序时 | 请用 principle-subtract-before-you-add 先删除死代码与冗余逻辑，再实现新需求。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-type-system-discipline` | 类型系统约束 | 用类型让非法状态不可表达，在边界解析外部数据并穷尽分支 | 在静态类型语言中设计类型、函数签名或边界解析时 | 请用 principle-type-system-discipline 收紧类型定义，让非法状态在编译期被拦截。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
 | `prototype` | 一次性原型验证 | 快速构建可抛弃的最小原型，直接验证状态模型、逻辑或 UI 交互手感 | 靠空想拿不准状态流转或界面交互是否顺手，需要最快跑出实验样本 | 使用 prototype 技能做一个极简交互原型，验证多选筛选器的状态重置逻辑。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `setup-ts-deep-modules` | TS 深模块约束 | 接入 dependency-cruiser 强制 TypeScript 包只能通过入口文件暴露接口 | 想用自动化规则防止 TS monorepo 跨包私自导入内部实现文件时 | 使用 setup-ts-deep-modules 技能为当前 TS 仓库配置 dependency-cruiser 模块边界检查。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `software-factory` | 软件工厂架构 | 用统一词汇设计自动处理工单、PR 与定时运行的 Agent 软件工厂 | 规划由工单、代码托管、执行器与审查刹车组成的自动化研发流水线时 | 使用 software-factory 技能帮我设计一套基于 GitHub Issues 和定时巡检的自动化维护工厂。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |

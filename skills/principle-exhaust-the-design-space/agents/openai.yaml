@@ -1,5 +1,5 @@
 interface:
   display_name: 探索设计空间
-  short_description: 探索设计空间｜在相关任务中应用「探索设计空间」并核对适用条件
+  short_description: 探索设计空间｜无先例时先做 2-3 个竞品原型并排对比，再敲定方案
 policy:
   allow_implicit_invocation: false

@@ -1,5 +1,5 @@
 interface:
-  display_name: 结果导向
-  short_description: 结果导向｜在相关任务中应用「结果导向」并核对适用条件
+  display_name: 面向终态执行
+  short_description: 面向终态执行｜按阶段重写或迁移时直奔目标架构，不写一次性过渡兼容层
 policy:
   allow_implicit_invocation: false

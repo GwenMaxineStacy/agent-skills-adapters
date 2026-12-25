@@ -1,5 +1,5 @@
 interface:
-  display_name: 严守边界
-  short_description: 严守边界｜在相关任务中应用「严守边界」并核对适用条件
+  display_name: 严守系统边界
+  short_description: 严守系统边界｜在系统边界集中校验与错误处理，内部信任类型并保持纯函数
 policy:
   allow_implicit_invocation: false

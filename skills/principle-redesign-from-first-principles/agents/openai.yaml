@@ -1,5 +1,5 @@
 interface:
-  display_name: 从基本原理重构
-  short_description: 从基本原理重构｜在相关任务中应用「从基本原理重构」并核对适用条件
+  display_name: 从第一性原理重新设计
+  short_description: 从第一性原理重新设计｜将新需求融入既有设计时，按从零设计重新构思而非打补丁
 policy:
   allow_implicit_invocation: false

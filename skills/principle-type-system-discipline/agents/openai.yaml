@@ -1,5 +1,5 @@
 interface:
   display_name: 类型系统约束
-  short_description: 类型系统约束｜在相关任务中应用「类型系统约束」并核对适用条件
+  short_description: 类型系统约束｜用类型让非法状态不可表达，在边界解析外部数据并穷尽分支
 policy:
   allow_implicit_invocation: false

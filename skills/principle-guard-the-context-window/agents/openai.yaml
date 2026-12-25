@@ -1,5 +1,5 @@
 interface:
-  display_name: 管理上下文
-  short_description: 管理上下文｜在相关任务中应用「管理上下文」并核对适用条件
+  display_name: 保护上下文窗口
+  short_description: 保护上下文窗口｜将大输出、长文件和批量读取交给子代理，主线程只留摘要
 policy:
   allow_implicit_invocation: false

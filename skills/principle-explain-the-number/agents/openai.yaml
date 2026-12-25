@@ -1,5 +1,5 @@
 interface:
-  display_name: 解释数据
-  short_description: 解释数据｜在相关任务中应用「解释数据」并核对适用条件
+  display_name: 深究指标含义
+  short_description: 深究指标含义｜采信性能或评测数据前，先查清瓶颈并排除测错对象
 policy:
   allow_implicit_invocation: false
