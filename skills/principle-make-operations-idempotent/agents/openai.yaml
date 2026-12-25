@@ -1,5 +1,5 @@
 interface:
   display_name: 原则：操作幂等
-  short_description: 原则：操作幂等｜确保命令和流程在崩溃、重启或重试后仍收敛到同一终态
+  short_description: 原则：操作幂等｜确保命令或流程中断重试多次后，最终结果始终一致
 policy:
   allow_implicit_invocation: false

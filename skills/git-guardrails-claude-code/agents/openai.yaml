@@ -1,3 +1,3 @@
 interface:
   display_name: Git 危险操作护栏
-  short_description: Git 危险操作护栏｜为 Claude Code 配置 PreToolUse 钩子拦截强推、硬重置等危险 Git 命令
+  short_description: Git 危险操作护栏｜给 Claude Code 加安全拦截，防止误执行强推、硬重置等危险 Git 命令

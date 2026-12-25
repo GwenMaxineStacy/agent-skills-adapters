@@ -1,5 +1,5 @@
 interface:
   display_name: 原则：类型系统约束
-  short_description: 原则：类型系统约束｜用类型让非法状态不可表达，在边界解析外部数据并穷尽分支
+  short_description: 原则：类型系统约束｜用类型系统把非法状态挡在编译期，在入口校验外部数据并覆盖全部分支
 policy:
   allow_implicit_invocation: false

@@ -54,7 +54,7 @@
     },
     "git-guardrails-claude-code": {
       "display_name": "Git 危险操作护栏",
-      "short_description": "为 Claude Code 配置 PreToolUse 钩子拦截强推、硬重置等危险 Git 命令",
+      "short_description": "给 Claude Code 加安全拦截，防止误执行强推、硬重置等危险 Git 命令",
       "category": "项目维护",
       "when_to_use": "仅限 Claude Code 环境，需要强制拦截 git push/reset --hard 等破坏性命令",
       "example": "使用 git-guardrails-claude-code 技能为当前项目安装危险 Git 命令拦截钩子。"
@@ -173,7 +173,7 @@
     },
     "setup-ts-deep-modules": {
       "display_name": "TS 深模块约束",
-      "short_description": "接入 dependency-cruiser 强制 TypeScript 包只能通过入口文件暴露接口",
+      "short_description": "限制 TypeScript 模块只能走入口文件导出，隐藏内部实现",
       "category": "架构设计",
       "when_to_use": "想用自动化规则防止 TS monorepo 跨包私自导入内部实现文件时",
       "example": "使用 setup-ts-deep-modules 技能为当前 TS 仓库配置 dependency-cruiser 模块边界检查。"
@@ -215,7 +215,7 @@
     },
     "to-tickets": {
       "display_name": "规约拆解工单",
-      "short_description": "将方案或规约拆分为带阻塞依赖关系的端到端切片（tracer-bullet）工单",
+      "short_description": "把方案拆成带前后依赖、每张都能独立跑通的工单",
       "category": "功能开发",
       "when_to_use": "要把大规约拆成可独立交付、依赖清晰的开发任务单时",
       "example": "使用 to-tickets 技能把刚才的规约拆解成带前置依赖顺序的开发工单。"

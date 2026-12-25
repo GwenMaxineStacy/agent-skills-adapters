@@ -1,5 +1,5 @@
 interface:
   display_name: 规约拆解工单
-  short_description: 规约拆解工单｜将方案或规约拆分为带阻塞依赖关系的端到端切片（tracer-bullet）工单
+  short_description: 规约拆解工单｜把方案拆成带前后依赖、每张都能独立跑通的工单
 policy:
   allow_implicit_invocation: false

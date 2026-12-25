@@ -1,5 +1,5 @@
 interface:
   display_name: 原则：先隔离再串行共享状态
-  short_description: 原则：先隔离再串行共享状态｜并发写同一状态时先消除共享，确有不变量再做结构化串行
+  short_description: 原则：先隔离再串行共享状态｜多方并发写同一状态时先拆开隔离，非共享不可再排队串行
 policy:
   allow_implicit_invocation: false

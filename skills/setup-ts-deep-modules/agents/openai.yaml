@@ -1,5 +1,5 @@
 interface:
   display_name: TS 深模块约束
-  short_description: TS 深模块约束｜接入 dependency-cruiser 强制 TypeScript 包只能通过入口文件暴露接口
+  short_description: TS 深模块约束｜限制 TypeScript 模块只能走入口文件导出，隐藏内部实现
 policy:
   allow_implicit_invocation: false

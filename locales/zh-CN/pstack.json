@@ -54,7 +54,7 @@
     },
     "blast-radius": {
       "display_name": "修改影响分析",
-      "short_description": "排查改动在 diff 之外可能破坏的功能并用实测证明安全前提",
+      "short_description": "排查本次改动在修改范围之外可能连带破坏的功能，并实测验证",
       "category": "代码审查",
       "when_to_use": "审查看似很小但心里没底的改动，担心破坏下游隐式契约",
       "example": "使用 blast-radius 技能检查这次序列化字段变更的影响面，并跑代码证明安全前提。"
@@ -96,7 +96,7 @@
     },
     "statechart": {
       "display_name": "状态机验证",
-      "short_description": "用 TLC 检查 TLA+ 模型或验证 Lean 4 证明并生成 Mermaid 图",
+      "short_description": "校验状态机模型（TLA+/Lean 4）并画出 Mermaid 状态图",
       "category": "架构设计",
       "when_to_use": "设计并发协议、复杂状态流转或形式化证明，想穷举最短缺陷路径",
       "example": "使用 statechart 技能为订单状态机编写 TLA+ 规约并用 TLC 检查是否存在死锁或非法跳转。"
@@ -173,7 +173,7 @@
     },
     "no-prose": {
       "display_name": "精简代理规范文本",
-      "short_description": "审计面向 Agent 的长段规范，将可执行规则转为代码、类型与测试",
+      "short_description": "把冗长的 Agent 文字规范改成代码、类型、Lint 或测试等硬约束",
       "category": "工程效率",
       "when_to_use": "代理指令或规范文档过长，需要把规则下沉为自动化检查时",
       "example": "请用 no-prose 审计这份规范文档，把可校验规则改为 Lint 或测试。"
@@ -257,7 +257,7 @@
     },
     "principle-make-operations-idempotent": {
       "display_name": "原则：操作幂等",
-      "short_description": "确保命令和流程在崩溃、重启或重试后仍收敛到同一终态",
+      "short_description": "确保命令或流程中断重试多次后，最终结果始终一致",
       "category": "架构设计",
       "when_to_use": "设计可能遭遇中断、重启或重试的命令、生命周期或处理循环时",
       "example": "请用 principle-make-operations-idempotent 确保该部署脚本重复执行结果一致。"
@@ -313,7 +313,7 @@
     },
     "principle-separate-before-serializing-shared-state": {
       "display_name": "原则：先隔离再串行共享状态",
-      "short_description": "并发写同一状态时先消除共享，确有不变量再做结构化串行",
+      "short_description": "多方并发写同一状态时先拆开隔离，非共享不可再排队串行",
       "category": "架构设计",
       "when_to_use": "多个并发执行体可能写入同一文件、分支、键或状态对象时",
       "example": "请用 principle-separate-before-serializing-shared-state 先拆分共享写入再考虑串行化。"
@@ -341,7 +341,7 @@
     },
     "principle-type-system-discipline": {
       "display_name": "原则：类型系统约束",
-      "short_description": "用类型让非法状态不可表达，在边界解析外部数据并穷尽分支",
+      "short_description": "用类型系统把非法状态挡在编译期，在入口校验外部数据并覆盖全部分支",
       "category": "架构设计",
       "when_to_use": "在静态类型语言中设计类型、函数签名或边界解析时",
       "example": "请用 principle-type-system-discipline 收紧类型定义，让非法状态在编译期被拦截。"

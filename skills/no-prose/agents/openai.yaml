@@ -1,5 +1,5 @@
 interface:
   display_name: 精简代理规范文本
-  short_description: 精简代理规范文本｜审计面向 Agent 的长段规范，将可执行规则转为代码、类型与测试
+  short_description: 精简代理规范文本｜把冗长的 Agent 文字规范改成代码、类型、Lint 或测试等硬约束
 policy:
   allow_implicit_invocation: false

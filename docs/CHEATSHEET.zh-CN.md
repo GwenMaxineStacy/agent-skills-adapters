@@ -42,18 +42,18 @@
 | `principle-exhaust-the-design-space` | 原则：探索设计空间 | 无先例时先做 2-3 个竞品原型并排对比，再敲定方案 | 面对代码库中无先例的新交互或架构决策时 | 请用 principle-exhaust-the-design-space 产出 2 到 3 个对比原型再做决定。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
 | `principle-foundational-thinking` | 原则：先定底层结构 | 写逻辑前先定核心类型、数据结构与并发共享关系 | 开始写业务逻辑前，设计核心类型、数据结构或并发模型时 | 请用 principle-foundational-thinking 先确定核心数据结构再展开实现。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
 | `principle-laziness-protocol` | 原则：极简改动原则 | 优先删减与最小改动，克制新增抽象层与多余封装 | 重构、评估 diff 规模，或想增加抽象层和封装时 | 请用 principle-laziness-protocol 审视当前改动，去掉不必要的抽象与冗余代码。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-make-operations-idempotent` | 原则：操作幂等 | 确保命令和流程在崩溃、重启或重试后仍收敛到同一终态 | 设计可能遭遇中断、重启或重试的命令、生命周期或处理循环时 | 请用 principle-make-operations-idempotent 确保该部署脚本重复执行结果一致。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-make-operations-idempotent` | 原则：操作幂等 | 确保命令或流程中断重试多次后，最终结果始终一致 | 设计可能遭遇中断、重启或重试的命令、生命周期或处理循环时 | 请用 principle-make-operations-idempotent 确保该部署脚本重复执行结果一致。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
 | `principle-migrate-callers-then-delete-legacy-apis` | 原则：迁移后即删旧接口 | 引入新内部接口时同批迁移调用方并删除旧接口，不留兼容层 | 引入新的内部 API 且旧调用方仍存在时 | 请用 principle-migrate-callers-then-delete-legacy-apis 同批迁移调用方并移除旧接口。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
 | `principle-model-the-domain` | 原则：领域建模 | 用显式领域模型替代分散的条件分支和跨文件隐式结构假设 | 编写有状态逻辑、分支繁杂或跨文件重复假设数据结构时 | 请用 principle-model-the-domain 提炼显式领域模型替换分散分支。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
 | `principle-outcome-oriented-execution` | 原则：面向终态执行 | 按阶段重写或迁移时直奔目标架构，不写一次性过渡兼容层 | 进行有明确阶段边界的重写与架构迁移时 | 请用 principle-outcome-oriented-execution 直接收敛到目标架构，避免过渡兼容代码。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
 | `principle-redesign-from-first-principles` | 原则：从第一性原理重新设计 | 将新需求融入既有设计时，按从零设计重新构思而非打补丁 | 将新需求整合到现有设计中时 | 请用 principle-redesign-from-first-principles 按第一性原理重新设计该模块，而非硬打补丁。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-separate-before-serializing-shared-state` | 原则：先隔离再串行共享状态 | 并发写同一状态时先消除共享，确有不变量再做结构化串行 | 多个并发执行体可能写入同一文件、分支、键或状态对象时 | 请用 principle-separate-before-serializing-shared-state 先拆分共享写入再考虑串行化。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-separate-before-serializing-shared-state` | 原则：先隔离再串行共享状态 | 多方并发写同一状态时先拆开隔离，非共享不可再排队串行 | 多个并发执行体可能写入同一文件、分支、键或状态对象时 | 请用 principle-separate-before-serializing-shared-state 先拆分共享写入再考虑串行化。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
 | `principle-subtract-before-you-add` | 原则：先减后增 | 新增、重构或重写前先清理死代码与冗余校验，再基于精简底座构建 | 安排功能新增、重构或重写顺序时 | 请用 principle-subtract-before-you-add 先删除死代码与冗余逻辑，再实现新需求。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `principle-type-system-discipline` | 原则：类型系统约束 | 用类型让非法状态不可表达，在边界解析外部数据并穷尽分支 | 在静态类型语言中设计类型、函数签名或边界解析时 | 请用 principle-type-system-discipline 收紧类型定义，让非法状态在编译期被拦截。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-type-system-discipline` | 原则：类型系统约束 | 用类型系统把非法状态挡在编译期，在入口校验外部数据并覆盖全部分支 | 在静态类型语言中设计类型、函数签名或边界解析时 | 请用 principle-type-system-discipline 收紧类型定义，让非法状态在编译期被拦截。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
 | `prototype` | 一次性原型验证 | 快速构建可抛弃的最小原型，直接验证状态模型、逻辑或 UI 交互手感 | 靠空想拿不准状态流转或界面交互是否顺手，需要最快跑出实验样本 | 使用 prototype 技能做一个极简交互原型，验证多选筛选器的状态重置逻辑。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
-| `setup-ts-deep-modules` | TS 深模块约束 | 接入 dependency-cruiser 强制 TypeScript 包只能通过入口文件暴露接口 | 想用自动化规则防止 TS monorepo 跨包私自导入内部实现文件时 | 使用 setup-ts-deep-modules 技能为当前 TS 仓库配置 dependency-cruiser 模块边界检查。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
+| `setup-ts-deep-modules` | TS 深模块约束 | 限制 TypeScript 模块只能走入口文件导出，隐藏内部实现 | 想用自动化规则防止 TS monorepo 跨包私自导入内部实现文件时 | 使用 setup-ts-deep-modules 技能为当前 TS 仓库配置 dependency-cruiser 模块边界检查。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `software-factory` | 软件工厂架构 | 用统一词汇设计自动处理工单、PR 与定时运行的 Agent 软件工厂 | 规划由工单、代码托管、执行器与审查刹车组成的自动化研发流水线时 | 使用 software-factory 技能帮我设计一套基于 GitHub Issues 和定时巡检的自动化维护工厂。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
-| `statechart` | 状态机验证 | 用 TLC 检查 TLA+ 模型或验证 Lean 4 证明并生成 Mermaid 图 | 设计并发协议、复杂状态流转或形式化证明，想穷举最短缺陷路径 | 使用 statechart 技能为订单状态机编写 TLA+ 规约并用 TLC 检查是否存在死锁或非法跳转。 | Lauren Tan (poteto) | B 类（上游原生支持 Windows Node 22.18+，排除 scripts/test/ 后发布 56 个运行时与配置项并经 TLA+/Lean 实测） |
+| `statechart` | 状态机验证 | 校验状态机模型（TLA+/Lean 4）并画出 Mermaid 状态图 | 设计并发协议、复杂状态流转或形式化证明，想穷举最短缺陷路径 | 使用 statechart 技能为订单状态机编写 TLA+ 规约并用 TLC 检查是否存在死锁或非法跳转。 | Lauren Tan (poteto) | B 类（上游原生支持 Windows Node 22.18+，排除 scripts/test/ 后发布 56 个运行时与配置项并经 TLA+/Lean 实测） |
 | `wayfinder` | 大型项目探路图 | 将超出单次会话容量的大型工程拆成共享决策工单地图，逐个攻克不确定性 | 面对跨多轮会话、未知项众多的超大型项目，需要先探路再全面开工 | 使用 wayfinder 技能为整套插件架构升级建立决策探路地图。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 
 ### 领域建模（2）
@@ -70,7 +70,7 @@
 | `implement` | 按工单实现功能 | 依据既有规约或工单一步步落地代码实现并完成验证 | 已经拿到清晰的 Spec 或 Ticket，准备直接进入编码交付阶段 | 使用 implement 技能按 #42 工单的要求实现 Webhook 重试队列。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `implement-spec` | 按规约全量落地 | 将 to-spec 和 to-tickets 产出的规约与工单按依赖顺序实现为代码 | 完成了规约编写与工单拆分，需要按阻塞依赖逐个切片交付代码 | 使用 implement-spec 技能按当前规约和工单列表推进整个功能模块开发。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `migrate-to-shoehorn` | 测试断言迁移 | 将 TypeScript 测试文件中的 as 类型断言迁移到 shoehorn 类型安全工具 | TS 项目测试里充斥大量 `as any`/`as Foo` 构造部分测试数据时 | 使用 migrate-to-shoehorn 技能把 tests/user.test.ts 中的 as 断言迁移为 fromPartial。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
-| `to-tickets` | 规约拆解工单 | 将方案或规约拆分为带阻塞依赖关系的端到端切片（tracer-bullet）工单 | 要把大规约拆成可独立交付、依赖清晰的开发任务单时 | 使用 to-tickets 技能把刚才的规约拆解成带前置依赖顺序的开发工单。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
+| `to-tickets` | 规约拆解工单 | 把方案拆成带前后依赖、每张都能独立跑通的工单 | 要把大规约拆成可独立交付、依赖清晰的开发任务单时 | 使用 to-tickets 技能把刚才的规约拆解成带前置依赖顺序的开发工单。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 
 ### Bug 调查（1）
 
@@ -88,7 +88,7 @@
 
 | 英文 ID | 中文名称 | 通俗解释 | 什么时候使用 | 使用示例 | 作者 | 兼容性 |
 |---|---|---|---|---|---|---|
-| `blast-radius` | 修改影响分析 | 排查改动在 diff 之外可能破坏的功能并用实测证明安全前提 | 审查看似很小但心里没底的改动，担心破坏下游隐式契约 | 使用 blast-radius 技能检查这次序列化字段变更的影响面，并跑代码证明安全前提。 | Lauren Tan (poteto) | C 类（已将范围外 unslop 改为可选依赖） |
+| `blast-radius` | 修改影响分析 | 排查本次改动在修改范围之外可能连带破坏的功能，并实测验证 | 审查看似很小但心里没底的改动，担心破坏下游隐式契约 | 使用 blast-radius 技能检查这次序列化字段变更的影响面，并跑代码证明安全前提。 | Lauren Tan (poteto) | C 类（已将范围外 unslop 改为可选依赖） |
 | `code-review` | 双维度代码审查 | 并行从代码规范和需求规约两个维度审查变更差异 | 提交 PR 或合并分支前，检查改动是否符合仓库标准与原始需求 | 使用 code-review 技能审查当前分支相对 main 的全部改动。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `interrogate` | 对抗式审查 | 多路审查尝试击穿改动或设计，只保留实测复现的缺陷 | 核心改动合入前做高强度挑刺，排除纸上谈兵的空泛意见 | 使用 interrogate 技能对当前分支的并发队列改动做对抗式审查，只汇报可复现问题。 | Lauren Tan (poteto) | C 类（已适配跨 Agent 独立对抗审查子代理） |
 | `pr` | PR 说明撰写 | 提炼变更动机、核心改动与验证结果，写出清晰好审的 Pull Request 正文 | 准备提交 PR，希望审阅者一眼看懂背景、改动范围与测试证据 | 使用 pr 技能根据当前分支 diff 和提交记录撰写一份清晰的 PR 说明。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
@@ -135,7 +135,7 @@
 | 英文 ID | 中文名称 | 通俗解释 | 什么时候使用 | 使用示例 | 作者 | 兼容性 |
 |---|---|---|---|---|---|---|
 | `figure-it-out` | 自主调查 | 调查可自行核实的技术阻塞 | 调查可自行核实的技术阻塞 | 请用 figure-it-out 检查当前任务中涉及的自主调查。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `git-guardrails-claude-code` | Git 危险操作护栏 | 为 Claude Code 配置 PreToolUse 钩子拦截强推、硬重置等危险 Git 命令 | 仅限 Claude Code 环境，需要强制拦截 git push/reset --hard 等破坏性命令 | 使用 git-guardrails-claude-code 技能为当前项目安装危险 Git 命令拦截钩子。 | Matt Pocock | D 类（Claude Code 专属 PreToolUse Hook，保留平台专属定位） |
+| `git-guardrails-claude-code` | Git 危险操作护栏 | 给 Claude Code 加安全拦截，防止误执行强推、硬重置等危险 Git 命令 | 仅限 Claude Code 环境，需要强制拦截 git push/reset --hard 等破坏性命令 | 使用 git-guardrails-claude-code 技能为当前项目安装危险 Git 命令拦截钩子。 | Matt Pocock | D 类（Claude Code 专属 PreToolUse Hook，保留平台专属定位） |
 | `scaffold-exercises` | 课程练习脚手架 | 按规范生成包含题目、解答与讲解目录的课程练习结构并校验 Lint | 开发技术教程或课程仓库，需要批量生成标准格式的练习目录 | 使用 scaffold-exercises 技能为第 3 章异步模式生成 4 个练习目录脚手架。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `setup-matt-pocock-skills` | 工程技能初始化 | 为当前仓库配置工单跟踪器、分诊标签体系和领域文档布局 | 首次在某个仓库启用 Matt 工程技能套件前做一次性基础配置 | 使用 setup-matt-pocock-skills 技能为当前仓库初始化本地工单和领域文档配置。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `triage` | Issue 与 PR 分诊 | 按状态机对外部 Issue 和 PR 进行分类、复现核实并产出可直接交付 Agent 的任务简报 | 集中清理仓库积压的 Bug 报告、功能请求和外部贡献 PR 时 | 使用 triage 技能分诊仓库中最新 10 个未标记的 Issue 并给出处理简报。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
