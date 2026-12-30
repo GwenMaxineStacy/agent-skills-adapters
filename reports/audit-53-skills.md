@@ -1,4 +1,4 @@
-> 历史 53 项基线。当前 97 项发布范围与验证方式见 [Orca 版说明](../docs/ORCA.md)。
+> 历史 53 项基线。当前 95 项发布范围与验证方式见 [Alma 版说明](../docs/ALMA.md)。
 
 # 全部 53 个技能完整兼容性审计报告
 
@@ -58,7 +58,7 @@
 | `in-your-own-words` | 目标复述对齐 | Lauren Tan (poteto) | **B** | 是 | 1 | 无 | 仅生成中文 agents/openai.yaml + allow_implicit_invocation: false | 静态+构建通过；本机待测 |
 | `interrogate` | 对抗式审查 | Lauren Tan (poteto) | **C** | 是 | 1 | SKILL.md:L17 [cursor_task]; SKILL.md:L3 [shell_unix]; SKILL.md:L25 [shell_unix] | 解耦 generalPurpose 与 Cursor 规则名，复用已适配的 arena 与 in-your-own-words | 静态+构建通过；本机待测 |
 | `maintain-verification-skill` | 维护验收技能 | Lauren Tan (poteto) | **C** | 是 | 1 | SKILL.md:L25 [cursor_paths] | 支持多宿主项目技能目录发现 verify-* 技能 | 静态+构建通过；本机待测 |
-| `poteto-mode` | Poteto 工程模式 | Lauren Tan (poteto) | **C** | 是 | 42（上游 41 + openai.yaml） | SKILL.md、worker.md 及 19 个 playbooks/*.md [cursor_task / cursor_team_kit / scope_autonomy / macOS_cleanup] | 递归适配 SKILL.md、worker.md 与 19 个 playbooks 的 Orca 工作树调度、范围边界、提交/PR 授权门禁与可选依赖降级 | 洁净室构建+校验通过；本机待测 |
+| `poteto-mode` | Poteto 工程模式 | Lauren Tan (poteto) | **C** | 是 | 42（上游 41 + openai.yaml） | SKILL.md、worker.md 及 19 个 playbooks/*.md [cursor_task / cursor_team_kit / scope_autonomy / macOS_cleanup] | 递归适配 SKILL.md、worker.md 与 19 个 playbooks 的 主代理工作树分配、范围边界、提交/PR 授权门禁与可选依赖降级 | 洁净室构建+校验通过；本机待测 |
 | `reframe` | 专业术语转换 | Lauren Tan (poteto) | **B** | 是 | 1 | 无 | 仅生成中文 agents/openai.yaml + allow_implicit_invocation: false | 静态+构建通过；本机待测 |
 | `sharpen` | 提示词优化 | Lauren Tan (poteto) | **B** | 是 | 1 | 无 | 仅生成中文 agents/openai.yaml + allow_implicit_invocation: false | 静态+构建通过；本机待测 |
 | `statechart` | 状态机验证 | Lauren Tan (poteto) | **B** | 是 | 56（上游 498 排除 443 个 scripts/test/ 纯测试文件 + openai.yaml） | SKILL.md:L83; scripts/backends/report.ts:L95 | 保留全部 55 个运行时文件（排除零运行时引用的 scripts/test/），生成中文 agents/openai.yaml | 洁净室构建+Node 22 TLA+/Lean 4 端到端实测通过；本机待测 |

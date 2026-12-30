@@ -1,0 +1,27 @@
+--- a/issue-tracker-github.md
++++ b/issue-tracker-github.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ # Issue tracker: GitHub
+ 
+ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
+--- a/issue-tracker-gitlab.md
++++ b/issue-tracker-gitlab.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ # Issue tracker: GitLab
+ 
+ Issues and specs for this repo live as GitLab issues. Use the [`glab`](https://gitlab.com/gitlab-org/cli) CLI for all operations.
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -3,6 +3,8 @@
+ description: "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills."
+ disable-model-invocation: true
+ ---
++
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
+ 
+ # Setup Matt Pocock's Skills
+ 

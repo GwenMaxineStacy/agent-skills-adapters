@@ -1,0 +1,35 @@
+--- a/PHASE-BOUNDARIES.md
++++ b/PHASE-BOUNDARIES.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ # Phase boundaries
+ 
+ A **phase** is a chunk of work inside a session: the grilling, the implementation, the QA. The definition is fuzzy on purpose: a phase ends when you think *"ok, we're done with that"*.
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -1,9 +1,21 @@
+ ---
+-name: ask-matt
+-description: Ask which skill or flow fits your situation. A router over the skills in this repo.
++name: ask-matt-and-poteto
++description: Ask which skill, workflow, playbook, or principle fits your situation across both Matt and Poteto (pstack) skills.
+ disable-model-invocation: true
+ ---
+ 
+-# Ask Matt
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
++# Ask Matt & Poteto
++
++## Poteto (pstack) quick router
++
++Use the host's available skills or Magpie Library inventory alongside Matt's flows below:
++
++- **Parallel work & audits**: `swarm` (parallel delegation), `arena` (competing designs), `interrogate` (adversarial review)
++- **Codebase investigation**: `how` (runtime paths & callers), `why` (historical intent from commits/PRs), `figure-it-out` (autonomous blocker investigation)
++- **Verification & delivery**: `blast-radius` (indirect regressions), `show-me-your-work` (runtime evidence), `benchmark-checklist` (performance claims), `statechart` (TLA+/Lean 4)
++- **Full playbooks & principles**: `poteto-mode` (end-to-end playbooks), `principle-*` (24 focused engineering principles), plus `references/prompting.md` and `references/recipes.md`
++- **Agent & skill config**: use Magpie Library for authorized installation and sync. For delegation, check `alma lead help` and use the swarm workflow when available
+ 
+ You don't remember every skill, so ask.

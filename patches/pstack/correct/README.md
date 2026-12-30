@@ -4,4 +4,4 @@
 - **Change**: Clarify that commits and edits to global/protected instruction files follow the host's and user's explicit authorization rules.
 - **Removable when**: Upstream explicitly scopes commit and instruction-file permissions.
 
-Orca role and authorization boundaries apply to correct. Remove 999-orca.patch when upstream supplies equivalent host routing, invocation policy and permission handling.
+The Alma lead and worker permissions cover correct. Remove 999-alma.patch when upstream supplies equivalent host routing, invocation policy and permission handling.

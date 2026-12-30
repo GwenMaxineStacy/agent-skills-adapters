@@ -68,7 +68,7 @@
 | 英文 ID | 中文名称 | 通俗解释 | 什么时候使用 | 使用示例 | 作者 | 兼容性 |
 |---|---|---|---|---|---|---|
 | `implement` | 按工单实现功能 | 依据既有规约或工单一步步落地代码实现并完成验证 | 已经拿到清晰的 Spec 或 Ticket，准备直接进入编码交付阶段 | 使用 implement 技能按 #42 工单的要求实现 Webhook 重试队列。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
-| `implement-spec` | 按规约全量落地 | 将 to-spec 和 to-tickets 产出的规约与工单按依赖顺序实现为代码 | 完成了规约编写与工单拆分，需要按阻塞依赖逐个切片交付代码 | 使用 implement-spec 技能按当前规约和工单列表推进整个功能模块开发。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
+| `implement-spec` | 按规约全量落地 | 将 to-spec 和 to-tickets 产出的规约与工单按依赖顺序实现为代码 | 完成了规约编写与工单拆分，需要按阻塞依赖逐个切片交付代码 | 使用 implement-spec 技能按当前规约和工单列表推进整个功能模块开发。 | Matt Pocock | C 类（按任务依赖和工作树权限分派） |
 | `migrate-to-shoehorn` | 测试断言迁移 | 将 TypeScript 测试文件中的 as 类型断言迁移到 shoehorn 类型安全工具 | TS 项目测试里充斥大量 `as any`/`as Foo` 构造部分测试数据时 | 使用 migrate-to-shoehorn 技能把 tests/user.test.ts 中的 as 断言迁移为 fromPartial。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `to-tickets` | 规约拆解工单 | 把方案拆成带前后依赖、每张都能独立跑通的工单 | 要把大规约拆成可独立交付、依赖清晰的开发任务单时 | 使用 to-tickets 技能把刚才的规约拆解成带前置依赖顺序的开发工单。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 
@@ -103,7 +103,7 @@
 | `handoff` | 会话交接摘要 | 将当前对话浓缩成高信噪比交接文档，方便下一个 Agent 无缝接手 | 上下文快满了或准备换新会话继续干活，需要干净交接进度与关键文件 | 使用 handoff 技能把当前的重构进度整理成给下一个会话的交接文档。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `poteto-mode` | Poteto 工程模式 | 以简洁直接、刻意分工、实测验证为核心的端到端工程工作流 | 需要完整工程规范、多阶段 playbook 与严格验证交付的中大型任务 | 使用 poteto-mode 技能按 bug-fix 剧本定位并修复支付回调重复入账问题。 | Lauren Tan (poteto) | C 类（已递归适配主文件与 20 个配套文件（worker/playbooks）的跨 Agent 调度与权限边界） |
 | `show-me-your-work` | 展示验收证据 | 提供可复核的操作步骤、运行结果和证据 | 提供可复核的操作步骤、运行结果和证据 | 请用 show-me-your-work 检查当前任务中涉及的展示验收证据。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
-| `swarm` | 并行任务协作 | 按任务依赖和模型适配度派单、交叉复核并汇总遗漏 | 按任务依赖和模型适配度派单、交叉复核并汇总遗漏 | 请用 swarm 检查当前任务中涉及的并行任务协作。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `swarm` | 并行任务协作 | 按任务依赖和模型适配度派单、交叉复核并汇总遗漏 | 按任务依赖和模型适配度派单、交叉复核并汇总遗漏 | 请用 swarm 检查当前任务中涉及的并行任务协作。 | Lauren Tan (poteto) | C 类（Alma Lead 线程或原生 Codex 子代理） |
 
 ### 性能优化（1）
 
@@ -148,6 +148,71 @@
 | `correct` | 重复错误防范 | 把反复踩坑的错误升级为架构、类型、Lint 或测试防线 | 发现 Agent 或团队在仓库里反复犯同一类错误时 | 使用 correct 技能分析最近 20 个提交里重复出现的错误，并设计更高层级的防错校验。 | Lauren Tan (poteto) | C 类（已明确尊重宿主 Git 提交与全局规则修改授权） |
 | `retro` | 开发会话复盘 | 复盘本次编码会话中的卡点、导航成本与规范缺口，沉淀改进项 | 完成一次复杂任务或排障后，总结如何让下一次 Agent 协作更顺畅 | 使用 retro 技能复盘刚才这次排查过程，看看有哪些约定值得补进项目规范。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
 | `teach` | 工作区互动教学 | 在当前工作区内按学习记录、任务关卡和参考资料体系化带练新技能 | 想通过动手任务系统学习一门新技术、语言或架构概念时 | 使用 teach 技能在这个工作区带我从零动手掌握 Rust 异步运行时原理。 | Matt Pocock | B 类（跨平台可用，仅更新中文显示元数据） |
+
+### 规划协作（1）
+
+| 英文 ID | 中文名称 | 通俗解释 | 什么时候使用 | 使用示例 | 作者 | 兼容性 |
+|---|---|---|---|---|---|---|
+| `ask-matt-and-poteto` | Matt 与 Poteto 技能导航 | 根据当前场景从 Matt 与 Poteto 全部技能和原则中推荐最佳工作流 | 不确定当前任务该用 Matt 还是 Poteto 的哪个技能、剧本或原则时 | 请用 ask-matt-and-poteto 推荐最适合当前任务的技能组合。 | Matt Pocock | C 类（按可用技能选择工作流） |
+
+### 工具配置（1）
+
+| 英文 ID | 中文名称 | 通俗解释 | 什么时候使用 | 使用示例 | 作者 | 兼容性 |
+|---|---|---|---|---|---|---|
+| `automate-me` | 提炼个人工作流 | 将个人偏好与工作习惯提炼为专属工作流技能 | 想把自己的偏好、风格或重复工作法沉淀成专属技能时 | 请用 automate-me 把我的工作习惯整理成专属模式技能。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+
+### 沟通表达（3）
+
+| 英文 ID | 中文名称 | 通俗解释 | 什么时候使用 | 使用示例 | 作者 | 兼容性 |
+|---|---|---|---|---|---|---|
+| `bro` | 大白话重述 | 用通俗大白话重述上一条回复，去掉专业术语 | 上一条回复过于专业晦涩，想换通俗口语重讲时 | 请用 bro 把刚才的结论用大白话再讲一遍。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `ketchup` | 进展速览 | 用简明文字与小图快速同步上次发言以来的所有变化 | 离开一段时间后想快速了解会话进展与待办事项时 | 请用 ketchup 汇总我上次发言以来的全部改动和待决定事项。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `ketchup-video` | 进展短视频 | 生成带字幕的简短幻灯片视频同步近期进展与待办 | 希望以带字幕的短视频形式快速回顾近期进展时 | 请用 ketchup-video 把刚才的改动进展做成带字幕的简短视频。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+
+### 排障验证（7）
+
+| 英文 ID | 中文名称 | 通俗解释 | 什么时候使用 | 使用示例 | 作者 | 兼容性 |
+|---|---|---|---|---|---|---|
+| `create-formal-verification-skill` | 生成形式验证技能 | 为高风险核心代码生成项目级形式化验证技能 | 为测试难覆盖、出错代价极高的核心逻辑建立形式化验证时 | 请用 create-formal-verification-skill 为状态机核心生成形式化验证技能。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `maintain-formal-verification-skill` | 维护形式验证技能 | 代码变更后同步更新项目形式化验证，保持模型与代码一致 | 核心代码改动后需要同步校准既有形式化验证模型时 | 请用 maintain-formal-verification-skill 核对近期提交并更新形式化验证。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-attack-the-premise` | 原则：质疑前提 | 同一前提下的多次修复均失败时，先写明并直接验证该前提 | 基于同一前提的两次及以上修复都在同一检查点失败时 | 请用 principle-attack-the-premise 写明当前修复依赖的共同前提并直接验证。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-explain-the-number` | 原则：深究指标含义 | 采信性能或评测数据前，先查清瓶颈并排除测错对象 | 测量、采信或汇报加速比、回归、吞吐、延迟或评测结果前 | 请用 principle-explain-the-number 核查这组性能数据的真实瓶颈与测量口径。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-fix-root-causes` | 原则：修复根因 | 顺着症状追查系统最初出错的位置并根治，不靠防御判断掩盖 | 排查缺陷并准备修复异常状态时 | 请用 principle-fix-root-causes 追查该报错的最初成因并在源头修复。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-prove-it-works` | 原则：实证验证 | 宣称完成前对照真实产物运行并核对结果，不靠编译通过或自述 | 任务收尾、准备宣告完成之前 | 请用 principle-prove-it-works 实跑功能并核对实际输出与差异后再宣告完成。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-test-behavior-not-implementation` | 原则：测试行为而非实现 | 断言调用方可见行为，确保重构内部实现时测试不误报 | 编写、修改或维护测试用例时 | 请用 principle-test-behavior-not-implementation 改写测试，只断言外部可观察行为。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+
+### 产品体验（2）
+
+| 英文 ID | 中文名称 | 通俗解释 | 什么时候使用 | 使用示例 | 作者 | 兼容性 |
+|---|---|---|---|---|---|---|
+| `make-bot-ui` | 机器人界面设计 | 设计对话机器人或 Agent 交互界面与状态反馈体验 | 设计或优化 Bot、Chat UI 或 Agent 交互界面时 | 请用 make-bot-ui 设计这个协作机器人的交互界面与状态提示。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-experience-first` | 原则：体验优先 | 权衡产品与 UX 时优先用户感受，宁可少而精也不要多而糙 | 出现产品体验、交互质量或功能范围取舍时 | 请用 principle-experience-first 评估当前功能范围与交互打磨优先级。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+
+### 代码质量（3）
+
+| 英文 ID | 中文名称 | 通俗解释 | 什么时候使用 | 使用示例 | 作者 | 兼容性 |
+|---|---|---|---|---|---|---|
+| `no-comments` | 清理冗余注释 | 审查并清理多余代码注释，将必要约束转为代码或检查 | 代码里充斥废话注释、需要精简并将约束结构化时 | 请用 no-comments 清理当前改动中的多余注释并保留必要约束。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-minimize-reader-load` | 原则：降低阅读负担 | 减少调用层级与隐藏状态，合并单调用方封装并缩小可变作用域 | 审查或整理难以追踪调用链和状态变化的代码时 | 请用 principle-minimize-reader-load 精简嵌套封装并缩小可变状态范围。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `typescript-best-practices` | TypeScript 最佳实践 | 读写 .ts/.tsx 代码时应用的 TypeScript 类型与工程最佳实践 | 阅读、编写或重构任何 TypeScript（.ts/.tsx）代码时 | 请用 typescript-best-practices 审查这段 TypeScript 代码的类型设计。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+
+### 工程效率（5）
+
+| 英文 ID | 中文名称 | 通俗解释 | 什么时候使用 | 使用示例 | 作者 | 兼容性 |
+|---|---|---|---|---|---|---|
+| `no-prose` | 精简代理规范文本 | 把冗长的 Agent 文字规范改成代码、类型、Lint 或测试等硬约束 | 代理指令或规范文档过长，需要把规则下沉为自动化检查时 | 请用 no-prose 审计这份规范文档，把可校验规则改为 Lint 或测试。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-build-the-lever` | 原则：打造杠杆工具 | 用脚本、生成器或技能替代手工操作，让工具本身可复现可复查 | 面对非琐碎的修改、迁移、分析或检查工作时 | 请用 principle-build-the-lever 编写可复跑的脚本或检查工具替代手工操作。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-encode-lessons-in-structure` | 原则：用结构固化经验 | 将重复提醒转为 lint、元数据标记、运行时检查或脚本 | 发现自己第二次写相同提示，或同一纠偏反复出现时 | 请用 principle-encode-lessons-in-structure 把这条反复出错的规范固化为自动检查。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-sequence-verifiable-units` | 原则：按可验证单元推进 | 把多步工作拆成可独立验证的小单元，步步核验并有序交付 | 执行批量修改、迁移或组织提交与 PR 顺序时 | 请用 principle-sequence-verifiable-units 将本次迁移拆分为可逐个验证的小步骤。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `reflect` | 沉淀会话经验 | 从当前会话提炼可复用经验并直接更新到对应技能 | 想把本轮会话踩过的坑或有效做法直接写回既有技能时 | 请用 reflect 提炼本次排查经验并更新对应技能。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+
+### 协作效率（3）
+
+| 英文 ID | 中文名称 | 通俗解释 | 什么时候使用 | 使用示例 | 作者 | 兼容性 |
+|---|---|---|---|---|---|---|
+| `principle-guard-the-context-window` | 原则：保护上下文窗口 | 将大输出、长文件和批量读取交给子代理，主线程只留摘要 | 上下文即将膨胀，出现大输出、长文件或反复读取时 | 请用 principle-guard-the-context-window 将批量检索交给子代理并只保留摘要。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `principle-never-block-on-the-human` | 原则：可逆工作自主推进 | 面对可逆且低风险的工作直接推进，不因琐碎确认阻塞流程 | 对可逆操作犹豫是否要停下来向人确认时 | 请用 principle-never-block-on-the-human 自主推进当前可逆改动并汇报结果。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
+| `recall` | 恢复工作上下文 | 从聊天记录、现场状态和共享记录中重建近期工作上下文 | 切换会话或长时间中断后需要快速找回近期上下文时 | 请用 recall 重建我最近在这个项目上的工作上下文。 | Lauren Tan (poteto) | C 类（按宿主授权与角色执行） |
 
 ## 容易混淆的技能对比
 

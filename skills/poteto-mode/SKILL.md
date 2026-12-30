@@ -6,7 +6,7 @@ icon: crown
 color: yellow
 ---
 
-**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
+**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
 
 Use swarm proactively. Pair feature work with domain-modeling, to-spec, to-tickets and implement-spec as needed. Route failures to diagnosing-bugs and performance claims to benchmark-checklist. Finish with code-review and observable evidence.
 
@@ -21,7 +21,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
-- Starting any subagent or worker through the host's authorized orchestration (for example Orca worker orchestration, with worktrees allocated by the lead agent) → put `Read <path>/worker.md before anything else.` (with `<path>` as this skill's folder path) on the first line of its kickoff, followed by the goal, bounded scope, and assigned worktree/paths. Never simulate independent subagents inside a single context.
+- When the lead assigns a worker through Alma Lead or an authorized native route → put `Read <path>/worker.md before anything else.` (with `<path>` as this skill's folder path) on the first line of its kickoff, followed by the goal, bounded scope, and assigned worktree/paths. Never simulate independent subagents inside a single context.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
@@ -85,11 +85,11 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Subagent and model routing.** Dispatch workers through the host environment's authorized orchestration mechanism (in Orca, Codex, Claude Code, Antigravity/AGY, or Pi, use the host's official worker orchestration and configured model routing; in Cursor, `Task` with `poteto-agent` / `~/.cursor/rules/pstack-models.mdc`). Allocate worktrees from the lead agent rather than letting workers self-allocate. Pass file pointers rather than inlined context, match capability tier and reasoning depth to the job (highest tier for hard implementation and architecture, fast tier for routine mechanical edits and verification, cross-vendor diversity for review/design panels), and never invoke unauthorized models or expand budgets. If only a single model or no subagent mechanism is available, state that limitation explicitly.
+**Subagent and model routing.** Follow the swarm workflow where installed. Otherwise check `alma lead help` and `alma lead status --json`, give each authorized assignment a self-contained brief and track the returned thread ref. Verify the actual root, branch, HEAD and dirty paths before authorizing writes. Only the lead assigns worktrees. Match available models and reasoning depth to the task within budget. Report unavailable independent contexts or model diversity. Never assume a requested model ran.
 
 You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
 
-**Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
+**Follow-ups.** For missing evidence or a fix to the same assignment, check the existing Alma thread and send a follow-up there. For independent verification start a separate context. Before replacing a failed assignment, account for its checkout, uncommitted changes and running processes. Include all relevant directives, baseline and prior evidence in the new brief.
 
 ## Writing the reply
 

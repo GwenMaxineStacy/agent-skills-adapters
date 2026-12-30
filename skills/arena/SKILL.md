@@ -3,7 +3,7 @@ name: arena
 description: "Compare independent candidates for a contested design, risky rewrite or optimization with multiple plausible approaches. 比较备选方案。"
 ---
 
-**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
+**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
 
 # Arena
 
@@ -20,7 +20,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 ## Phase B: Fan out
 
-Spawn all N independent subagents in parallel using the host's authorized concurrent worker mechanism (for example `run_in_background: true` in Cursor or parallel workers in your orchestrator), each with the task, the path to the shared grounding, its own isolated output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected. If the host cannot run independent subagents, report that limitation explicitly instead of role-playing multiple candidates in one context.
+Spawn all N independent subagents in parallel through the swarm workflow or directly through Alma Lead when that skill is unavailable, each with the task, the path to the shared grounding, its own isolated output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected. If the host cannot run independent subagents, report that limitation explicitly instead of role-playing multiple candidates in one context.
 
 If a candidate produces no output, proceed with N-1 and note the dropout.
 

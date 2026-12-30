@@ -4,7 +4,7 @@ description: Ask which skill, workflow, playbook, or principle fits your situati
 disable-model-invocation: true
 ---
 
-**Orca execution contract** (also applies to all linked material). Follow user scope and host approvals. Treat downstream Git, tracker, publication, recurring jobs and persistent changes as conditional on authorization. Only the lead allocates worktrees, integrates or delegates via swarm and official orchestration. Workers stay in their assigned scope, report blockers and never dispatch. Use assigned Edge, desktop and project specialists. Manage agent configuration only via Magpie Library, sync and verify. Treat foreign client tools, paths and model examples as references, never fallback instructions in Orca.
+**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
 
 # Ask Matt & Poteto
 
@@ -16,7 +16,7 @@ Use the host's available skills or Magpie Library inventory alongside Matt's flo
 - **Codebase investigation**: `how` (runtime paths & callers), `why` (historical intent from commits/PRs), `figure-it-out` (autonomous blocker investigation)
 - **Verification & delivery**: `blast-radius` (indirect regressions), `show-me-your-work` (runtime evidence), `benchmark-checklist` (performance claims), `statechart` (TLA+/Lean 4)
 - **Full playbooks & principles**: `poteto-mode` (end-to-end playbooks), `principle-*` (24 focused engineering principles), plus `references/prompting.md` and `references/recipes.md`
-- **Agent & skill config**: manage installations and sync via Magpie Library and `worker-management`
+- **Agent & skill config**: use Magpie Library for authorized installation and sync. For delegation, check `alma lead help` and use the swarm workflow when available
 
 You don't remember every skill, so ask.
 

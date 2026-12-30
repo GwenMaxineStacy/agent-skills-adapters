@@ -2,10 +2,15 @@
 
 All notable changes to `agent-skills-adapters` are documented in this file.
 
+## Unreleased
+
+- Route the 95 current entries through Alma Lead where delegation is needed. Keep native Codex as a separate capability.
+- Check thread results, worktree ownership, patch reproducibility and client-specific availability.
+
 ## [1.1.0] - 2026-12-22
 
-- Expand the previous 53-skill bundle to 97 entries with Orca adaptations and reviewed implicit triggers.
-- Support native Codex and Orca worker lifecycles in swarm. Local host policy controls eligible models, tools and permissions.
+- Expand the previous 53-skill bundle to 97 entries with host adaptations and reviewed implicit triggers.
+- Support native Codex and host-managed worker lifecycles in swarm. Local host policy controls eligible models, tools and permissions.
 
 ## [1.0.1] - 2026-12-19
 
@@ -15,7 +20,7 @@ All notable changes to `agent-skills-adapters` are documented in this file.
   - Added `scripts/sync_upstream.py --update-manifests` and `--verify-manifest-diff <base-ref>` to generate 64-char SHA-256 hashes programmatically and block unrelated skill hash mutations.
   - Enforced 40-char git SHA and 64-char lowercase hex SHA-256 format checks across all manifests in `scripts/validate.py` and `scripts/build.py`.
 - **Recursive `poteto-mode` companion-file compatibility patches (P1)**:
-  - Added `patches/pstack/poteto-mode/002-companion-files-cross-agent.patch` and refined `001-cross-agent-subagents-and-permissions.patch` to recursively adapt `worker.md` and 19 `playbooks/*.md` files (`autonomous-run`, `autopilot-full`, `bug-fix`, `feature`, `hillclimb`, `worktree-cleanup`, `opening-a-pr`, `shipping`, `babysit`, etc.), aligning worker scope boundaries, lead-allocated worktrees (Orca), user commit/push/PR/merge approval gates, GitHub MCP support, and Windows temp/worktree paths.
+  - Added `patches/pstack/poteto-mode/002-companion-files-cross-agent.patch` and refined `001-cross-agent-subagents-and-permissions.patch` to recursively adapt `worker.md` and 19 `playbooks/*.md` files (`autonomous-run`, `autopilot-full`, `bug-fix`, `feature`, `hillclimb`, `worktree-cleanup`, `opening-a-pr`, `shipping`, `babysit`, etc.), aligning worker scope boundaries, lead-allocated worktrees, user commit/push/PR/merge approval gates, GitHub MCP support, and Windows temp/worktree paths.
 - **Closed patched-skill validator loophole with clean-room tree comparison (P1)**:
   - Upgraded `scripts/validate.py` to enforce exact patch-target accounting (unpatched companion files inside patched skills must still match `upstream_hashes` byte-for-byte; zero extra files allowed) plus full clean-room expected-vs-actual directory tree comparison whenever `--upstream-cache` is present.
 - **Restored daily full clean-room build & validation in scheduled maintenance (P1)**:
@@ -40,6 +45,6 @@ All notable changes to `agent-skills-adapters` are documented in this file.
 - Implemented reproducible atomic builder (`scripts/build.py`), static validator (`scripts/validate.py`), upstream diff/risk analyzer (`scripts/sync_upstream.py`), and stdlib test suite (`tests/test_suite.py`).
 - Generated zh-CN cheatsheet (`docs/CHEATSHEET.zh-CN.md`), client localization matrix, Magpie integration guide, Windows acceptance checklist/prompt, update/rollback runbook, `AGENTS.md`, and Gemini scheduled maintenance prompt.
 
-### Orca Display Adaptation
-- Formatted `agents/openai.yaml` `interface.short_description` as `<中文名称>｜<中文简介>` across all 53 skills so Orca's Codex skill picker (`interface.shortDescription` priority) displays both Chinese name and description while preserving English skill IDs and unmodified `SKILL.md` descriptions.
-- Updated `AGENTS.md`, `docs/WINDOWS-ACCEPTANCE.md`, and `docs/GEMINI-SCHEDULED-PROMPT.md` with Orca-specific verification and ongoing localization tracking.
+### Client Display Adaptation
+- Formatted `agents/openai.yaml` `interface.short_description` as `<中文名称>｜<中文简介>` across all 53 skills so a picker showing only the short description can display both Chinese name and description while preserving English skill IDs and unmodified `SKILL.md` descriptions.
+- Updated `AGENTS.md`, `docs/WINDOWS-ACCEPTANCE.md`, and `docs/GEMINI-SCHEDULED-PROMPT.md` with client verification and ongoing localization tracking.

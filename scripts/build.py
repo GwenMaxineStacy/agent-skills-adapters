@@ -101,8 +101,8 @@ def generate_cheatsheet(manifests: list[dict], locales: dict[str, dict]) -> str:
         "",
     ]
 
-    for cat in CATEGORY_ORDER:
-        items = rows_by_cat.get(cat, [])
+    # Keep the preferred order, then include new categories in manifest order.
+    for cat, items in rows_by_cat.items():
         if not items:
             continue
         lines.append(f"### {cat}（{len(items)}）")

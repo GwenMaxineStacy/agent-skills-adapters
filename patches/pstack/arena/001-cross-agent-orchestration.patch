@@ -12,7 +12,7 @@
  ## Phase B: Fan out
  
 -Spawn all N subagents in one message with `run_in_background: true`, each with the task, the path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected.
-+Spawn all N independent subagents in parallel using the host's authorized concurrent worker mechanism (for example `run_in_background: true` in Cursor or parallel workers in your orchestrator), each with the task, the path to the shared grounding, its own isolated output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected. If the host cannot run independent subagents, report that limitation explicitly instead of role-playing multiple candidates in one context.
++Spawn all N independent subagents in parallel through the swarm workflow or directly through Alma Lead when that skill is unavailable, each with the task, the path to the shared grounding, its own isolated output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected. If the host cannot run independent subagents, report that limitation explicitly instead of role-playing multiple candidates in one context.
  
  If a candidate produces no output, proceed with N-1 and note the dropout.
  

@@ -13,13 +13,16 @@
     {
       "id": "ask-matt-and-poteto",
       "upstream_path": "skills/engineering/ask-matt",
-      "audit_class": "B",
-      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "audit_class": "C",
+      "compat_summary": "按可用技能选择工作流",
       "adaptation_version": "2.0.0",
-      "adaptation_reason": "Merged ask-matt and poteto-help into a single unified router with Orca contract",
+      "adaptation_reason": "Merged ask-matt and poteto-help into a single unified router with Alma contract",
       "patch_dir": "patches/matt/ask-matt-and-poteto",
       "disable_model_invocation": true,
-      "dependencies": [],
+      "dependencies": [
+        "Magpie Library (inventory)",
+        "swarm (optional)"
+      ],
       "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
       "verification_status": "static_and_build_verified",
       "upstream_hashes": {
@@ -250,13 +253,20 @@
     {
       "id": "implement-spec",
       "upstream_path": "skills/engineering/implement-spec",
-      "audit_class": "B",
-      "compat_summary": "跨平台可用，仅更新中文显示元数据",
+      "audit_class": "C",
+      "compat_summary": "按任务依赖和工作树权限分派",
       "adaptation_version": "1.0.0",
-      "adaptation_reason": "保留原版正文与触发策略，仅无损更新中文 agents/openai.yaml",
-      "patch_dir": null,
+      "adaptation_reason": "Gate ready tickets on verified Alma thread results and write clearance",
+      "patch_dir": "patches/matt/implement-spec",
       "disable_model_invocation": true,
-      "dependencies": [],
+      "dependencies": [
+        "swarm (or Alma Lead)",
+        "implement",
+        "tdd",
+        "code-review",
+        "blast-radius",
+        "show-me-your-work"
+      ],
       "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
       "verification_status": "static_and_build_verified",
       "upstream_hashes": {

@@ -1,2 +1,1 @@
-
-Orca role and authorization boundaries apply to loop-me. Remove 999-orca.patch when upstream supplies equivalent host routing, invocation policy and permission handling.
+The Alma lead and worker permissions cover loop-me. Remove 999-alma.patch when upstream supplies equivalent host routing, invocation policy and permission handling.

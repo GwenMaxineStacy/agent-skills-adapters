@@ -26,34 +26,18 @@ $MagpieSkillsDir = @(
 Write-Host "Detected Magpie skills directory: $MagpieSkillsDir"
 ```
 
-## 3. 本机导入、分配与更新命令
+## 3. 更新现有分配
 
-在 Windows 本机（Magpie 服务运行中）可通过 HTTP API 或 CLI 探测并安装 `skills/` 目录下的全部 53 个技能：
+用 `magpie data` 定位数据目录，用 `magpie library` 和 Library 中的记录核对已安装的来源、技能名、路径、禁用状态和客户端分配。以两份 upstream 清单为准，仓库提供 95 个入口，每台设备可只选其中一部分。
 
-```powershell
-# 1. 探测仓库中的所有技能（返回 skills/<name> 列表）
-curl.exe -X POST http://127.0.0.1:3425/api/library/skills/probe `
-  -H "Content-Type: application/json" `
-  -d "{\"source\":\"GwenMaxineStacy/agent-skills-adapters\",\"path\":\"skills\"}"
+- `magpie library skill update <name>` 从已登记的远端获取内容。本地未发布的修复不会被此命令读取。不要用全量更新或强制覆盖来安装本地改动。
+- `magpie library skill pick` 处理客户端自有副本冲突。不要用它把任意检出目录作为客户端副本。
+- 先检查 Library 本地编辑是否能保留原来源、已有修改与禁用状态。只有授权范围允许时才运行 `magpie library sync`。它会重新分发 Library 配置，执行前需核对其他来源、指令与 MCP。
+- 同步后只读比较目标端的相对路径、文件内容和分配。Alma 中用 `alma skill list` 区分同名来源，界面显示需另行验证。
 
-# 2. 安装后同步到目标客户端
-magpie library sync
+## 4. 技能选择
 
-# 3. 单独更新某个技能或批量更新
-magpie library skill update <skill-name>
-
-# 4. 为指定技能分配客户端（D 类技能仅分配给 claude-code）
-magpie library skill agents git-guardrails-claude-code claude-code
-magpie library skill agents claude-handoff claude-code
-```
-
-## 4. 推荐安装来源策略（避免同名冲突）
-
-| 技能类别 | 数量 | 推荐安装来源 | 说明 |
-|---|---:|---|---|
-| **C 类（已做跨 Agent / Windows 递归适配）** | 11 | **必须来自本仓库** (`agent-skills-adapters/skills/<id>`) | 包含针对 Cursor/Windows/Orca 调度与权限边界的最小补丁（含 `poteto-mode` 全部配套文件）及中文 `agents/openai.yaml`。 |
-| **B 类（仅增加中文显示元数据）** | 40 | **推荐统一来自本仓库** | `SKILL.md` 正文与官方原版 100% 字节级一致；使用本仓库可在 Orca + Codex 获得中文 UI 并由同一源统一更新，**切勿同时启用官方源与本仓库的同名技能**。 |
-| **D 类（Claude Code 专属）** | 2 | **来自本仓库，且仅分配给 `claude-code`** | `git-guardrails-claude-code`、`claude-handoff` 不要分配给 Codex/Pi/AGY，避免无效菜单噪音。 |
+统一从 `GwenMaxineStacy/agent-skills-adapters` 的 `skills/<id>` 选择已授权的条目，避免同时启用同名上游版本。使用 [中文速查表](CHEATSHEET.zh-CN.md) 核对平台要求。两个 Claude Code 专属入口仍依赖其原生工具。请保留现有客户端分配，发现不兼容时先报告。
 
 ## 5. 关键运行细节（源码已核实）
 

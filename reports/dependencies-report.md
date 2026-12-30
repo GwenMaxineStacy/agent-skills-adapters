@@ -1,4 +1,4 @@
-> 历史 53 项基线。当前 97 项发布范围与验证方式见 [Orca 版说明](../docs/ORCA.md)。
+> 历史 53 项基线。当前 95 项发布范围与验证方式见 [Alma 版说明](../docs/ALMA.md)。
 
 # 依赖关系、范围外缺失依赖与上游新增技能报告
 
@@ -24,7 +24,7 @@
 | 触发技能 | 缺失的外部技能 / 插件 | 原用途 | 缺失影响与当前处理 |
 |---|---|---|---|
 | `poteto-mode` | 24 个 `principle-*` 技能（如 `principle-laziness-protocol`、`principle-prove-it-works` 等） | 详细展开 `poteto-mode/SKILL.md` 已列出的 24 条工程原则 | **低影响**：`poteto-mode/SKILL.md` 第 35–72 行已包含每条原则的核心定义与触发场景；补丁已标明缺失时直接遵循内联定义，无需强读叶节点。 |
-| `poteto-mode` | `architect`, `swarm`, `unslop`, `technical-writing`, `no-comments`, `show-me-your-work`, `figure-it-out`, `setup-pstack` | 跨函数边界设计、批量并行修改、去 AI 味、文档写作、去注释、长任务汇报、通用兜底、Cursor 模型配置 | **中影响**：核心开发/审查/验证 playbook 仍可独立运行；其中 `setup-pstack` 仅服务 Cursor 规则文件，在你的 Orca + Magpie 环境中**不需要**。若常用 `poteto-mode`，建议后续评估是否单独增补 `unslop` 和 `architect`。 |
+| `poteto-mode` | `architect`, `swarm`, `unslop`, `technical-writing`, `no-comments`, `show-me-your-work`, `figure-it-out`, `setup-pstack` | 跨函数边界设计、批量并行修改、去 AI 味、文档写作、去注释、长任务汇报、通用兜底、Cursor 模型配置 | **中影响**：核心开发/审查/验证 playbook 仍可独立运行；其中 `setup-pstack` 仅服务 Cursor 规则文件，在未使用 Cursor 的环境中**不需要**。若常用 `poteto-mode`，建议后续评估是否单独增补 `unslop` 和 `architect`。 |
 | `poteto-mode` | `cursor-team-kit` 插件（`/deslop`, `control-ui`, `control-cli`） | Cursor 内部团队插件，用于提交前去废话与 UI/CLI 控制 | **Cursor 内部私有/专属依赖**：已通过补丁标注为可选外部工具；在你的环境中由 Browser Subagent / Computer Subagent 与项目验收技能替代。 |
 | `blast-radius` | `unslop` | 输出报告去废话 | **极低影响**：补丁已改为“若已安装则用 `unslop`，否则直接保持简洁无废话输出”。 |
 | `statechart` | `Node 22.18+` / `Bun` / `Deno`, `mise` + Java + TLC, Lean `v4.34.1`, `pele@1.9.0` | 运行 TLA+ 模型检查、Lean 4 证明审计与 SVG 渲染 | 外部工具链依赖（非技能依赖），首次使用 TLA+ 时需联网由 `mise` 安装 TLC 与 Java。 |

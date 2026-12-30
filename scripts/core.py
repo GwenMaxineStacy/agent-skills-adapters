@@ -113,7 +113,7 @@ def load_all_locales(repo_root: Path = REPO_ROOT) -> dict[str, dict[str, Any]]:
 
 
 def format_openai_short_description(display_name: str, short_description: str) -> str:
-    """Prefix short_description with display_name so clients that show only ID + shortDescription (e.g. Orca) display both."""
+    """Prefix short_description with display_name so clients that show only ID + shortDescription display both."""
     prefix = f"{display_name}｜"
     if short_description.startswith(prefix):
         return short_description

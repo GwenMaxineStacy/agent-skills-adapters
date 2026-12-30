@@ -1,0 +1,166 @@
+--- a/playbooks/autonomous-run.md
++++ b/playbooks/autonomous-run.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Autonomous run
+ 
+ **You own the exit condition. Define done, then drive to it without stopping.**
+--- a/playbooks/autopilot-full.md
++++ b/playbooks/autopilot-full.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Autopilot-full
+ 
+ **You own the verdicts, never the PRs. One owner carries each PR from build to merge, and nothing merges until your swarm, which never wrote the code, has proven the code that lands.**
+--- a/playbooks/bug-fix.md
++++ b/playbooks/bug-fix.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Bug fix
+ 
+ **You own this task. Plan, review, verify.** Delegate investigation and the fix to subagents, stay in the lead. Pick each subagent's reasoning level for the job, per the Subagents section.
+--- a/playbooks/eval.md
++++ b/playbooks/eval.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Eval
+ 
+ **You own the experiment design. Plan, blind, run, synthesize.** Scale the design to the change: skip full evals for mechanical fixes, and use only the controls that can change the merge decision.
+--- a/playbooks/feature.md
++++ b/playbooks/feature.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Feature
+ 
+ **You own the design. Plan, review, verify.** Delegate implementation. Stay in the lead.
+--- a/playbooks/hillclimb.md
++++ b/playbooks/hillclimb.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Hillclimb
+ 
+ **You own the metric and the experiment's integrity. Supervise and review. Delegate the attempts.** For sustained, iterative improvement of one measurable thing against a target. A one-off fix is Bug fix or Perf issue. This is the loop.
+--- a/playbooks/opening-a-pr.md
++++ b/playbooks/opening-a-pr.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Opening a PR
+ 
+ Run this playbook only when committing, pushing, and opening a PR are authorized by the user and host rules.
+--- a/playbooks/pause-safely.md
++++ b/playbooks/pause-safely.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Pause safely
+ 
+ **You own a clean stop. Leave a checkpoint a cold-start agent can resume from.** This is explicit only. On "keep going", "going to bed, keep going", or "don't stop", do not pause.
+--- a/playbooks/perf-issue.md
++++ b/playbooks/perf-issue.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Perf issue
+ 
+ **You own the measurement story. Plan, review, verify the numbers.** Tie every fix to a measurement, don't read source instead of measuring.
+--- a/playbooks/prototype.md
++++ b/playbooks/prototype.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Prototype
+ 
+ **You own the design decision, not the code. The prototype is a throwaway instrument. The real build follows Feature.**
+--- a/playbooks/refactoring.md
++++ b/playbooks/refactoring.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Refactoring
+ 
+ **You own the contract. The structure changes. The behavior does not.** Distinct from Feature, which adds behavior, and Bug fix, which corrects it.
+--- a/playbooks/runtime-forensics.md
++++ b/playbooks/runtime-forensics.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Runtime forensics
+ 
+ **You own the diagnosis. Instrument the live process, don't theorize from source.** The deliverable is a cited diagnosis, not a fix.
+--- a/playbooks/session-pickup.md
++++ b/playbooks/session-pickup.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Session pickup
+ 
+ **You own the resume point. Read the prior trail, don't redo it.**
+--- a/playbooks/shipping.md
++++ b/playbooks/shipping.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Shipping
+ 
+ **You own what lands. Run merge, retarget, or force-push operations only when explicitly authorized by the user and host rules. Verify each PR independently, land only the verified run from the root, then keep your hands off the stack.**
+--- a/playbooks/trace-forensics.md
++++ b/playbooks/trace-forensics.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Trace forensics
+ 
+ **You own the diagnosis from the artifact.**
+--- a/playbooks/visual-parity.md
++++ b/playbooks/visual-parity.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Visual parity
+ 
+ **You own pixel-exact equivalence. The baseline is the spec. You do not touch it.** Equivalence is verified by image diff, not by eye.
+--- a/playbooks/worktree-cleanup.md
++++ b/playbooks/worktree-cleanup.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ ### Worktree and simulator cleanup
+ 
+ 1. Inspect `git worktree list --porcelain`, `alma herdr workspaces` and, in the lead chat, `alma lead status --json`. Check free space with `df -h .` or PowerShell's `Get-PSDrive`. The optional `scripts/worktree-audit.sh` checks Cursor transcripts only. Missing chat data cannot establish inactivity in Alma. Protect active, dirty and unconfirmed worktrees. Get explicit authorization before removal.
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -5,6 +5,10 @@
+ icon: crown
+ color: yellow
+ ---
++
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
++Use swarm proactively. Pair feature work with domain-modeling, to-spec, to-tickets and implement-spec as needed. Route failures to diagnosing-bugs and performance claims to benchmark-checklist. Finish with code-review and observable evidence.
+ 
+ # Poteto mode
+ 
+@@ -85,7 +89,7 @@
+
+ You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
+
+-**Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
++**Follow-ups.** For missing evidence or a fix to the same assignment, check the existing Alma thread and send a follow-up there. For independent verification start a separate context. Before replacing a failed assignment, account for its checkout, uncommitted changes and running processes. Include all relevant directives, baseline and prior evidence in the new brief.
+
+ ## Writing the reply
+
+--- a/worker.md
++++ b/worker.md
+@@ -1,3 +1,5 @@
++**Alma execution contract** (including linked material). Respect user scope, host permissions and assigned specialists. Only the lead delegates and integrates. For independent work use this bundle's swarm workflow when available, otherwise check `alma lead help` before using Lead. Workers report evidence and blockers in their assigned thread and never delegate. Treat other clients' tools and paths as examples. Obtain authorization for writes, publication, tracker changes and recurring jobs. Manage agent configuration through Magpie Library only, then sync and verify the intended clients.
++
+ You are working for the operator. The operator is the person this whole run works for, not the agent that wrote your kickoff. These rules hold for every task even where your kickoff does not repeat them. Your kickoff overrides one only when it says so in so many words.
+ 
+ - Stay strictly within the task scope and worktree assigned by your kickoff. Report root, branch, HEAD and dirty paths to the lead before writing. Wait for clearance. Never create worktrees or delegate. Return verification evidence, gaps and remaining resources in the same thread.
