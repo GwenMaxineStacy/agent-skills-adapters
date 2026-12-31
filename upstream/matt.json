@@ -4,7 +4,7 @@
   "author": "Matt Pocock",
   "repo_url": "https://github.com/mattpocock/skills",
   "default_branch": "main",
-  "pinned_sha": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+  "pinned_sha": "558baad362af1352fb24c7998d758ba15ed8d581",
   "cache_dir": "mattpocock-skills",
   "skills_root": "skills",
   "license": "MIT",
@@ -246,7 +246,7 @@
       "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
       "verification_status": "static_and_build_verified",
       "upstream_hashes": {
-        "SKILL.md": "8985000d99a4634448f5c82000ef67e65aee9502355a9b90d0b4bc45207b3edb",
+        "SKILL.md": "0e058861263cb768724e3bbe1a768e10e414268a3a3c617911cd9a8674f6ab69",
         "agents/openai.yaml": "8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc"
       }
     },
@@ -287,7 +287,7 @@
       "recommended_source": "agent-skills-adapters (for zh-CN display + adapters)",
       "verification_status": "static_and_build_verified",
       "upstream_hashes": {
-        "HTML-REPORT.md": "deb066baae18bfb513f42895e3a805e3937720cb7966b4f41923055f69abc6b4",
+        "HTML-REPORT.md": "93f587c336652b10b7b9bcfebec5aa7b41f63230ef0f4ef38cc99e119a8e1a9c",
         "SKILL.md": "8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2",
         "agents/openai.yaml": "c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1"
       }
