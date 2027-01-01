@@ -1,0 +1,5 @@
+interface:
+  display_name: 验收日志与跨模盲审
+  short_description: 验收日志与跨模盲审｜主代理核验干活方证据日志并发起跨厂商盲审把关
+policy:
+  allow_implicit_invocation: true

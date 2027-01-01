@@ -18,7 +18,7 @@ class FusionTests(unittest.TestCase):
         entries = [s for source in ('matt', 'pstack')
                    for s in json.loads((ROOT / f'upstream/{source}.json').read_text(encoding='utf8'))['skills']]
         ids = {s['id'] for s in entries}
-        self.assertEqual(len(ids), 95)
+        self.assertEqual(len(ids), 96)
         self.assertEqual(len(entries), len(ids))
         index = (ROOT / 'docs/CHEATSHEET.zh-CN.md').read_text(encoding='utf8')
         self.assertCountEqual(re.findall(r'^\| `([a-z0-9-]+)` \|', index, re.M), ids)

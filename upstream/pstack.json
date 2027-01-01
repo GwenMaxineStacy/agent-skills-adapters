@@ -982,6 +982,24 @@
       }
     },
     {
+      "id": "review-work-trail",
+      "upstream_path": "pstack/skills/show-me-your-work",
+      "audit_class": "C",
+      "compat_summary": "按宿主授权与角色执行",
+      "adaptation_version": "2.0.0",
+      "adaptation_reason": "Split lead-only trail audit and cross-model blind review from show-me-your-work",
+      "patch_dir": "patches/pstack/review-work-trail",
+      "disable_model_invocation": true,
+      "dependencies": [],
+      "recommended_source": "agent-skills-adapters",
+      "verification_status": "pending",
+      "upstream_hashes": {
+        "references/decision-log-template.tsv": "6779378006a2f5225e8c06deb84f1d913fb532041ebbb6e50d94600bfe3f4b76",
+        "scripts/log.sh": "a65a4bc5fb7cdeadbdb7b7ff1ca4682f4d9c42420942b2977cd17b46c4ac338e",
+        "SKILL.md": "ec29326ac20515f2941198205bec615320a55b21659692e19650530dbf217bde"
+      }
+    },
+    {
       "id": "swarm",
       "upstream_path": "pstack/skills/swarm",
       "audit_class": "C",

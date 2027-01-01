@@ -1,1 +1,1 @@
-The Alma lead and worker permissions cover show-me-your-work. Remove 999-alma.patch when upstream supplies equivalent host routing, invocation policy and permission handling.
+Worker-only decision trail and runtime evidence recording for Alma Lead/Worker separation. Cross-model review is split into `review-work-trail`. Remove when upstream separates worker logging from lead review.

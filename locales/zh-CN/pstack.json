@@ -361,11 +361,11 @@
       "example": "请用 reflect 提炼本次排查经验并更新对应技能。"
     },
     "show-me-your-work": {
-      "display_name": "展示验收证据",
-      "short_description": "提供可复核的操作步骤、运行结果和证据",
+      "display_name": "记录决策与验收证据",
+      "short_description": "干活方记录决策日志、实测步骤和可复核证据指针",
       "category": "多 Agent 协作",
-      "when_to_use": "提供可复核的操作步骤、运行结果和证据",
-      "example": "请用 show-me-your-work 检查当前任务中涉及的展示验收证据。"
+      "when_to_use": "干活方在执行修复、用户流程和交付任务时记录可复核的决策日志与实测证据",
+      "example": "请用 show-me-your-work 记录当前任务的决策日志和实测证据。"
     },
     "swarm": {
       "display_name": "并行任务协作",
@@ -394,6 +394,13 @@
       "category": "文档编写",
       "when_to_use": "删去模板化语句并保留事实和限定条件",
       "example": "请用 unslop 检查当前任务中涉及的清理套话。"
+    },
+    "review-work-trail": {
+      "display_name": "验收日志与跨模盲审",
+      "short_description": "主代理核验干活方证据日志并发起跨厂商盲审把关",
+      "category": "多 Agent 协作",
+      "when_to_use": "主代理在收单交付前核验决策日志、验证证据指针并发起跨厂商盲审",
+      "example": "请用 review-work-trail 核验当前任务的 decisions.tsv 并完成跨厂商盲审。"
     }
   }
 }
